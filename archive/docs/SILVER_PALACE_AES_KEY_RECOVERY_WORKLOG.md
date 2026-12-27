@@ -390,6 +390,36 @@ Its only naming changes are:
 - `0x10107D44C` → `IOS_UserDefaults_BuildSectionKey` (confirmed);
 - `0x100F86CEC` → `String_Append` (confirmed).
 
-The script does not reapply the historical manifest, attach to the game, read live memory, patch executable bytes, scan a core, or extract AES-key bytes. It has been committed and read back from GitHub; it has **not** been run in the persistent IDB yet. After syncing `~/neznay`, run it in the already-open IDA database with **File → Script file…**. The report is written to the existing `~/SilverPalaceMapInventory/ida_map_recon/` directory and transferred with the canonical sender:
+The script does not reapply the historical manifest, attach to the game, read live memory, patch executable bytes, scan a core, or extract AES-key bytes. At the time this note was written it had not yet been run; the subsequent 18:06 trace below records its execution and successful rename delta. The report was written to the existing `~/SilverPalaceMapInventory/ida_map_recon/` directory and transferred with the canonical sender:
 `$HOME/neznay/archive/source/tools/map_asset_inventory/chest_probe/ida/send_ida_report.sh`.
 
+
+
+## iOS command-line writer/path follow-up — 18:06 IDA run (2026-12-27)
+
+Source: [IDA_IOS_CommandLine_File_And_Defaults_Writer_Trace_20261227_180633_upload_20261227_180753_35267.txt](../reports/ida/IDA_IOS_CommandLine_File_And_Defaults_Writer_Trace_20261227_180633_upload_20261227_180753_35267.txt), blob `4e1a150b2cd97d3ef3b7763a7a07bbfe3fb08575`.
+
+Probe source: [ida_ios_commandline_file_and_defaults_writer_trace.py](../source/tools/map_asset_inventory/chest_probe/ida/ida_ios_commandline_file_and_defaults_writer_trace.py), commit `58042e2fc3031e9b3893d137889c561d38903ed4`, blob `50d2fe150a8bdb7cd3f3a8c05f02ac8c5be56863`.
+
+### Confirmed findings
+
+- The prepared probe was run in the persistent IDB. Its incremental rename delta was applied successfully:
+  - `0x10107D44C` → `IOS_UserDefaults_BuildSectionKey` (confirmed).
+  - `0x100F86CEC` → `String_Append` (confirmed).
+  - Counts: renamed 2, collisions 0, missing 0, rename failures 0, comments added 2, comment failures 0.
+- The generic writer helper `0x10107D3DC` does call `+[NSUserDefaults standardUserDefaults]`, constructs a section/key name through `IOS_UserDefaults_BuildSectionKey`, and stores a string through `-[NSUserDefaults fb_setObject:forKey:]`.
+- Its only direct application caller found by this report is `0x100FB0328`, at `0x100FB0464`. That caller reads and, when needed, writes the separate hierarchical identifier key `Unreal Engine/Identifiers/M`. Its cached value is `xmmword_10D1BD2B0`; it is not the writer for `I/ReplacementCL` or `I/AppendCL`.
+- Thus the actual population path and stored values for `I/ReplacementCL` and `I/AppendCL` remain unidentified. This report does not prove that no other code or external launch/configuration provider writes those standard defaults; it only rules out treating the observed `0x10107D3DC` → `0x100FB0328` path as their writer.
+- The UIApplication callback `-[IOSAppDelegate handleOpenURL:sourceApplication:annotation:]` at `0x10148965C` obtains `url.absoluteString`, removes percent encoding, derives a string around its URL delimiter, and calls `IOS_AssembleCommandLine` at `0x1014897F8` / `0x1014899AC`. Keep this URL callback input distinct from the process-start invocation of the same builder.
+- The file candidate construction remains unusual: `IOS_AssembleCommandLine` appends only `/` to the bundle path and Documents path before calling `IOS_AppendCommandLineFileContents`. The latter places its generated C-string buffer into `__filename`, calls `sub_100FB2AA8`, and then passes `__filename` directly to `_openssl_fopen_0` with mode `r`.
+- The import `_openssl_fopen_0` is a branch alias to the ordinary `_fopen` stub in this binary; no special path rewriting was identified at that import. However, the conversion/helper body `sub_100FB2AA8` was not included in the report's function targets. Its exact effect on the input string still requires tracing before concluding the exact bytes/path seen by libc.
+- The reader returns true when the file handle is non-null, regardless of whether `fgets` returns a line. That is a static control-flow finding; runtime behavior for the directory-like candidate paths was not tested.
+- No `Ias.EncryptionKey` or `Ias.TocUrl` value was recovered, no AES-key bytes were extracted, and the two outstanding GUID mappings remain unresolved.
+
+### Registry update
+
+The cumulative IDA rename registry is updated to 128 entries, adding only the two names confirmed by this run. No historical names were reapplied.
+
+### Next narrow trace
+
+The next useful static target is `sub_100FB2AA8` (called immediately before `_openssl_fopen_0`), together with only the directly relevant UTF-16-to-C-string sizing/conversion helpers `0x100FB2494` and `0x100FB2830`. Establish whether the helper merely encodes/copies the supplied path or changes it, and record the precise C-string construction. In parallel, restrict the defaults-provider search to the literal `I`, `ReplacementCL`, and `AppendCL` references and the exact setting callsites; do not broaden to all thousands of generic `fb_setObject:forKey:` references. Do not repeat the bundle scan, PAK/UTOC/UCAS scan, or core scan.
