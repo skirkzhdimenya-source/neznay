@@ -1,0 +1,15 @@
+SILVER PALACE 1.0.0.41 — VERIFIED AES KEY MERGE
+==============================================
+Verified candidate rows: 0
+New GUID mappings appended: 0
+Already-present identical mappings: 0
+Conflicting existing GUID mappings: 0
+Canonical AES key count after merge: 343
+Key bytes are not included in this report.
+All appended mappings passed CUE4Parse exact-UTOC mounting.
+
+New GUIDs:
+
+Conflicts:
+
+Canonical file: archive/data/AES_Key.txt
