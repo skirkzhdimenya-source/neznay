@@ -181,7 +181,12 @@ def apply_rename_delta():
                     else:
                         counts["COMMENT_FAILED"] += 1
                 else:
-                    combined = (existing.rstrip() + "\n" if existing else "") + comment
+                    preserved = [
+                        line for line in existing.splitlines()
+                        if "[Silver Palace IoStore config-buffer trace]" not in line
+                    ]
+                    base_comment = "\n".join(preserved).rstrip()
+                    combined = (base_comment + "\n" if base_comment else "") + comment
                     if idc.set_func_cmt(start, combined, True):
                         counts["COMMENTS_ADDED"] += 1
                     else:
@@ -313,7 +318,7 @@ def dump_data_refs(ea, label):
     for ref in refs[:MAX_CALLERS]:
         f = owner(ref)
         if f:
-            add("  REF 0x%X | FUNC 0x%X %s | %s" % (ref, clean(f[2]), disasm(ref)))
+            add("  REF 0x%X | FUNC 0x%X %s | %s" % (ref, f[0], clean(f[2]), disasm(ref)))
             discovered.add(f[0])
         else:
             add("  REF 0x%X | %s" % (ref, disasm(ref)))
