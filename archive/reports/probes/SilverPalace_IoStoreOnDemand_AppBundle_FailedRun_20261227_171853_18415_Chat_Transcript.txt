@@ -1,0 +1,37 @@
+NORMALIZED CHAT TRANSCRIPT — USER-PASTED TERMINAL OUTPUT
+==========================================================
+
+The following is a normalized transcription of the terminal output pasted by the user. It is not claimed to be a byte-identical local terminal log.
+
+Last login: Sun Dec 27 17:01:51 on ttys000
+
+denisrazuvaev@MacBook-Pro ~ % [pasted tail of previous probe command]
+
+SILVER PALACE — IOSTORE ON-DEMAND APP-BUNDLE CONFIG SEARCH
+==========================================================
+READ_ONLY=YES
+BUNDLE_ID=com.elementagames.silverpalace.apple.app
+Paks/UTOC/UCAS excluded; only loose text/config files are inspected.
+AES key values are redacted; AES_KEY_BYTES_PRINTED=NO
+APP_BUNDLE_COUNT=0
+APP_BUNDLE_STATUS=NOT_FOUND
+END
+
+REPORT_PATH=/tmp/SilverPalace_IoStoreOnDemand_AppBundle_20261227_171853_18415.txt
+TERMINAL_LOG_PATH=/tmp/SilverPalace_IoStoreOnDemand_AppBundle_Terminal_20261227_171853_18415.log
+PROBE_EXIT_STATUS=1
+
+upload_file:2: command not found: base64
+upload_file:2: command not found: tr
+upload_file:3: command not found: gh
+GITHUB_ARCHIVE_STATUS=FAILED_REPORT_UPLOAD_OR_READBACK
+
+Saving session...shell_session_save:9: shell_session_save_user_state_functions: parameter not set
+
+[Процесс завершен]
+
+Interpretation boundary:
+- APP_BUNDLE_COUNT=0 means the previous discovery routine did not resolve an app bundle; it is not evidence that the file/config is absent.
+- The report upload did not complete. The output shows missing base64/tr/gh commands in the upload helper. No report or terminal log GitHub readback was reported.
+- No app-bundle contents were inspected by this run.
+- AES key material was not printed.
