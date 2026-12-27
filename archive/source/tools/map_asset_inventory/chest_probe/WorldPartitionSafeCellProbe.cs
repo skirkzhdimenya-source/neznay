@@ -30,7 +30,7 @@ var aesFile = args.Length > 0
     : Path.Combine(home, "neznay", "archive", "data", "AES_Key.txt");
 var output = args.Length > 1
     ? Path.GetFullPath(args[1])
-    : Path.Combine(home, "SilverPalaceMapInventory", "world_partition_safe_probe",
+    : Path.Combine(home, "neznay", "automap-transfer",
         "WorldPartitionSafeProbe_" + DateTime.Now.ToString("yyyyMMdd_HHmmss", CultureInfo.InvariantCulture) + ".txt");
 
 if (!File.Exists(aesFile))
@@ -757,7 +757,10 @@ catch (Exception exception)
     Add(exception.StackTrace ?? "");
 }
 
-Directory.CreateDirectory(Path.GetDirectoryName(output)!);
+var outputDirectory = Path.GetDirectoryName(output)
+    ?? throw new InvalidOperationException("Report path must be inside an existing directory.");
+if (!Directory.Exists(outputDirectory))
+    throw new DirectoryNotFoundException("Refusing to create a report directory: " + outputDirectory);
 File.WriteAllText(output, string.Join(Environment.NewLine, report) + Environment.NewLine, new UTF8Encoding(false));
 
 Console.WriteLine(succeeded ? "World Partition safe probe completed." : "World Partition safe probe failed.");
