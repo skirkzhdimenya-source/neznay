@@ -1,0 +1,66 @@
+SILVER PALACE — TWO LEGACY UTOC RUNTIME-USAGE CHECK
+Date: 2026-12-27
+Repository: skirkzhdimenya-source/neznay
+Scope: Determine whether there is evidence that the game client itself used the two legacy IoStore containers, distinguishing disk presence, CUE4Parse enumeration/mount state, and evidence from the 1.0.0.41 process core.
+No AES key bytes are recorded.
+
+TARGETS
+A) Normal-1.0.0.17-001/pakchunk27bb-artresenvopenworldstaticmesh-iosclient_7_p.utoc
+   GUID: 3455B7BA4BBC2BC46365C39BE37765EB
+   Header flags: 0x0B (Compressed, Encrypted, Indexed; no OnDemand)
+B) Normal-1.0.0.10-001/pakchunk27ab-artresenvopenworldstaticmeshpoiitoq-iosclient_1_p.utoc
+   GUID: 37866CFC47150995B7423487A04AF9E9
+   Header flags: 0x0B (Compressed, Encrypted, Indexed; no OnDemand)
+
+1. DISK PRESENCE — CONFIRMED
+The ContainerSurvey records each exact UTOC in the user's PersistentDownloadDir/Paks tree and records a paired UCAS:
+- target A: UTOC=614 bytes, UCAS=109344 bytes.
+- target B: UTOC=594 bytes, UCAS=125008 bytes.
+This establishes that the files existed in old versioned download directories. It does not establish that the game mounted them.
+
+2. CUE4PARSE ENUMERATION — CONFIRMED, NOT GAME RUNTIME
+The inclusive SafePuzzleAssetDeepAuditV2 source recursively enumerates *.utoc and *.pak under both PersistentDownloadDir/Paks and the PlayCover app Paks root, calls RegisterVfs for every path, and then calls provider.Mount().
+Source: archive/source/tools/map_asset_inventory/chest_probe/SafePuzzleAssetDeepAudit_V2.cs
+- lines 91–94: recursive file enumeration;
+- lines 111–118: VFS registration;
+- line 126: initial provider mount.
+Its 2026-12-27 inclusive report says 1,393 containers discovered and registered, zero registration errors, 1,323 Mounted VFS and 70 unloaded VFS.
+Both target readers appear in the 70-entry UNLOADED_VFS_AUDIT:
+- target B UTOC path: Type=IoStoreReader, Encrypted=True, HasDirectoryIndex=True, FileCount=0, KeyGuid=37866CFC47150995B7423487A04AF9E9, Status=NO_AES_MAPPING_FOR_CONTAINER_KEY_GUID.
+- target A UTOC path: Type=IoStoreReader, Encrypted=True, HasDirectoryIndex=True, FileCount=0, KeyGuid=3455B7BA4BBC2BC46365C39BE37765EB, Status=NO_AES_MAPPING_FOR_CONTAINER_KEY_GUID.
+This means the CUE4Parse audit discovered/registered these files but did not mount their contents. It must not be described as proof that the game itself registered or mounted them: this was a separate analysis process walking every historical version folder.
+
+3. 1.0.0.41 PROCESS-CORE EVIDENCE — GUIDS PRESENT, FILE USE NOT PROVEN
+The existing 1.0.0.41 process core was used read-only. No new core was captured.
+Source:
+- archive/reports/probes/SilverPalace_Current41_ParallelScan_20261227_130800_34573.txt
+- archive/source/tools/map_asset_inventory/DiscoverAllCurrent41AESKeys.py
+The scan enumerated 677 UTOCs from the local PersistentDownloadDir/Paks root, identified 117 encrypted GUIDs absent from the then-current canonical AES map, found 485 raw binary GUID occurrences in the existing core, and found one quick-valid candidate for each of the 117 GUIDs. Both target GUIDs were among them (report lines 46–47).
+The candidate scan source verifies candidate bytes by AES-ECB decrypting the target UTOC's first Directory Index block and checking a small structural path prefix (functions valid_directory_plaintext / valid_directory_key / offer). Thus, for each target, the core contained its raw GUID followed at one of the tested offsets by a 32-byte sequence that passed this narrow first-block heuristic.
+This is meaningful evidence that the 1.0.0.41 process memory contained the two GUID patterns and adjacent candidate data. However, the scan did not resolve a live FIoStoreReader / IoDispatcher object pointer, prove that the exact file path was opened by the client, or prove that its package content was consumed. GUID bytes in the core alone are not proof of a mounted container.
+
+4. STRICT EXACT-UTOC VALIDATION — FAILED
+The separate exact validator then tested candidates with CUE4Parse IoStoreReader.TestAesKey and required exact IoStoreReader.Mount success:
+- Current41 direct validation:
+  * target A: GUID adjacency and candidate fingerprint matched; TestAesKey failed; RESULT=NO_EXACT_UTOC_MOUNT.
+  * target B: GUID adjacency and candidate fingerprint matched; TestAesKey failed; RESULT=NO_EXACT_UTOC_MOUNT.
+- Last2 exact validation: target A 1,586 candidates / zero TestAesKey passes; target B 1,586 / zero passes.
+- Last2 expanded validation: target A 418 candidates / zero passes; target B 397 / zero passes.
+Therefore the first-block heuristic is not an accepted key validation. Do not promote either candidate or classify either mapping as recovered.
+
+5. CURRENT-VERSION CONTEXT
+The 1.0.0.41 targeted map-key input lists a newer file with the same 27ab family/name stem:
+Normal-1.0.0.41-001/pakchunk27ab-artresenvopenworldstaticmeshpoiitoq-iosclient_28_p.utoc
+with a different GUID, A1A82A4348D6E0B27826B9B5A8F2A244.
+This shows the old _1_p target is not the 1.0.0.41 UTOC selected for that OpenWorldArt target. It does not, by itself, prove exact package-content equivalence or client mount state. No corresponding current-1.0.0.41 replacement for the 27bb target was established by this bounded review.
+
+CONCLUSION
+- Confirmed: both old files existed on disk in versioned PersistentDownloadDir/Paks folders and were discovered by the CUE4Parse audit.
+- Confirmed: the CUE4Parse audit left both target readers unloaded with FileCount=0 because their GUIDs had no mapping in the AES file used by that audit.
+- Confirmed: the existing 1.0.0.41 process core contained each target GUID next to a 32-byte candidate that passed only a narrow first-index-block heuristic.
+- Confirmed: strict CUE4Parse TestAesKey and exact mount validation failed for both targets; no key is confirmed.
+- NOT PROVEN: that the actual game client opened, registered, mounted, or read package content from either exact legacy file.
+- Current best assessment: the process appears to have known about/held metadata associated with both GUIDs at some point, but actual container use is unresolved. The old 27ab _1_p container is not the current 1.0.0.41 27ab _28_p target listed by the existing targeted input. The 27bb target's current-version successor/status remains unknown.
+
+NEXT NARROW CHECK
+If definitive proof is required, inspect an existing live process or already captured current core for the IoDispatcher container-registry entries / FIoStoreReader object corresponding to these exact GUIDs, including the reader's mount state and resolved path. Do not capture another core, repeat a blind full-core scan, or repeat the existing all-version VFS registration audit. A file-open trace for these exact UTOC/UCAS paths during client startup would also distinguish discovery from actual open/read.

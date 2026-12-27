@@ -441,3 +441,14 @@ Both headers are IoStore version 7 with `TocHeaderSize=144`. Their `EncryptionKe
 **Consequence:** these exact two containers are not On-Demand. This rejects the earlier working assumption that the two unresolved GUIDs identify On-Demand containers. It does not validate either AES candidate: the prior direct CUE4Parse `TestAesKey` checks still fail, so both mappings remain unresolved and no keys were added or changed. This check also says nothing about whether other game containers are On-Demand.
 
 The static `Ias.TocUrl` / `Ias.EncryptionKey` path remains a separate confirmed code path, but no link from that path to these two non-On-Demand containers has been demonstrated. The next narrow investigation remains identifying the actual provider/value source for standard defaults `I/ReplacementCL` and `I/AppendCL`; do not repeat the broad app-bundle, PAK/UTOC/UCAS, or core scans.
+
+
+## Legacy UTOC client-usage assessment — 2026-12-27
+
+Source report: [SilverPalace_TwoLegacyUtoc_RuntimeUsageCheck_20261227.txt](../reports/probes/SilverPalace_TwoLegacyUtoc_RuntimeUsageCheck_20261227.txt).
+
+The two exact legacy UTOCs are confirmed present in old versioned PersistentDownloadDir/Paks folders and in the inclusive CUE4Parse VFS inventory. The audit recursively enumerated every *.utoc and *.pak under the Paks roots, registered 1,393 paths, and left both target IoStoreReaders in its 70-entry unloaded list with FileCount=0 and Status=NO_AES_MAPPING_FOR_CONTAINER_KEY_GUID. This was an external CUE4Parse audit, not the game's runtime.
+
+The existing 1.0.0.41 process core contained both raw GUID patterns next to 32-byte candidates that passed only the narrow first-Directory-Index-block heuristic. The strict subsequent CUE4Parse TestAesKey checks failed, and neither exact UTOC mounted. The core therefore gives evidence that the process memory contained GUID-associated data, but the available reports do not prove that the client opened or consumed either exact container. Do not classify these AES candidates as recovered.
+
+The old 27ab _1_p container is not the 1.0.0.41 27ab _28_p UTOC selected in the existing current-version target list; the latter has a different GUID. The 27bb target's current-version replacement/status has not been established. A definitive follow-up would require checking existing runtime FIoDispatcher/IoStoreReader registration and mount-state data or a focused file-open trace; do not capture another core or repeat the broad scan/audit.
