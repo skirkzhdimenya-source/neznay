@@ -6,6 +6,7 @@ using CUE4Parse.FileProvider;
 using CUE4Parse.FileProvider.Objects;
 using CUE4Parse.UE4.Assets;
 using CUE4Parse.UE4.IO;
+using CUE4Parse.UE4.Objects.Core.Misc;
 using CUE4Parse.UE4.Versions;
 using Newtonsoft.Json;
 
@@ -258,8 +259,6 @@ Console.WriteLine("JSON=" + jsonPath);
 
 static string NormalizePath(string path) => Path.GetFullPath(path);
 
-static string SafeName(string value) =>
-    Regex.Replace(value, @"[^A-Za-z0-9._-]+", "_");
 
 static void RequireFile(string path, string label)
 {
