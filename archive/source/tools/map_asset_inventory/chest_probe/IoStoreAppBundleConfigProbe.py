@@ -63,6 +63,10 @@ def check_repo() -> int:
     git("merge", "--ff-only", "origin/main")
     if git("diff", "--cached", "--quiet", check=False).returncode != 0:
         raise RuntimeError("Git index is not clean after fast-forward.")
+    local_head = git("rev-parse", "HEAD").stdout.strip()
+    remote_head = git("rev-parse", "origin/main").stdout.strip()
+    if local_head != remote_head:
+        raise RuntimeError("Local main has commits not present on origin/main; refusing to push unrelated history.")
     root = sorted(git("ls-tree", "--name-only", "HEAD").stdout.splitlines())
     if root != ["archive", "j.txt"]:
         raise RuntimeError(f"Unexpected repository root entries: {root}")
