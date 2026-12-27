@@ -41,11 +41,8 @@ def guid_memory_bytes(guid):
 
 def load_target(label, folder, filename, expected_guid, role):
     path = ROOT / folder / filename
-    pak_path = path.with_suffix(".pak")
     if not path.is_file():
         raise FileNotFoundError(path)
-    if not pak_path.is_file():
-        raise FileNotFoundError(pak_path)
     data = path.read_bytes()
     if len(data) < 144 or data[16] != 7:
         raise ValueError(f"Unexpected UTOC header: {path}")
@@ -127,13 +124,12 @@ unavailable_controls = []
 for item in TARGETS:
     label, folder, filename, expected_guid, role = item
     utoc_path = ROOT / folder / filename
-    pak_path = utoc_path.with_suffix(".pak")
-    if role == "CONTROL" and (not utoc_path.is_file() or not pak_path.is_file()):
+    if role == "CONTROL" and not utoc_path.is_file():
         unavailable_controls.append(label)
         continue
     targets.append(load_target(*item))
 if len([target for target in targets if target["role"] == "TARGET"]) != 12:
-    raise SystemExit("One or more 1.0.0.41 target UTOC/PAK pairs are missing. No scan performed.")
+    raise SystemExit("One or more 1.0.0.41 target UTOC files are missing. No scan performed.")
 by_raw_guid = {target["raw_guid"]: target for target in targets}
 alternation = b"|".join(re.escape(target["raw_guid"]) for target in targets)
 pattern = re.compile(b"(?=(" + alternation + b")(.{32}))", re.DOTALL)
