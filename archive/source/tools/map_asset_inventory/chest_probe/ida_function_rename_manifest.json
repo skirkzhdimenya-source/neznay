@@ -3,9 +3,9 @@
   "project": "Silver Palace / SilverPalaceClient",
   "image_base": "0x100000000",
   "purpose": "Canonical cumulative recovery registry for IDA function names/comments. Ordinary incremental probes must not embed or reapply this file.",
-  "state": "126 entries total: 107 previously verified entries, 9 CP26 entries applied and verified, and 10 additional entries from subsequent verified IDA deltas.",
-  "source_script": "archive/source/tools/map_asset_inventory/chest_probe/ida/ida_ios_commandline_setting_file_provider_trace.py",
-  "source_report": "archive/reports/ida/IDA_IOS_CommandLine_Setting_File_Provider_Trace_20261227_180044_upload_20261227_180126_33142.txt",
+  "state": "128 entries total: 107 previously verified entries, 9 CP26 entries applied and verified, and 12 additional entries from subsequent verified IDA deltas.",
+  "source_script": "archive/source/tools/map_asset_inventory/chest_probe/ida/ida_ios_commandline_file_and_defaults_writer_trace.py",
+  "source_report": "archive/reports/ida/IDA_IOS_CommandLine_File_And_Defaults_Writer_Trace_20261227_180633_upload_20261227_180753_35267.txt",
   "entries": [
     {
       "ea": "0x1073FA658",
@@ -762,28 +762,39 @@
       "name": "CommandLine_AppendText",
       "confidence": "CONFIRMED",
       "evidence": "Finds the end of the primary global UTF-16 command-line buffer, appends the supplied text within its fixed capacity, then invokes 0x1010CBAF0 for secondary command-line processing."
+    },
+    {
+      "ea": "0x10107D44C",
+      "name": "IOS_UserDefaults_BuildSectionKey",
+      "confidence": "CONFIRMED",
+      "evidence": "Creates an NSString by joining its two UTF-16 string arguments with '/'. The iOS command-line settings caller uses section I with ReplacementCL and AppendCL, yielding I/ReplacementCL and I/AppendCL."
+    },
+    {
+      "ea": "0x100F86CEC",
+      "name": "String_Append",
+      "confidence": "CONFIRMED",
+      "evidence": "Moves/copies an FString-like string object into its output object and appends the supplied UTF-16 string through 0x100F84DC0. IOS_AssembleCommandLine uses it to append only '/' to the app-bundle and Documents directory strings."
     }
   ],
   "last_update": {
-    "source_script": "archive/source/tools/map_asset_inventory/chest_probe/ida/ida_commandline_iostore_source_trace.py",
-    "source_commit": "4b0e433bfdfa4c03675c00165d33a89d8d9a14f6",
-    "source_git_blob": "28e36dfeaafdd10683a791e9f69f3ed828ed6736",
-    "report": "archive/reports/ida/IDA_IoStoreCommandLine_Source_Trace_20261227_175016_upload_20261227_175027_29156.txt",
-    "report_git_blob": "393d835a03e1d6494dbca82e50859172bea0623c",
+    "source_script": "archive/source/tools/map_asset_inventory/chest_probe/ida/ida_ios_commandline_file_and_defaults_writer_trace.py",
+    "source_commit": "58042e2fc3031e9b3893d137889c561d38903ed4",
+    "source_git_blob": "50d2fe150a8bdb7cd3f3a8c05f02ac8c5be56863",
+    "report": "archive/reports/ida/IDA_IOS_CommandLine_File_And_Defaults_Writer_Trace_20261227_180633_upload_20261227_180753_35267.txt",
+    "report_git_blob": "4e1a150b2cd97d3ef3b7763a7a07bbfe3fb08575",
     "report_kind": "Raw IDA report from the user's persistent IDB, archived and read back from GitHub.",
-    "verified_new_entries": 1,
-    "corrected_existing_entries": 1,
+    "verified_new_entries": 2,
+    "corrected_existing_entries": 0,
     "verified_names": [
       {
-        "ea": "0x1010CB790",
-        "name": "CommandLine_SetGlobalBuffers",
+        "ea": "0x10107D44C",
+        "name": "IOS_UserDefaults_BuildSectionKey",
         "confidence": "CONFIRMED"
       },
       {
-        "ea": "0x1010C31DC",
-        "name": "CommandLine_GetGlobalTextBuffer",
-        "confidence": "CONFIRMED",
-        "corrected_from": "HYP_Config_GetGlobalTextBuffer"
+        "ea": "0x100F86CEC",
+        "name": "String_Append",
+        "confidence": "CONFIRMED"
       }
     ]
   }
