@@ -5,6 +5,7 @@ import argparse
 import base64
 import csv
 import hashlib
+import multiprocessing
 import os
 import re
 import struct
@@ -118,7 +119,157 @@ def decode_base64_utf16_token(token):
     except Exception:
         return None
 
-def main_scan():
+_WORKER_FILE = None
+_WORKER_RAW_PATTERN = None
+_WORKER_ASCII_PATTERN = None
+_WORKER_RAW_TO_GUID = None
+_WORKER_TARGETS_BY_GUID = None
+
+def _initialize_scan_worker(core_path, raw_pattern_bytes, ascii_pattern_bytes, raw_to_guid, targets_by_guid):
+    global _WORKER_FILE, _WORKER_RAW_PATTERN, _WORKER_ASCII_PATTERN
+    global _WORKER_RAW_TO_GUID, _WORKER_TARGETS_BY_GUID
+    _WORKER_FILE = open(core_path, "rb", buffering=0)
+    _WORKER_RAW_PATTERN = re.compile(raw_pattern_bytes)
+    _WORKER_ASCII_PATTERN = re.compile(ascii_pattern_bytes, re.IGNORECASE)
+    _WORKER_RAW_TO_GUID = raw_to_guid
+    _WORKER_TARGETS_BY_GUID = targets_by_guid
+
+def _scan_one_chunk(job):
+    start, primary_length, core_size = job
+    read_start = max(0, start - CONTEXT)
+    primary_start = start - read_start
+    read_length = min(primary_start + primary_length + CONTEXT + 64, core_size - read_start)
+    _WORKER_FILE.seek(read_start)
+    data = _WORKER_FILE.read(read_length)
+    primary_end = primary_start + primary_length
+
+    candidates = {}
+    seen_base64_keys = set()
+    raw_guid_hits = 0
+    ascii_guid_hits = 0
+    base64_tokens_seen = 0
+
+    def save_candidate(guid, key, source, offset, target_path):
+        key_hex = key.hex().upper()
+        identity = (guid, key_hex)
+        fingerprint = hashlib.sha256(key).hexdigest()[:16]
+        if identity not in candidates:
+            candidates[identity] = {
+                "guid": guid,
+                "key_hex": key_hex,
+                "source": source,
+                "offset": offset,
+                "fingerprint": fingerprint,
+                "utoc_path": target_path,
+                "sources": {source},
+            }
+        else:
+            candidates[identity]["sources"].add(source)
+
+    def offer(guid, key, source, offset):
+        if len(key) != 32:
+            return
+        for target in _WORKER_TARGETS_BY_GUID[guid]:
+            if valid_directory_key(key, target):
+                save_candidate(guid, key, source, offset, target["path"])
+                return
+
+    def offer_global_base64(key, source, offset):
+        if len(key) != 32:
+            return
+        try:
+            cipher = AES.new(key, AES.MODE_ECB)
+        except Exception:
+            return
+        for guid in _WORKER_TARGETS_BY_GUID:
+            for target in _WORKER_TARGETS_BY_GUID[guid]:
+                if valid_directory_plaintext(cipher.decrypt(target["first"])):
+                    save_candidate(guid, key, source, offset, target["path"])
+                    break
+
+    for match in _WORKER_RAW_PATTERN.finditer(data):
+        pos = match.start()
+        if pos < primary_start:
+            continue
+        if pos >= primary_end:
+            break
+        raw_guid = match.group(1)
+        guid = _WORKER_RAW_TO_GUID.get(raw_guid)
+        if guid is None:
+            continue
+        raw_guid_hits += 1
+        for key_offset in RAW_KEY_OFFSETS:
+            key_start = pos + key_offset
+            if key_start + 32 <= len(data):
+                offer(
+                    guid,
+                    data[key_start:key_start + 32],
+                    f"aligned-memory+{key_offset}",
+                    read_start + key_start,
+                )
+
+    for match in _WORKER_ASCII_PATTERN.finditer(data):
+        pos = match.start()
+        if pos < primary_start:
+            continue
+        if pos >= primary_end:
+            break
+        guid = match.group(1).decode("ascii").upper()
+        if guid not in _WORKER_TARGETS_BY_GUID:
+            continue
+        ascii_guid_hits += 1
+        for key_offset in ASCII_KEY_OFFSETS:
+            key_start = pos + key_offset
+            if key_start + 32 <= len(data):
+                offer(
+                    guid,
+                    data[key_start:key_start + 32],
+                    f"ascii-guid-memory+{key_offset}",
+                    read_start + key_start,
+                )
+
+    base64_end = min(len(data), primary_end + 128)
+    for token_match in BASE64_RE.finditer(data, max(0, primary_start - 1), base64_end):
+        token_pos = token_match.start()
+        if token_pos < primary_start:
+            continue
+        if token_pos >= primary_end:
+            break
+        base64_tokens_seen += 1
+        decoded = decode_base64_token(token_match.group(0))
+        if decoded is not None:
+            identity = decoded.hex()
+            if identity not in seen_base64_keys:
+                seen_base64_keys.add(identity)
+                offer_global_base64(decoded, "base64-global", read_start + token_pos)
+
+    for token_match in BASE64_UTF16_RE.finditer(data, max(0, primary_start - 1), base64_end):
+        token_pos = token_match.start()
+        if token_pos < primary_start:
+            continue
+        if token_pos >= primary_end:
+            break
+        base64_tokens_seen += 1
+        decoded = decode_base64_utf16_token(token_match.group(0))
+        if decoded is not None:
+            identity = decoded.hex()
+            if identity not in seen_base64_keys:
+                seen_base64_keys.add(identity)
+                offer_global_base64(decoded, "base64-utf16-global", read_start + token_pos)
+
+    return {
+        "bytes_scanned": primary_length,
+        "raw_guid_hits": raw_guid_hits,
+        "ascii_guid_hits": ascii_guid_hits,
+        "base64_tokens_seen": base64_tokens_seen,
+        "candidates": list(candidates.values()),
+    }
+
+def default_worker_count():
+    logical_cpus = os.cpu_count() or 2
+    return min(6, max(1, logical_cpus - 2))
+
+def main_scan(requested_workers=None):
     OUT_DIR.mkdir(parents=True, exist_ok=True)
     os.chmod(OUT_DIR, 0o700)
     if not CORE.is_file():
@@ -153,62 +304,33 @@ def main_scan():
     guids = sorted(targets_by_guid)
     if not guids:
         raise RuntimeError("No encrypted non-zero UTOC GUIDs missing from AES_Key.txt were found in the searched Paks roots.")
+
     raw_to_guid = {}
     for guid in guids:
         raw = targets_by_guid[guid][0]["raw_guid"]
         raw_to_guid[raw] = guid
-    raw_pattern = re.compile(b"(?=(" + b"|".join(re.escape(raw) for raw in raw_to_guid) + b"))")
-    ascii_guid_pattern = re.compile(
-        b"(?=(" + b"|".join(re.escape(guid.encode("ascii")) for guid in guids) + b"))",
-        re.IGNORECASE,
+    raw_pattern_bytes = b"(?=(" + b"|".join(re.escape(raw) for raw in raw_to_guid) + b"))"
+    ascii_pattern_bytes = (
+        b"(?=(" + b"|".join(re.escape(guid.encode("ascii")) for guid in guids) + b"))"
     )
 
+    jobs = [
+        (start, min(CHUNK, core_stat.st_size - start), core_stat.st_size)
+        for start in range(0, core_stat.st_size, CHUNK)
+    ]
+    workers = requested_workers if requested_workers is not None else default_worker_count()
+    if workers < 1:
+        raise RuntimeError("Worker count must be at least 1.")
+    workers = min(workers, len(jobs))
+
     candidates = {}
-    seen_base64_keys = set()
     raw_guid_hits = 0
     ascii_guid_hits = 0
     base64_tokens_seen = 0
+    scanned_bytes = 0
     started = time.time()
 
-    def save_candidate(guid, key, source, offset, target_path):
-        key_hex = key.hex().upper()
-        identity = (guid, key_hex)
-        fingerprint = hashlib.sha256(key).hexdigest()[:16]
-        if identity not in candidates:
-            candidates[identity] = {
-                "guid": guid,
-                "key_hex": key_hex,
-                "source": source,
-                "offset": offset,
-                "fingerprint": fingerprint,
-                "utoc_path": target_path,
-                "sources": {source},
-            }
-        else:
-            candidates[identity]["sources"].add(source)
-
-    def offer(guid, key, source, offset):
-        if len(key) != 32:
-            return
-        for target in targets_by_guid[guid]:
-            if valid_directory_key(key, target):
-                save_candidate(guid, key, source, offset, target["path"])
-                return
-
-    def offer_global_base64(key, source, offset):
-        if len(key) != 32:
-            return
-        try:
-            cipher = AES.new(key, AES.MODE_ECB)
-        except Exception:
-            return
-        for guid in guids:
-            for target in targets_by_guid[guid]:
-                if valid_directory_plaintext(cipher.decrypt(target["first"])):
-                    save_candidate(guid, key, source, offset, target["path"])
-                    break
-
-    print("SILVER PALACE 1.0.0.41 — FULL AES KEY DISCOVERY")
+    print("SILVER PALACE 1.0.0.41 — PARALLEL FULL AES KEY DISCOVERY")
     print("CORE=" + str(CORE))
     print("CORE_BYTES=" + str(core_stat.st_size))
     print("CORE_MTIME_NS=" + str(core_stat.st_mtime_ns))
@@ -218,98 +340,47 @@ def main_scan():
     print(f"ENCRYPTED_NONZERO_UTOC_FILES={encrypted_utocs}")
     print(f"UNIQUE_MISSING_GUIDS={len(guids)}")
     print(f"CANONICAL_KEYS_ALREADY_PRESENT={len(known)}")
-    print("SCAN_METHODS=all encrypted local UTOC GUIDs; raw-key windows at 8-byte offsets; global Base64/UTF-16LE key tokens tested against every missing UTOC GUID")
+    print(f"CPU_LOGICAL_COUNT={os.cpu_count() or 0}")
+    print(f"PARALLEL_WORKERS={workers}")
+    print(f"CHUNK_SIZE_MIB={CHUNK // (1024 * 1024)}")
+    print("SCAN_METHODS=all encrypted local UTOC GUIDs; raw-key windows at 8-byte offsets; ASCII GUID windows; global Base64/UTF-16LE key tokens")
     print("KEY_BYTES_ARE_NOT_PRINTED")
     print("", flush=True)
 
-    core_size = core_stat.st_size
-    with open(CORE, "rb") as source_file:
-        start = 0
-        block_index = 0
-        while start < core_size:
-            read_start = max(0, start - CONTEXT)
-            primary_start = start - read_start
-            primary_length = min(CHUNK, core_size - start)
-            read_length = min(primary_start + primary_length + CONTEXT + 64, core_size - read_start)
-            source_file.seek(read_start)
-            data = source_file.read(read_length)
-            primary_end = primary_start + primary_length
-
-            for match in raw_pattern.finditer(data):
-                pos = match.start()
-                if pos < primary_start:
-                    continue
-                if pos >= primary_end:
-                    break
-                raw_guid = match.group(1)
-                guid = raw_to_guid.get(raw_guid)
-                if guid is None:
-                    continue
-                raw_guid_hits += 1
-                for key_offset in RAW_KEY_OFFSETS:
-                    key_start = pos + key_offset
-                    if key_start + 32 <= len(data):
-                        offer(
-                            guid,
-                            data[key_start:key_start + 32],
-                            f"aligned-memory+{key_offset}",
-                            read_start + key_start,
-                        )
-
-            for match in ascii_guid_pattern.finditer(data):
-                pos = match.start()
-                if pos < primary_start:
-                    continue
-                if pos >= primary_end:
-                    break
-                guid = match.group(1).decode("ascii").upper()
-                if guid not in targets_by_guid:
-                    continue
-                ascii_guid_hits += 1
-                for key_offset in ASCII_KEY_OFFSETS:
-                    key_start = pos + key_offset
-                    if key_start + 32 <= len(data):
-                        offer(
-                            guid,
-                            data[key_start:key_start + 32],
-                            f"ascii-guid-memory+{key_offset}",
-                            read_start + key_start,
-                        )
-
-            base64_end = min(len(data), primary_end + 128)
-            for token_match in BASE64_RE.finditer(data, max(0, primary_start - 1), base64_end):
-                token_pos = token_match.start()
-                if token_pos < primary_start:
-                    continue
-                if token_pos >= primary_end:
-                    break
-                base64_tokens_seen += 1
-                decoded = decode_base64_token(token_match.group(0))
-                if decoded is not None:
-                    identity = decoded.hex()
-                    if identity not in seen_base64_keys:
-                        seen_base64_keys.add(identity)
-                        offer_global_base64(decoded, "base64-global", read_start + token_pos)
-
-            for token_match in BASE64_UTF16_RE.finditer(data, max(0, primary_start - 1), base64_end):
-                token_pos = token_match.start()
-                if token_pos < primary_start:
-                    continue
-                if token_pos >= primary_end:
-                    break
-                base64_tokens_seen += 1
-                decoded = decode_base64_utf16_token(token_match.group(0))
-                if decoded is not None:
-                    identity = decoded.hex()
-                    if identity not in seen_base64_keys:
-                        seen_base64_keys.add(identity)
-                        offer_global_base64(decoded, "base64-utf16-global", read_start + token_pos)
-
-            block_index += 1
-            scanned = min(start + primary_length, core_size)
-            if block_index % 8 == 0 or scanned == core_size:
-                print(f"PROGRESS={scanned}/{core_size} ({100.0 * scanned / core_size:.1f}%) | QUICK_VALID_CANDIDATES={len(candidates)}", flush=True)
-            start += primary_length
+    context = multiprocessing.get_context("spawn")
+    with context.Pool(
+        processes=workers,
+        initializer=_initialize_scan_worker,
+        initargs=(
+            str(CORE),
+            raw_pattern_bytes,
+            ascii_pattern_bytes,
+            raw_to_guid,
+            targets_by_guid,
+        ),
+    ) as pool:
+        for index, result in enumerate(pool.imap_unordered(_scan_one_chunk, jobs, chunksize=1), 1):
+            scanned_bytes += result["bytes_scanned"]
+            raw_guid_hits += result["raw_guid_hits"]
+            ascii_guid_hits += result["ascii_guid_hits"]
+            base64_tokens_seen += result["base64_tokens_seen"]
+            for item in result["candidates"]:
+                identity = (item["guid"], item["key_hex"])
+                if identity not in candidates:
+                    candidates[identity] = item
+                else:
+                    candidates[identity]["sources"].update(item["sources"])
+                    if item["offset"] < candidates[identity]["offset"]:
+                        candidates[identity]["offset"] = item["offset"]
+                        candidates[identity]["utoc_path"] = item["utoc_path"]
+            if index % 8 == 0 or index == len(jobs):
+                print(
+                    f"PROGRESS={scanned_bytes}/{core_stat.st_size} "
+                    f"({100.0 * scanned_bytes / core_stat.st_size:.1f}%) "
+                    f"| QUICK_VALID_CANDIDATES={len(candidates)} "
+                    f"| COMPLETED_CHUNKS={index}/{len(jobs)}",
+                    flush=True,
+                )
 
     rows = sorted(candidates.values(), key=lambda item: (item["guid"], item["offset"]))
     with CANDIDATES.open("w", encoding="utf-8", newline="") as output:
@@ -323,13 +394,17 @@ def main_scan():
     os.chmod(CANDIDATES, 0o600)
 
     report = [
-        "SILVER PALACE 1.0.0.41 — FULL AES KEY DISCOVERY",
-        "================================================",
+        "SILVER PALACE 1.0.0.41 — PARALLEL FULL AES KEY DISCOVERY",
+        "=======================================================",
         "Core: ~/sp.multikey_1.0.0.41_full.core",
-        f"Core bytes: {core_size}",
+        f"Core bytes: {core_stat.st_size}",
         f"Core mtime ns: {core_stat.st_mtime_ns}",
         "Core access: read-only",
         "New core capture: NO",
+        f"Worker processes: {workers}",
+        f"Logical CPU count: {os.cpu_count() or 0}",
+        f"Chunk size MiB: {CHUNK // (1024 * 1024)}",
+        f"Chunks processed: {len(jobs)}",
         f"UTOC files enumerated: {len(all_utocs)}",
         f"Encrypted non-zero UTOC files: {encrypted_utocs}",
         f"Malformed/unreadable UTOCs: {malformed_utocs}",
@@ -445,8 +520,11 @@ def merge_verified():
 if __name__ == "__main__":
     parser = argparse.ArgumentParser()
     parser.add_argument("--merge-verified", action="store_true")
+    parser.add_argument("--workers", type=int, default=None, help="Parallel worker processes (default: up to 6, leaving CPU capacity for macOS).")
     args = parser.parse_args()
+    if args.workers is not None and args.workers < 1:
+        parser.error("--workers must be at least 1")
     if args.merge_verified:
         merge_verified()
     else:
-        main_scan()
+        main_scan(args.workers)
