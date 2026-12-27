@@ -166,7 +166,7 @@ var exportCount = 0;
 var foundIds = new HashSet<ulong>();
 var missingIds = new List<ulong>();
 var controlCoordinateMatches = false;
-var mapIdPresentCount = 0;
+var idsWithMapId = new HashSet<ulong>();
 
 void Add(string value = "") => report.AppendLine(value);
 void CsvRow(params string[] values) =>
@@ -300,7 +300,7 @@ foreach (var safeId in safeIds)
                     .ToArray();
                 var mapIdStatus = mapIdValues.Length == 0 ? "ABSENT_IN_DA_PUZZLE_ASSET" : "PRESENT_IN_DA_PUZZLE_ASSET";
                 if (mapIdValues.Length > 0)
-                    mapIdPresentCount++;
+                    idsWithMapId.Add(safeId);
 
                 Add("EXPORT: " + exportName + " | class=" + className);
                 Add("INSTANCE_ID: " + (instanceId.Length > 0 ? instanceId : "MISSING"));
@@ -387,8 +387,8 @@ Add("SAFE_IDS_FOUND_IN_PROVIDER_INDEX: " + foundIds.Count);
 Add("SAFE_IDS_NOT_FOUND_IN_PROVIDER_INDEX: " + missingIds.Count);
 Add("PACKAGE_MATCHES_TOTAL: " + packageMatchCount);
 Add("EXPORTS_SERIALIZED: " + exportCount);
-Add("ASSETS_WITH_MAPID_FIELD: " + mapIdPresentCount);
-Add("ASSETS_WITHOUT_MAPID_FIELD: " + (foundIds.Count - mapIdPresentCount));
+Add("ASSETS_WITH_MAPID_FIELD: " + idsWithMapId.Count);
+Add("ASSETS_WITHOUT_MAPID_FIELD: " + (foundIds.Count - idsWithMapId.Count));
 Add("CONTROL_COORDINATE_CHECK: " + (controlCoordinateMatches ? "PASS" : "FAIL"));
 if (missingIds.Count > 0)
     Add("NOT_FOUND_IDS: " + string.Join(", ", missingIds));
