@@ -84,16 +84,22 @@ def parse_utoc(path):
         "path": str(path.resolve()),
     }
 
-def valid_directory_key(key, target):
+def valid_directory_plaintext(plain):
     try:
-        plain = AES.new(key, AES.MODE_ECB).decrypt(target["first"])
         length = struct.unpack_from("<i", plain)[0]
         if not 3 <= length <= 2048:
             return False
         if plain[4:7] not in (b"../", b"..\\") and plain[4:5] != b"/":
             return False
-        sample = plain[4:16].split(b"\0", 1)[0]
+        sample = plain[4:16].split(b"\\0", 1)[0]
         return len(sample) >= 3 and all(32 <= value < 127 for value in sample)
+    except Exception:
+        return False
+
+def valid_directory_key(key, target):
+    try:
+        cipher = AES.new(key, AES.MODE_ECB)
+        return valid_directory_plaintext(cipher.decrypt(target["first"]))
     except Exception:
         return False
 
@@ -283,8 +289,7 @@ def main_scan():
                     identity = decoded.hex()
                     if identity not in seen_base64_keys:
                         seen_base64_keys.add(identity)
-                        for guid in guids:
-                            offer_global_base64(decoded, "base64-global", read_start + token_pos)
+                        offer_global_base64(decoded, "base64-global", read_start + token_pos)
 
             for token_match in BASE64_UTF16_RE.finditer(data, max(0, primary_start - 1), base64_end):
                 token_pos = token_match.start()
@@ -298,8 +303,7 @@ def main_scan():
                     identity = decoded.hex()
                     if identity not in seen_base64_keys:
                         seen_base64_keys.add(identity)
-                        for guid in guids:
-                            offer_global_base64(decoded, "base64-utf16-global", read_start + token_pos)
+                        offer_global_base64(decoded, "base64-utf16-global", read_start + token_pos)
 
             block_index += 1
             scanned = min(start + primary_length, core_size)
