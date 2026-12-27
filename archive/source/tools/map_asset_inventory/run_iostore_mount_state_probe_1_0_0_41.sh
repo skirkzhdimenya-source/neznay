@@ -197,9 +197,14 @@ EOF
 cp "$MIRROR_RECEIPT" "$REPO_RECEIPT"
 cmp -s "$MIRROR_RECEIPT" "$REPO_RECEIPT" || fail "LOCAL_RECEIPT_COPY_MISMATCH"
 
+STAGED_BEFORE_RECEIPT="$(git -C "$REPO_DIR" diff --cached --name-only | LC_ALL=C sort)"
 git -C "$REPO_DIR" add -- "$RECEIPT_REL"
-test "$(git -C "$REPO_DIR" diff --cached --name-only)" = "$RECEIPT_REL" || fail "UNEXPECTED_RECEIPT_STAGE"
-git -C "$REPO_DIR" commit -m "Finalize existing Core41 IoStore runtime-state probe archive"
+STAGED_AFTER_RECEIPT_ADD="$(git -C "$REPO_DIR" diff --cached --name-only | LC_ALL=C sort)"
+EXPECTED_RECEIPT_STAGED="$(printf '%s\n%s\n' "$STAGED_BEFORE_RECEIPT" "$RECEIPT_REL" | sed '/^$/d' | LC_ALL=C sort -u)"
+test "$STAGED_AFTER_RECEIPT_ADD" = "$EXPECTED_RECEIPT_STAGED" || fail "RECEIPT_STAGING_SCOPE_MISMATCH=$STAGED_AFTER_RECEIPT_ADD"
+git -C "$REPO_DIR" commit --only -m "Finalize existing Core41 IoStore runtime-state probe archive" -- "$RECEIPT_REL"
+STAGED_AFTER_RECEIPT_COMMIT="$(git -C "$REPO_DIR" diff --cached --name-only | LC_ALL=C sort)"
+test "$STAGED_AFTER_RECEIPT_COMMIT" = "$STAGED_BEFORE_RECEIPT" || fail "PREEXISTING_STAGED_CHANGES_NOT_PRESERVED_AFTER_RECEIPT"
 git -C "$REPO_DIR" push origin main
 
 FINAL_HEAD="$(git -C "$REPO_DIR" rev-parse HEAD)"
