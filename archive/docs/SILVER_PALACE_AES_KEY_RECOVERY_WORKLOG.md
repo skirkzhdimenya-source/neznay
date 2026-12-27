@@ -46,13 +46,15 @@ The function at `0x1010CB598` was provisionally labelled a hexadecimal decoder i
 
 ## Remaining unknowns / next concrete inspection
 
-Trace the static configuration source and INI loader before searching more files:
+The follow-up IDA trace narrowed the next source search to the app bundle itself:
 
-1. `0x1010C31DC`: identify the exact string/config object returned to `HYP_Config_QueryStringSetting` and where it is populated (e.g. launch/config overrides versus another source).
-2. `0x10107C8E0`, `0x10107C3E8`, `0x1011373A0`: identify how `IoStoreOnDemand.ini` and the `Cloud` section are resolved and which config cache/file path is used.
-3. `0x1010CE904`, `0x1010D1B5C`, `0x1010D65E8`, `0x1010D69AC`: identify the INI parser and whether the entry data arrives from local storage or a previously loaded config object.
-4. `0x1010CB438`: confirm decoder semantics without printing or persisting key bytes.
-5. Search exact target GUIDs only in source containers/files that the static call chain identifies; continue to require exact UTOC validation.
+1. **Confirmed path base:** `0x10107C8E0` gets `NSBundle.mainBundle.bundlePath`, constructs the candidate file path, and checks it with `access(path, 0)`.
+2. **Confirmed file read:** `0x10107C3E8` also starts from `NSBundle.mainBundle.bundlePath`, then calls `open`, `fstat`, checks file size, and reads the file with `read`. In `HYP_IoStoreOnDemand_ProcessConfig`, the existence check is followed by this reader and then `HYP_IoStoreOnDemand_ParseConfigEntry`.
+3. **Still unresolved:** `0x1010C31DC` is a lazy accessor for a config/string object used by `HYP_Config_QueryStringSetting`; its population source is not yet identified. The presence of `ConfigCacheIni.cpp` source strings alone does not identify the concrete config file or override provider.
+4. **Decoder confirmed:** `0x1010CB438` uses Base64 alphabet lookup tables, rejects invalid symbols and impossible Base64 lengths, and handles trailing `=` padding. `0x1010CB598` is its output-size/allocation wrapper. Do not label this path hex.
+5. `0x1010D65E8` and `0x1010D69AC` are case-insensitive hashed config-entry lookup helpers used by the Cloud parser; they do not themselves identify the storage source.
+
+**Next operation:** perform a read-only search inside the exact installed `SilverPalaceClient` app bundle identified by bundle ID `com.elementagames.silverpalace.apple.app`. Search loose text/config resources for `IoStoreOnDemand.ini`, the `[Cloud]` section, `C=`, and `Ias.EncryptionKey=`. Exclude Paks/UTOC/UCAS and never print values after the GUID separator. Record matching GUIDs and source file paths only. A matching GUID is a lead, not a recovered key; exact target-UTOC `TestAesKey` and mount validation remain mandatory.
 
 Do not return to blind core scanning. Do not attach to the game, read live memory, patch the executable, or change the IDB without a separate justified operation. A future IDA probe must be incremental and reuse existing IDB names. IDAPython reports must be named `IDA_*.txt` and written directly to `~/SilverPalaceMapInventory/ida_map_recon/` for the existing `send_ida_report.sh` helper. The `/tmp` report + terminal-log + `gh` auto-archive contract in `REPOSITORY_RULES.md` applies to Terminal probes, not this IDA-specific sender workflow. Run the applicable pre-delivery checks before giving the user a command.
 
@@ -61,7 +63,7 @@ Do not return to blind core scanning. Do not attach to the game, read live memor
 - The source trace was initially committed by the user as `8b5f0a015b744498d80263bca8c02be7fc044a1e` to `automap-transfer/`. The report has since been moved without content changes to the canonical path above; Git blob SHA remains `d8cd7184f924b5cd779e1634f94dec8c3974cb55`.
 - The three related prior reports listed above were also relocated byte-for-byte from `automap-transfer/` to `archive/reports/probes/`.
 - User-provided terminal output is preserved separately as a normalized Chat Receipt; it is not represented as a byte-identical local terminal log.
-- The repository's currently observed root still contains pre-existing entries beyond `j.txt` and `archive/`. Do not claim root-layout compliance. A full historical root/transfer-folder reorganization remains a separate preservation-sensitive task; no unrelated items were moved in this update.
+- Current GitHub `main` layout was rechecked after the repository migration: the root contains exactly `archive/` and `j.txt`; `j.txt` blob SHA is `a98d75c0060ab55f280e56736b74072cde6618ee`; recursive tree inspection returned `truncated=false` with 1,738 entries. This verifies the remote repository only, not the user's separate local untracked files.
 
 
 ## Prepared next IDA trace — config source and decoder (2026-12-27)
@@ -88,3 +90,15 @@ Repository migration: legacy root-level documentation, `automap-transfer/`, and 
 The existing local `~/SilverPalaceMapInventory/ida_scripts/send_ida_report.sh` remains the only IDA-report sender. It is an external Mac file and was not editable from the GitHub repository operation. Its destination still needs a one-time local adjustment from `~/neznay/automap-transfer/` to `~/neznay/archive/reports/ida/`, preserving the existing selection, SHA-deduplication, commit and push behavior. Do not claim the helper is migrated until it reports the canonical `GITHUB_REPORT` path and the report is read back. The IDA script has not yet been run against the user's live IDB.
 
 Next: resolve the root-layout authorization and verify the existing helper's invocation, then run this exact pinned source in IDA and archive its report through the established path. Do not treat the four stub tests as an IDA execution or as proof of the config source.
+
+
+## Follow-up IDA trace — app-bundle path and Base64 decoder (2026-12-27)
+
+Source: [IDA_IoStore_ConfigSource_Trace_20261227_165705_upload_20261227_170230_13092.txt](../reports/ida/IDA_IoStore_ConfigSource_Trace_20261227_165705_upload_20261227_170230_13092.txt).
+
+- `0x10107C8E0`: obtains `NSBundle.mainBundle.bundlePath`, combines it with the path argument, converts the path for the filesystem API, and calls `access(path, 0)`. This is the existence check used by the IoStore On-Demand consumer.
+- `0x10107C3E8`: independently obtains the same main-bundle path, constructs the file path, calls `open`, `fstat`, enforces a size bound, and reads the file with `read`. The caller at `0x1023B9E18` performs the check, then reads and passes the result to the Cloud-entry parser.
+- This identifies the **app bundle path** as the next concrete filesystem target. The previous 135-file configuration sweep did not establish that it had checked this exact bundle root/path; do not broaden back into Paks.
+- `0x1010CB438` is confirmed as a Base64 decoder by its alphabet-table lookups, symbol validation, and padding/length handling. `0x1010CB598` calculates output size and calls it.
+- `0x1010C31DC` remains unresolved as a provenance source: it lazily initializes and returns a config object, but this trace does not show which file, launch override, or config provider populates it.
+- This trace is static/read-only; its report states no IDB renames/comments, byte patches, process attach, live-memory read, core scan, or AES-key extraction. It does not prove that either remaining GUID appears in the app bundle or that any key is valid.
