@@ -484,3 +484,15 @@ The runner has been corrected to:
 A second static review of `sub_10238D078` corrected the mount-manager result record size. Its array stride is `(index << 6) - (index << 3) = 0x38`, not `0x40`. Its fields remain: path FString `+0x00`, mount-point FString `+0x10`, order `+0x20`, GUID `+0x24`, raw copied status dword `+0x34`; the record ends at `+0x38`. The probe now reads exactly 0x38 bytes, avoiding the next record. GUID byte order follows the already validated `guid_memory_bytes` method in `ProbeCurrent41MapKeysFullDump.py`.
 
 No core was opened by the failed first runner attempt, and no new core was captured. The corrected probe still requires its self-tests to pass before its read-only pass over the existing core.
+
+## 2026-12-27 — Runtime-state probe runner Git-count parsing correction
+
+The user's first run after updating to commit `31b365c` stopped before opening the existing core with:
+
+```
+ERROR=LOCAL_MAIN_DIVERGED_FROM_ORIGIN=0	0
+```
+
+The local and remote `main` refs were synchronized. The runner compared the output of `git rev-list --left-right --count` against the literal string `0 0`, but Git separates the two counts with a tab. This was a runner-only formatting bug; no core scan began and the existing core was not modified.
+
+Correction: parse the two whitespace-separated counts with Bash `read -r`, validate that both are numeric, then require both to equal zero. A genuine ahead/behind condition remains a hard stop. No local worktree files are reset, cleaned, stashed, or staged by this correction.
