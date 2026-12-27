@@ -3,9 +3,9 @@
   "project": "Silver Palace / SilverPalaceClient",
   "image_base": "0x100000000",
   "purpose": "Canonical cumulative recovery registry for IDA function names/comments. Ordinary incremental probes must not embed or reapply this file.",
-  "state": "123 entries total: 107 previously verified entries, 9 CP26 entries applied and verified, and 7 additional entries from subsequent verified IDA deltas.",
-  "source_script": "archive/source/tools/map_asset_inventory/chest_probe/ida/ida_ios_commandline_config_provenance_trace.py",
-  "source_report": "archive/reports/ida/IDA_IOS_CommandLine_Config_Provenance_Trace_20261227_175453_upload_20261227_175531_31021.txt",
+  "state": "126 entries total: 107 previously verified entries, 9 CP26 entries applied and verified, and 10 additional entries from subsequent verified IDA deltas.",
+  "source_script": "archive/source/tools/map_asset_inventory/chest_probe/ida/ida_ios_commandline_setting_file_provider_trace.py",
+  "source_report": "archive/reports/ida/IDA_IOS_CommandLine_Setting_File_Provider_Trace_20261227_180044_upload_20261227_180126_33142.txt",
   "entries": [
     {
       "ea": "0x1073FA658",
@@ -743,7 +743,25 @@
       "ea": "0x1014899EC",
       "name": "IOS_AssembleCommandLine",
       "confidence": "CONFIRMED",
-      "evidence": "Builds the iOS engine command line from bundle/Documents command-line sources, NSUserDefaults ReplacementCL/AppendCL values, supplied argument strings, and the process-argv-derived global string at 0x10D57DD28; logs Combined iOS Commandline and passes the result into the engine startup path."
+      "evidence": "Builds the iOS engine command line from bundle/Documents path candidates, NSUserDefaults keys I/ReplacementCL and I/AppendCL, supplied URL-callback argument strings, and the process-argv-derived global string at 0x10D57DD28; logs Combined iOS Commandline and passes the result into the engine startup path."
+    },
+    {
+      "ea": "0x10107D4EC",
+      "name": "IOS_UserDefaults_GetStringForSectionKey",
+      "confidence": "CONFIRMED",
+      "evidence": "Calls NSUserDefaults.standardUserDefaults, forms the lookup key from its second and third arguments through IOS_UserDefaults_BuildSectionKey, calls -[NSUserDefaults fb_objectForKey:], converts the returned string to UTF-16, and reports whether a value was found. The iOS command-line caller resolves I/ReplacementCL and I/AppendCL."
+    },
+    {
+      "ea": "0x1014965A0",
+      "name": "IOS_AppendCommandLineFileContents",
+      "confidence": "CONFIRMED",
+      "evidence": "Converts its supplied UTF-16 path to a C string, calls the fopen import with mode r, reads the first line using fgets, trims trailing newline characters, converts the line to UTF-16, and appends it to the global command-line buffer through CommandLine_AppendText. The caller currently supplies app-bundle/Documents path candidates with a trailing slash; a filename suffix is not visible in the traced caller."
+    },
+    {
+      "ea": "0x1010CBDCC",
+      "name": "CommandLine_AppendText",
+      "confidence": "CONFIRMED",
+      "evidence": "Finds the end of the primary global UTF-16 command-line buffer, appends the supplied text within its fixed capacity, then invokes 0x1010CBAF0 for secondary command-line processing."
     }
   ],
   "last_update": {
