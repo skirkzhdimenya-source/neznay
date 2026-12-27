@@ -1,0 +1,1397 @@
+SILVER PALACE 1.0.0.41 — DIRECT CUE4PARSE FULL KEY VALIDATION
+=============================================================
+Core: /Users/denisrazuvaev/sp.multikey_1.0.0.41_full.core
+Core bytes: 11599642624
+Core access: read-only; only candidate key and adjacent GUID ranges are read
+Full core rescan: NO
+Source validation report: /Users/denisrazuvaev/neznay/automap-transfer/SilverPalace_Current41_CUE4Parse_20261227_130800_34573.txt
+Rows requested: 117
+Confirmation requires GUID adjacency, TestAesKey PASS, and successful exact IoStoreReader.Mount().
+AES key bytes are never included in this report.
+
+CANDIDATE 1/117 063ACD4F429FB6AF38BCF2BE5402A0DC
+  Fingerprint_in_original_report=69edae738fa482d5
+  Core_key_offset=9786285648
+  UTOC_basename=pakchunk21-artreseffectres-iosclient_27_p.utoc
+  Fingerprint_matches_report=True
+  GUID_immediately_before_key_matches_UTOC=True
+  UTOC_PATH_MATCH_COUNT=1
+  EXACT_UTOC_MOUNTED=/Users/denisrazuvaev/Library/Containers/com.elementagames.silverpalace.apple/Data/Documents/SilverPalace/PersistentDownloadDir/Paks/Normal-1.0.0.40-001/pakchunk21-artreseffectres-iosclient_27_p.utoc
+  MOUNT_POINT=SilverPalace/Content/ArtRes/EffectRes/
+  FILE_COUNT=6
+  RESULT=EXACT_UTOC_MOUNTED
+
+CANDIDATE 2/117 070749FD4DA9D95627D65381229F0A94
+  Fingerprint_in_original_report=16f812067d6d99b7
+  Core_key_offset=9786305192
+  UTOC_basename=pakchunk8ae-mapswpsp_ow_main_eight_and_nine-iosclient_25_p.utoc
+  Fingerprint_matches_report=True
+  GUID_immediately_before_key_matches_UTOC=True
+  UTOC_PATH_MATCH_COUNT=1
+  EXACT_UTOC_MOUNTED=/Users/denisrazuvaev/Library/Containers/com.elementagames.silverpalace.apple/Data/Documents/SilverPalace/PersistentDownloadDir/Paks/Normal-1.0.0.38-001/pakchunk8ae-mapswpsp_ow_main_eight_and_nine-iosclient_25_p.utoc
+  MOUNT_POINT=SilverPalace/Content/Maps/WP/SP_OW_Main/SP_OW_Main/_Generated_/
+  FILE_COUNT=5
+  RESULT=EXACT_UTOC_MOUNTED
+
+CANDIDATE 3/117 071DE8ED406FD554BBDF52B50CA94775
+  Fingerprint_in_original_report=3cf1dd95105420f1
+  Core_key_offset=9786302224
+  UTOC_basename=pakchunk8ac-mapswpsp_ow_main_four_and_five-iosclient_24_p.utoc
+  Fingerprint_matches_report=True
+  GUID_immediately_before_key_matches_UTOC=True
+  UTOC_PATH_MATCH_COUNT=1
+  EXACT_UTOC_MOUNTED=/Users/denisrazuvaev/Library/Containers/com.elementagames.silverpalace.apple/Data/Documents/SilverPalace/PersistentDownloadDir/Paks/Normal-1.0.0.37-001/pakchunk8ac-mapswpsp_ow_main_four_and_five-iosclient_24_p.utoc
+  MOUNT_POINT=SilverPalace/Content/Maps/WP/SP_OW_Main/SP_OW_Main/_Generated_/
+  FILE_COUNT=2
+  RESULT=EXACT_UTOC_MOUNTED
+
+CANDIDATE 4/117 0ABD57FF4AF611A7F7A25C8BE5E77643
+  Fingerprint_in_original_report=6173d931b749f6de
+  Core_key_offset=9786296904
+  UTOC_basename=pakchunk51-extra-iosclient_25_p.utoc
+  Fingerprint_matches_report=True
+  GUID_immediately_before_key_matches_UTOC=True
+  UTOC_PATH_MATCH_COUNT=1
+  EXACT_UTOC_MOUNTED=/Users/denisrazuvaev/Library/Containers/com.elementagames.silverpalace.apple/Data/Documents/SilverPalace/PersistentDownloadDir/Paks/Normal-1.0.0.38-001/pakchunk51-extra-iosclient_25_p.utoc
+  MOUNT_POINT=SilverPalace/Content/SPSkill/
+  FILE_COUNT=15
+  RESULT=EXACT_UTOC_MOUNTED
+
+CANDIDATE 5/117 0AC758614E39B06281A7F7B839D91391
+  Fingerprint_in_original_report=41a3708c94a10a79
+  Core_key_offset=9786305136
+  UTOC_basename=pakchunk8ae-mapswpsp_ow_main_eight_and_nine-iosclient_24_p.utoc
+  Fingerprint_matches_report=True
+  GUID_immediately_before_key_matches_UTOC=True
+  UTOC_PATH_MATCH_COUNT=1
+  EXACT_UTOC_MOUNTED=/Users/denisrazuvaev/Library/Containers/com.elementagames.silverpalace.apple/Data/Documents/SilverPalace/PersistentDownloadDir/Paks/Normal-1.0.0.37-001/pakchunk8ae-mapswpsp_ow_main_eight_and_nine-iosclient_24_p.utoc
+  MOUNT_POINT=SilverPalace/Content/Maps/WP/SP_OW_Main/SP_OW_Main/_Generated_/
+  FILE_COUNT=5
+  RESULT=EXACT_UTOC_MOUNTED
+
+CANDIDATE 6/117 0DD2F4A04302BA05908C9CA8FB256336
+  Fingerprint_in_original_report=389c3fed8aeca6a5
+  Core_key_offset=9786278928
+  UTOC_basename=pakchunk10-mapswpsp_ow_main_a_to_m-iosclient_26_p.utoc
+  Fingerprint_matches_report=True
+  GUID_immediately_before_key_matches_UTOC=True
+  UTOC_PATH_MATCH_COUNT=1
+  EXACT_UTOC_MOUNTED=/Users/denisrazuvaev/Library/Containers/com.elementagames.silverpalace.apple/Data/Documents/SilverPalace/PersistentDownloadDir/Paks/Normal-1.0.0.39-001/pakchunk10-mapswpsp_ow_main_a_to_m-iosclient_26_p.utoc
+  MOUNT_POINT=SilverPalace/Content/Maps/WP/SP_OW_Main/SP_OW_Main/_Generated_/
+  FILE_COUNT=5
+  RESULT=EXACT_UTOC_MOUNTED
+
+CANDIDATE 7/117 0EA417F145A39E0780E5E79DBAC390DD
+  Fingerprint_in_original_report=d3e59193f652388e
+  Core_key_offset=9786292256
+  UTOC_basename=pakchunk31-artresenvres-iosclient_25_p.utoc
+  Fingerprint_matches_report=True
+  GUID_immediately_before_key_matches_UTOC=True
+  UTOC_PATH_MATCH_COUNT=1
+  EXACT_UTOC_MOUNTED=/Users/denisrazuvaev/Library/Containers/com.elementagames.silverpalace.apple/Data/Documents/SilverPalace/PersistentDownloadDir/Paks/Normal-1.0.0.38-001/pakchunk31-artresenvres-iosclient_25_p.utoc
+  MOUNT_POINT=SilverPalace/Content/ArtRes/EnvRes/MatLib/Landscape/Textures/GlobalMap/
+  FILE_COUNT=2
+  RESULT=EXACT_UTOC_MOUNTED
+
+CANDIDATE 8/117 101A049B449298C17489E6B213C7EC49
+  Fingerprint_in_original_report=93f395e9f3f2169b
+  Core_key_offset=9786278704
+  UTOC_basename=pakchunk10-mapswpsp_ow_main_a_to_m-iosclient_22_p.utoc
+  Fingerprint_matches_report=True
+  GUID_immediately_before_key_matches_UTOC=True
+  UTOC_PATH_MATCH_COUNT=1
+  EXACT_UTOC_MOUNTED=/Users/denisrazuvaev/Library/Containers/com.elementagames.silverpalace.apple/Data/Documents/SilverPalace/PersistentDownloadDir/Paks/Normal-1.0.0.35-001/pakchunk10-mapswpsp_ow_main_a_to_m-iosclient_22_p.utoc
+  MOUNT_POINT=SilverPalace/Content/Maps/WP/SP_OW_Main/SP_OW_Main/_Generated_/
+  FILE_COUNT=5
+  RESULT=EXACT_UTOC_MOUNTED
+
+CANDIDATE 9/117 12A369FD4BD917B017A97A9CAFC97F65
+  Fingerprint_in_original_report=ffdff29dcc7f2a86
+  Core_key_offset=9786281168
+  UTOC_basename=pakchunk13-mapswp-iosclient_24_p.utoc
+  Fingerprint_matches_report=True
+  GUID_immediately_before_key_matches_UTOC=True
+  UTOC_PATH_MATCH_COUNT=1
+  EXACT_UTOC_MOUNTED=/Users/denisrazuvaev/Library/Containers/com.elementagames.silverpalace.apple/Data/Documents/SilverPalace/PersistentDownloadDir/Paks/Normal-1.0.0.37-001/pakchunk13-mapswp-iosclient_24_p.utoc
+  MOUNT_POINT=SilverPalace/Content/Maps/WP/SpecialSystemLevel/
+  FILE_COUNT=2
+  RESULT=EXACT_UTOC_MOUNTED
+
+CANDIDATE 10/117 13AC94AE499AAB2E947BF980797CB78C
+  Fingerprint_in_original_report=e0386e88efbd2870
+  Core_key_offset=9786296848
+  UTOC_basename=pakchunk51-extra-iosclient_24_p.utoc
+  Fingerprint_matches_report=True
+  GUID_immediately_before_key_matches_UTOC=True
+  UTOC_PATH_MATCH_COUNT=1
+  EXACT_UTOC_MOUNTED=/Users/denisrazuvaev/Library/Containers/com.elementagames.silverpalace.apple/Data/Documents/SilverPalace/PersistentDownloadDir/Paks/Normal-1.0.0.37-001/pakchunk51-extra-iosclient_24_p.utoc
+  MOUNT_POINT=SilverPalace/Content/
+  FILE_COUNT=9
+  RESULT=EXACT_UTOC_MOUNTED
+
+CANDIDATE 11/117 150B51BD4323281753A737BEE9BE9625
+  Fingerprint_in_original_report=8165723a754b72bb
+  Core_key_offset=9459202384
+  UTOC_basename=pakchunk11-mapswpsp_ow_main_n_to_z-iosclient_23_p.utoc
+  Fingerprint_matches_report=True
+  GUID_immediately_before_key_matches_UTOC=True
+  UTOC_PATH_MATCH_COUNT=1
+  EXACT_UTOC_MOUNTED=/Users/denisrazuvaev/Library/Containers/com.elementagames.silverpalace.apple/Data/Documents/SilverPalace/PersistentDownloadDir/Paks/Normal-1.0.0.36-001/pakchunk11-mapswpsp_ow_main_n_to_z-iosclient_23_p.utoc
+  MOUNT_POINT=SilverPalace/Content/Maps/WP/SP_OW_Main/SP_OW_Main/_Generated_/
+  FILE_COUNT=3
+  RESULT=EXACT_UTOC_MOUNTED
+
+CANDIDATE 12/117 1EA6E17A4B08A5D7D221BBB1C79C19C0
+  Fingerprint_in_original_report=e5ccf92a2f57df6d
+  Core_key_offset=9786287664
+  UTOC_basename=pakchunk27ab-artresenvopenworldstaticmeshpoiitoq-iosclient_20_p.utoc
+  Fingerprint_matches_report=True
+  GUID_immediately_before_key_matches_UTOC=True
+  UTOC_PATH_MATCH_COUNT=1
+  EXACT_UTOC_MOUNTED=/Users/denisrazuvaev/Library/Containers/com.elementagames.silverpalace.apple/Data/Documents/SilverPalace/PersistentDownloadDir/Paks/Normal-1.0.0.33-001/pakchunk27ab-artresenvopenworldstaticmeshpoiitoq-iosclient_20_p.utoc
+  MOUNT_POINT=SilverPalace/Content/ArtRes/EnvRes/OpenWorld/PeerageDistrict/StaticMesh/POI/PrestonVilla/PD_PrestonVilla_In/
+  FILE_COUNT=6
+  RESULT=EXACT_UTOC_MOUNTED
+
+CANDIDATE 13/117 1F14434746633A2EA7DF4980B8900767
+  Fingerprint_in_original_report=fc2299aa79854c5a
+  Core_key_offset=9786283240
+  UTOC_basename=pakchunk19d-artrescharresboss-iosclient_22_p.utoc
+  Fingerprint_matches_report=True
+  GUID_immediately_before_key_matches_UTOC=True
+  UTOC_PATH_MATCH_COUNT=1
+  EXACT_UTOC_MOUNTED=/Users/denisrazuvaev/Library/Containers/com.elementagames.silverpalace.apple/Data/Documents/SilverPalace/PersistentDownloadDir/Paks/Normal-1.0.0.35-001/pakchunk19d-artrescharresboss-iosclient_22_p.utoc
+  MOUNT_POINT=SilverPalace/Content/ArtRes/CharRes/Boss/AshleyBoss/Textures/Role/
+  FILE_COUNT=15
+  RESULT=EXACT_UTOC_MOUNTED
+
+CANDIDATE 14/117 215369C54255350E78550286D34AF09E
+  Fingerprint_in_original_report=08df2ca0d54d86cf
+  Core_key_offset=9786295616
+  UTOC_basename=pakchunk41-audio-iosclient_23_p.utoc
+  Fingerprint_matches_report=True
+  GUID_immediately_before_key_matches_UTOC=True
+  UTOC_PATH_MATCH_COUNT=1
+  EXACT_UTOC_MOUNTED=/Users/denisrazuvaev/Library/Containers/com.elementagames.silverpalace.apple/Data/Documents/SilverPalace/PersistentDownloadDir/Paks/Normal-1.0.0.36-001/pakchunk41-audio-iosclient_23_p.utoc
+  MOUNT_POINT=SilverPalace/Content/Audio/WwiseAudio/Events/v1/
+  FILE_COUNT=2
+  RESULT=EXACT_UTOC_MOUNTED
+
+CANDIDATE 15/117 25B28E2C44D3E38403B202BDB9A95FAA
+  Fingerprint_in_original_report=1bb4525599945e5f
+  Core_key_offset=9786303512
+  UTOC_basename=pakchunk8ad-mapswpsp_ow_main_six_and_seven-iosclient_23_p.utoc
+  Fingerprint_matches_report=True
+  GUID_immediately_before_key_matches_UTOC=True
+  UTOC_PATH_MATCH_COUNT=1
+  EXACT_UTOC_MOUNTED=/Users/denisrazuvaev/Library/Containers/com.elementagames.silverpalace.apple/Data/Documents/SilverPalace/PersistentDownloadDir/Paks/Normal-1.0.0.36-001/pakchunk8ad-mapswpsp_ow_main_six_and_seven-iosclient_23_p.utoc
+  MOUNT_POINT=SilverPalace/Content/Maps/WP/SP_OW_Main/SP_OW_Main/_Generated_/
+  FILE_COUNT=3
+  RESULT=EXACT_UTOC_MOUNTED
+
+CANDIDATE 16/117 25C5076241153501D472149FF0471F67
+  Fingerprint_in_original_report=540458782bed98a0
+  Core_key_offset=9786288056
+  UTOC_basename=pakchunk27ab-artresenvopenworldstaticmeshpoiitoq-iosclient_27_p.utoc
+  Fingerprint_matches_report=True
+  GUID_immediately_before_key_matches_UTOC=True
+  UTOC_PATH_MATCH_COUNT=1
+  EXACT_UTOC_MOUNTED=/Users/denisrazuvaev/Library/Containers/com.elementagames.silverpalace.apple/Data/Documents/SilverPalace/PersistentDownloadDir/Paks/Normal-1.0.0.40-001/pakchunk27ab-artresenvopenworldstaticmeshpoiitoq-iosclient_27_p.utoc
+  MOUNT_POINT=SilverPalace/Content/ArtRes/EnvRes/OpenWorld/PeerageDistrict/StaticMesh/POI/PrestonVilla/PD_PrestonVilla_In/
+  FILE_COUNT=6
+  RESULT=EXACT_UTOC_MOUNTED
+
+CANDIDATE 17/117 2857C50546DFB370B74FBE8085921783
+  Fingerprint_in_original_report=7a0e7cea822b5f77
+  Core_key_offset=9786285312
+  UTOC_basename=pakchunk21-artreseffectres-iosclient_21_p.utoc
+  Fingerprint_matches_report=True
+  GUID_immediately_before_key_matches_UTOC=True
+  UTOC_PATH_MATCH_COUNT=1
+  EXACT_UTOC_MOUNTED=/Users/denisrazuvaev/Library/Containers/com.elementagames.silverpalace.apple/Data/Documents/SilverPalace/PersistentDownloadDir/Paks/Normal-1.0.0.34-001/pakchunk21-artreseffectres-iosclient_21_p.utoc
+  MOUNT_POINT=SilverPalace/Content/ArtRes/EffectRes/
+  FILE_COUNT=3
+  RESULT=EXACT_UTOC_MOUNTED
+
+CANDIDATE 18/117 2BFCDB0E480E819DBAB850BC5A6DCA58
+  Fingerprint_in_original_report=b652bc62d86e1ef5
+  Core_key_offset=9459202216
+  UTOC_basename=pakchunk11-mapswpsp_ow_main_n_to_z-iosclient_20_p.utoc
+  Fingerprint_matches_report=True
+  GUID_immediately_before_key_matches_UTOC=True
+  UTOC_PATH_MATCH_COUNT=1
+  EXACT_UTOC_MOUNTED=/Users/denisrazuvaev/Library/Containers/com.elementagames.silverpalace.apple/Data/Documents/SilverPalace/PersistentDownloadDir/Paks/Normal-1.0.0.33-001/pakchunk11-mapswpsp_ow_main_n_to_z-iosclient_20_p.utoc
+  MOUNT_POINT=SilverPalace/Content/Maps/WP/SP_OW_Main/SP_OW_Main/_Generated_/
+  FILE_COUNT=3
+  RESULT=EXACT_UTOC_MOUNTED
+
+CANDIDATE 19/117 2CD387454D38401468CEB59833683778
+  Fingerprint_in_original_report=a754f0d8d61da988
+  Core_key_offset=9786283520
+  UTOC_basename=pakchunk19d-artrescharresboss-iosclient_27_p.utoc
+  Fingerprint_matches_report=True
+  GUID_immediately_before_key_matches_UTOC=True
+  UTOC_PATH_MATCH_COUNT=1
+  EXACT_UTOC_MOUNTED=/Users/denisrazuvaev/Library/Containers/com.elementagames.silverpalace.apple/Data/Documents/SilverPalace/PersistentDownloadDir/Paks/Normal-1.0.0.40-001/pakchunk19d-artrescharresboss-iosclient_27_p.utoc
+  MOUNT_POINT=SilverPalace/Content/ArtRes/CharRes/Boss/AshleyBoss/Textures/Role/
+  FILE_COUNT=15
+  RESULT=EXACT_UTOC_MOUNTED
+
+CANDIDATE 20/117 3455B7BA4BBC2BC46365C39BE37765EB
+  Fingerprint_in_original_report=a8cece43e18e4757
+  Core_key_offset=9786288784
+  UTOC_basename=pakchunk27bb-artresenvopenworldstaticmesh-iosclient_7_p.utoc
+  Fingerprint_matches_report=True
+  GUID_immediately_before_key_matches_UTOC=True
+  UTOC_PATH_MATCH_COUNT=1
+  TEST_AES_KEY_FAILED_PATH=/Users/denisrazuvaev/Library/Containers/com.elementagames.silverpalace.apple/Data/Documents/SilverPalace/PersistentDownloadDir/Paks/Normal-1.0.0.17-001
+  RESULT=NO_EXACT_UTOC_MOUNT
+
+CANDIDATE 21/117 37866CFC47150995B7423487A04AF9E9
+  Fingerprint_in_original_report=317d783ebcb38007
+  Core_key_offset=9786287608
+  UTOC_basename=pakchunk27ab-artresenvopenworldstaticmeshpoiitoq-iosclient_1_p.utoc
+  Fingerprint_matches_report=True
+  GUID_immediately_before_key_matches_UTOC=True
+  UTOC_PATH_MATCH_COUNT=1
+  TEST_AES_KEY_FAILED_PATH=/Users/denisrazuvaev/Library/Containers/com.elementagames.silverpalace.apple/Data/Documents/SilverPalace/PersistentDownloadDir/Paks/Normal-1.0.0.10-001
+  RESULT=NO_EXACT_UTOC_MOUNT
+
+CANDIDATE 22/117 380C1B974E6C4010A0E12BB6F2AB10AC
+  Fingerprint_in_original_report=c132f0c560805857
+  Core_key_offset=9459202440
+  UTOC_basename=pakchunk11-mapswpsp_ow_main_n_to_z-iosclient_24_p.utoc
+  Fingerprint_matches_report=True
+  GUID_immediately_before_key_matches_UTOC=True
+  UTOC_PATH_MATCH_COUNT=1
+  EXACT_UTOC_MOUNTED=/Users/denisrazuvaev/Library/Containers/com.elementagames.silverpalace.apple/Data/Documents/SilverPalace/PersistentDownloadDir/Paks/Normal-1.0.0.37-001/pakchunk11-mapswpsp_ow_main_n_to_z-iosclient_24_p.utoc
+  MOUNT_POINT=SilverPalace/Content/Maps/WP/SP_OW_Main/SP_OW_Main/_Generated_/
+  FILE_COUNT=5
+  RESULT=EXACT_UTOC_MOUNTED
+
+CANDIDATE 23/117 39385EBC4446E9C66C70D4982C98DF00
+  Fingerprint_in_original_report=e539f43aeaf4cfa6
+  Core_key_offset=9786303344
+  UTOC_basename=pakchunk8ad-mapswpsp_ow_main_six_and_seven-iosclient_20_p.utoc
+  Fingerprint_matches_report=True
+  GUID_immediately_before_key_matches_UTOC=True
+  UTOC_PATH_MATCH_COUNT=1
+  EXACT_UTOC_MOUNTED=/Users/denisrazuvaev/Library/Containers/com.elementagames.silverpalace.apple/Data/Documents/SilverPalace/PersistentDownloadDir/Paks/Normal-1.0.0.33-001/pakchunk8ad-mapswpsp_ow_main_six_and_seven-iosclient_20_p.utoc
+  MOUNT_POINT=SilverPalace/Content/Maps/WP/SP_OW_Main/SP_OW_Main/_Generated_/
+  FILE_COUNT=3
+  RESULT=EXACT_UTOC_MOUNTED
+
+CANDIDATE 24/117 3BB4081940E0A1308A3799A05B6E92FE
+  Fingerprint_in_original_report=a983db5e5feb2205
+  Core_key_offset=9459202272
+  UTOC_basename=pakchunk11-mapswpsp_ow_main_n_to_z-iosclient_21_p.utoc
+  Fingerprint_matches_report=True
+  GUID_immediately_before_key_matches_UTOC=True
+  UTOC_PATH_MATCH_COUNT=1
+  EXACT_UTOC_MOUNTED=/Users/denisrazuvaev/Library/Containers/com.elementagames.silverpalace.apple/Data/Documents/SilverPalace/PersistentDownloadDir/Paks/Normal-1.0.0.34-001/pakchunk11-mapswpsp_ow_main_n_to_z-iosclient_21_p.utoc
+  MOUNT_POINT=SilverPalace/Content/Maps/WP/SP_OW_Main/SP_OW_Main/_Generated_/
+  FILE_COUNT=3
+  RESULT=EXACT_UTOC_MOUNTED
+
+CANDIDATE 25/117 40588EEA478A80BEF4C2808F145AF0D6
+  Fingerprint_in_original_report=2cc602345a679e41
+  Core_key_offset=9786304912
+  UTOC_basename=pakchunk8ae-mapswpsp_ow_main_eight_and_nine-iosclient_20_p.utoc
+  Fingerprint_matches_report=True
+  GUID_immediately_before_key_matches_UTOC=True
+  UTOC_PATH_MATCH_COUNT=1
+  EXACT_UTOC_MOUNTED=/Users/denisrazuvaev/Library/Containers/com.elementagames.silverpalace.apple/Data/Documents/SilverPalace/PersistentDownloadDir/Paks/Normal-1.0.0.33-001/pakchunk8ae-mapswpsp_ow_main_eight_and_nine-iosclient_20_p.utoc
+  MOUNT_POINT=SilverPalace/Content/Maps/WP/SP_OW_Main/SP_OW_Main/_Generated_/
+  FILE_COUNT=5
+  RESULT=EXACT_UTOC_MOUNTED
+
+CANDIDATE 26/117 416AAC4D416BDE6F8913DC8F35AB6784
+  Fingerprint_in_original_report=ce5e04a8ff1287da
+  Core_key_offset=9786295504
+  UTOC_basename=pakchunk41-audio-iosclient_21_p.utoc
+  Fingerprint_matches_report=True
+  GUID_immediately_before_key_matches_UTOC=True
+  UTOC_PATH_MATCH_COUNT=1
+  EXACT_UTOC_MOUNTED=/Users/denisrazuvaev/Library/Containers/com.elementagames.silverpalace.apple/Data/Documents/SilverPalace/PersistentDownloadDir/Paks/Normal-1.0.0.34-001/pakchunk41-audio-iosclient_21_p.utoc
+  MOUNT_POINT=SilverPalace/Content/Audio/WwiseAudio/Events/v1/
+  FILE_COUNT=2
+  RESULT=EXACT_UTOC_MOUNTED
+
+CANDIDATE 27/117 43EB47C64860D9EC987F15914DBBF30F
+  Fingerprint_in_original_report=c3269cae6f4d0e42
+  Core_key_offset=9786283576
+  UTOC_basename=pakchunk19d-artrescharresboss-iosclient_28_p.utoc
+  Fingerprint_matches_report=True
+  GUID_immediately_before_key_matches_UTOC=True
+  UTOC_PATH_MATCH_COUNT=1
+  EXACT_UTOC_MOUNTED=/Users/denisrazuvaev/Library/Containers/com.elementagames.silverpalace.apple/Data/Documents/SilverPalace/PersistentDownloadDir/Paks/Normal-1.0.0.41-001/pakchunk19d-artrescharresboss-iosclient_28_p.utoc
+  MOUNT_POINT=SilverPalace/Content/ArtRes/CharRes/Boss/AshleyBoss/Textures/Role/
+  FILE_COUNT=15
+  RESULT=EXACT_UTOC_MOUNTED
+
+CANDIDATE 28/117 464CCD81435B9B1756676BBAB7E2C5AB
+  Fingerprint_in_original_report=013289bc70843c4b
+  Core_key_offset=9786290912
+  UTOC_basename=pakchunk30-artresanimresftohsplit04-iosclient_21_p.utoc
+  Fingerprint_matches_report=True
+  GUID_immediately_before_key_matches_UTOC=True
+  UTOC_PATH_MATCH_COUNT=1
+  EXACT_UTOC_MOUNTED=/Users/denisrazuvaev/Library/Containers/com.elementagames.silverpalace.apple/Data/Documents/SilverPalace/PersistentDownloadDir/Paks/Normal-1.0.0.34-001/pakchunk30-artresanimresftohsplit04-iosclient_21_p.utoc
+  MOUNT_POINT=SilverPalace/Content/ArtRes/AnimRes/Hero/Rosy/PlotEdit/Action/
+  FILE_COUNT=2
+  RESULT=EXACT_UTOC_MOUNTED
+
+CANDIDATE 29/117 4692F5C54D3760690E1858A901661529
+  Fingerprint_in_original_report=4401bdff8a8d591b
+  Core_key_offset=9786295448
+  UTOC_basename=pakchunk41-audio-iosclient_20_p.utoc
+  Fingerprint_matches_report=True
+  GUID_immediately_before_key_matches_UTOC=True
+  UTOC_PATH_MATCH_COUNT=1
+  EXACT_UTOC_MOUNTED=/Users/denisrazuvaev/Library/Containers/com.elementagames.silverpalace.apple/Data/Documents/SilverPalace/PersistentDownloadDir/Paks/Normal-1.0.0.33-001/pakchunk41-audio-iosclient_20_p.utoc
+  MOUNT_POINT=SilverPalace/Content/Audio/WwiseAudio/Events/v1/
+  FILE_COUNT=2
+  RESULT=EXACT_UTOC_MOUNTED
+
+CANDIDATE 30/117 4E075C08423EA35082FF45A42EC7E97C
+  Fingerprint_in_original_report=fe1994e74fcf90c8
+  Core_key_offset=9459202552
+  UTOC_basename=pakchunk11-mapswpsp_ow_main_n_to_z-iosclient_26_p.utoc
+  Fingerprint_matches_report=True
+  GUID_immediately_before_key_matches_UTOC=True
+  UTOC_PATH_MATCH_COUNT=1
+  EXACT_UTOC_MOUNTED=/Users/denisrazuvaev/Library/Containers/com.elementagames.silverpalace.apple/Data/Documents/SilverPalace/PersistentDownloadDir/Paks/Normal-1.0.0.39-001/pakchunk11-mapswpsp_ow_main_n_to_z-iosclient_26_p.utoc
+  MOUNT_POINT=SilverPalace/Content/Maps/WP/SP_OW_Main/SP_OW_Main/_Generated_/
+  FILE_COUNT=3
+  RESULT=EXACT_UTOC_MOUNTED
+
+CANDIDATE 31/117 4F03C3784F88EBBFF5E3B394E0AB3036
+  Fingerprint_in_original_report=7c95abf96301c06f
+  Core_key_offset=9786300488
+  UTOC_basename=pakchunk8aa-mapswpsp_ow_main_zero_and_one-iosclient_20_p.utoc
+  Fingerprint_matches_report=True
+  GUID_immediately_before_key_matches_UTOC=True
+  UTOC_PATH_MATCH_COUNT=1
+  EXACT_UTOC_MOUNTED=/Users/denisrazuvaev/Library/Containers/com.elementagames.silverpalace.apple/Data/Documents/SilverPalace/PersistentDownloadDir/Paks/Normal-1.0.0.33-001/pakchunk8aa-mapswpsp_ow_main_zero_and_one-iosclient_20_p.utoc
+  MOUNT_POINT=SilverPalace/Content/Maps/WP/SP_OW_Main/SP_OW_Main/_Generated_/
+  FILE_COUNT=1
+  RESULT=EXACT_UTOC_MOUNTED
+
+CANDIDATE 32/117 55BC05EA4582D2D982AD6AB9762C8482
+  Fingerprint_in_original_report=119227e71258217c
+  Core_key_offset=9786294160
+  UTOC_basename=pakchunk39-artressplit01-iosclient_28_p.utoc
+  Fingerprint_matches_report=True
+  GUID_immediately_before_key_matches_UTOC=True
+  UTOC_PATH_MATCH_COUNT=1
+  EXACT_UTOC_MOUNTED=/Users/denisrazuvaev/Library/Containers/com.elementagames.silverpalace.apple/Data/Documents/SilverPalace/PersistentDownloadDir/Paks/Normal-1.0.0.41-001/pakchunk39-artressplit01-iosclient_28_p.utoc
+  MOUNT_POINT=SilverPalace/Content/ArtRes/MindPalace/Background/
+  FILE_COUNT=5
+  RESULT=EXACT_UTOC_MOUNTED
+
+CANDIDATE 33/117 564DF5FF43CA16BFDAF0CC890C8396D7
+  Fingerprint_in_original_report=357dd376f7c9547d
+  Core_key_offset=9786289288
+  UTOC_basename=pakchunk28-artresenvopenworld-iosclient_25_p.utoc
+  Fingerprint_matches_report=True
+  GUID_immediately_before_key_matches_UTOC=True
+  UTOC_PATH_MATCH_COUNT=1
+  EXACT_UTOC_MOUNTED=/Users/denisrazuvaev/Library/Containers/com.elementagames.silverpalace.apple/Data/Documents/SilverPalace/PersistentDownloadDir/Paks/Normal-1.0.0.38-001/pakchunk28-artresenvopenworld-iosclient_25_p.utoc
+  MOUNT_POINT=SilverPalace/Content/ArtRes/EnvRes/OpenWorld/PeerageDistrict/Blueprints/PCGPlacement_Presets/
+  FILE_COUNT=2
+  RESULT=EXACT_UTOC_MOUNTED
+
+CANDIDATE 34/117 5AFB2875476D4FB51BFCF08044D59E0F
+  Fingerprint_in_original_report=d16d12602d770fdc
+  Core_key_offset=9786300936
+  UTOC_basename=pakchunk8aa-mapswpsp_ow_main_zero_and_one-iosclient_28_p.utoc
+  Fingerprint_matches_report=True
+  GUID_immediately_before_key_matches_UTOC=True
+  UTOC_PATH_MATCH_COUNT=1
+  EXACT_UTOC_MOUNTED=/Users/denisrazuvaev/Library/Containers/com.elementagames.silverpalace.apple/Data/Documents/SilverPalace/PersistentDownloadDir/Paks/Normal-1.0.0.41-001/pakchunk8aa-mapswpsp_ow_main_zero_and_one-iosclient_28_p.utoc
+  MOUNT_POINT=SilverPalace/Content/Maps/WP/SP_OW_Main/SP_OW_Main/_Generated_/
+  FILE_COUNT=1
+  RESULT=EXACT_UTOC_MOUNTED
+
+CANDIDATE 35/117 5BF421C841BA87C65DBED184FC4E0756
+  Fingerprint_in_original_report=e6d0422f86fdfa81
+  Core_key_offset=9786296792
+  UTOC_basename=pakchunk51-extra-iosclient_20_p.utoc
+  Fingerprint_matches_report=True
+  GUID_immediately_before_key_matches_UTOC=True
+  UTOC_PATH_MATCH_COUNT=1
+  EXACT_UTOC_MOUNTED=/Users/denisrazuvaev/Library/Containers/com.elementagames.silverpalace.apple/Data/Documents/SilverPalace/PersistentDownloadDir/Paks/Normal-1.0.0.33-001/pakchunk51-extra-iosclient_20_p.utoc
+  MOUNT_POINT=SilverPalace/Content/SPSkill/Tinsley/Skill/
+  FILE_COUNT=4
+  RESULT=EXACT_UTOC_MOUNTED
+
+CANDIDATE 36/117 5D7A96414FE06C9A187268A0AB91F854
+  Fingerprint_in_original_report=61b111b41ff8d17e
+  Core_key_offset=9786295784
+  UTOC_basename=pakchunk41-audio-iosclient_26_p.utoc
+  Fingerprint_matches_report=True
+  GUID_immediately_before_key_matches_UTOC=True
+  UTOC_PATH_MATCH_COUNT=1
+  EXACT_UTOC_MOUNTED=/Users/denisrazuvaev/Library/Containers/com.elementagames.silverpalace.apple/Data/Documents/SilverPalace/PersistentDownloadDir/Paks/Normal-1.0.0.39-001/pakchunk41-audio-iosclient_26_p.utoc
+  MOUNT_POINT=SilverPalace/Content/Audio/WwiseAudio/Events/v1/
+  FILE_COUNT=2
+  RESULT=EXACT_UTOC_MOUNTED
+
+CANDIDATE 37/117 648FD06D41CDBCE92E81A39B21BA3AD6
+  Fingerprint_in_original_report=5dd5b873af90c506
+  Core_key_offset=9456535429
+  UTOC_basename=pakchunk30-artresanimresftohsplit04-iosclient_28_p.utoc
+  Fingerprint_matches_report=False
+  GUID_immediately_before_key_matches_UTOC=False
+  RESULT=MEMORY_IDENTITY_CHECK_FAILED
+
+CANDIDATE 38/117 64C80AD442DF27F6C6DB928652BF77A7
+  Fingerprint_in_original_report=9530ee5087d7aaff
+  Core_key_offset=9786303736
+  UTOC_basename=pakchunk8ad-mapswpsp_ow_main_six_and_seven-iosclient_27_p.utoc
+  Fingerprint_matches_report=True
+  GUID_immediately_before_key_matches_UTOC=True
+  UTOC_PATH_MATCH_COUNT=1
+  EXACT_UTOC_MOUNTED=/Users/denisrazuvaev/Library/Containers/com.elementagames.silverpalace.apple/Data/Documents/SilverPalace/PersistentDownloadDir/Paks/Normal-1.0.0.40-001/pakchunk8ad-mapswpsp_ow_main_six_and_seven-iosclient_27_p.utoc
+  MOUNT_POINT=SilverPalace/Content/Maps/WP/SP_OW_Main/SP_OW_Main/_Generated_/
+  FILE_COUNT=3
+  RESULT=EXACT_UTOC_MOUNTED
+
+CANDIDATE 39/117 68114E8C4C2F9E518B8EED85B814769C
+  Fingerprint_in_original_report=b37aaae2b01e31d4
+  Core_key_offset=9786292312
+  UTOC_basename=pakchunk31-artresenvres-iosclient_26_p.utoc
+  Fingerprint_matches_report=True
+  GUID_immediately_before_key_matches_UTOC=True
+  UTOC_PATH_MATCH_COUNT=1
+  EXACT_UTOC_MOUNTED=/Users/denisrazuvaev/Library/Containers/com.elementagames.silverpalace.apple/Data/Documents/SilverPalace/PersistentDownloadDir/Paks/Normal-1.0.0.39-001/pakchunk31-artresenvres-iosclient_26_p.utoc
+  MOUNT_POINT=SilverPalace/Content/ArtRes/EnvRes/MatLib/Landscape/Textures/GlobalMap/
+  FILE_COUNT=2
+  RESULT=EXACT_UTOC_MOUNTED
+
+CANDIDATE 40/117 6E7C80C94C24B2C5934CFFBD43C75315
+  Fingerprint_in_original_report=6d089326da3aa365
+  Core_key_offset=9786300880
+  UTOC_basename=pakchunk8aa-mapswpsp_ow_main_zero_and_one-iosclient_27_p.utoc
+  Fingerprint_matches_report=True
+  GUID_immediately_before_key_matches_UTOC=True
+  UTOC_PATH_MATCH_COUNT=1
+  EXACT_UTOC_MOUNTED=/Users/denisrazuvaev/Library/Containers/com.elementagames.silverpalace.apple/Data/Documents/SilverPalace/PersistentDownloadDir/Paks/Normal-1.0.0.40-001/pakchunk8aa-mapswpsp_ow_main_zero_and_one-iosclient_27_p.utoc
+  MOUNT_POINT=SilverPalace/Content/Maps/WP/SP_OW_Main/SP_OW_Main/_Generated_/
+  FILE_COUNT=1
+  RESULT=EXACT_UTOC_MOUNTED
+
+CANDIDATE 41/117 6F54522543B4392886AE3D91AE707631
+  Fingerprint_in_original_report=26f3eeede5f2b820
+  Core_key_offset=9786293936
+  UTOC_basename=pakchunk39-artressplit01-iosclient_24_p.utoc
+  Fingerprint_matches_report=True
+  GUID_immediately_before_key_matches_UTOC=True
+  UTOC_PATH_MATCH_COUNT=1
+  EXACT_UTOC_MOUNTED=/Users/denisrazuvaev/Library/Containers/com.elementagames.silverpalace.apple/Data/Documents/SilverPalace/PersistentDownloadDir/Paks/Normal-1.0.0.37-001/pakchunk39-artressplit01-iosclient_24_p.utoc
+  MOUNT_POINT=SilverPalace/Content/ArtRes/MindPalace/Background/
+  FILE_COUNT=5
+  RESULT=EXACT_UTOC_MOUNTED
+
+CANDIDATE 42/117 6F615236488E39CC6579C285DE084727
+  Fingerprint_in_original_report=f9b63875e1987c8d
+  Core_key_offset=9786303456
+  UTOC_basename=pakchunk8ad-mapswpsp_ow_main_six_and_seven-iosclient_22_p.utoc
+  Fingerprint_matches_report=True
+  GUID_immediately_before_key_matches_UTOC=True
+  UTOC_PATH_MATCH_COUNT=1
+  EXACT_UTOC_MOUNTED=/Users/denisrazuvaev/Library/Containers/com.elementagames.silverpalace.apple/Data/Documents/SilverPalace/PersistentDownloadDir/Paks/Normal-1.0.0.35-001/pakchunk8ad-mapswpsp_ow_main_six_and_seven-iosclient_22_p.utoc
+  MOUNT_POINT=SilverPalace/Content/Maps/WP/SP_OW_Main/SP_OW_Main/_Generated_/
+  FILE_COUNT=3
+  RESULT=EXACT_UTOC_MOUNTED
+
+CANDIDATE 43/117 6F8E2CE240EA6B56CB4A1C8A76B0F2F0
+  Fingerprint_in_original_report=b919e8e20da0da8a
+  Core_key_offset=9786283408
+  UTOC_basename=pakchunk19d-artrescharresboss-iosclient_25_p.utoc
+  Fingerprint_matches_report=True
+  GUID_immediately_before_key_matches_UTOC=True
+  UTOC_PATH_MATCH_COUNT=1
+  EXACT_UTOC_MOUNTED=/Users/denisrazuvaev/Library/Containers/com.elementagames.silverpalace.apple/Data/Documents/SilverPalace/PersistentDownloadDir/Paks/Normal-1.0.0.38-001/pakchunk19d-artrescharresboss-iosclient_25_p.utoc
+  MOUNT_POINT=SilverPalace/Content/ArtRes/CharRes/Boss/AshleyBoss/Textures/Role/
+  FILE_COUNT=15
+  RESULT=EXACT_UTOC_MOUNTED
+
+CANDIDATE 44/117 6FD3E99A47489ABC379EE291AC40EAA1
+  Fingerprint_in_original_report=f35c08fb30b6709e
+  Core_key_offset=9786283296
+  UTOC_basename=pakchunk19d-artrescharresboss-iosclient_23_p.utoc
+  Fingerprint_matches_report=True
+  GUID_immediately_before_key_matches_UTOC=True
+  UTOC_PATH_MATCH_COUNT=1
+  EXACT_UTOC_MOUNTED=/Users/denisrazuvaev/Library/Containers/com.elementagames.silverpalace.apple/Data/Documents/SilverPalace/PersistentDownloadDir/Paks/Normal-1.0.0.36-001/pakchunk19d-artrescharresboss-iosclient_23_p.utoc
+  MOUNT_POINT=SilverPalace/Content/ArtRes/CharRes/Boss/AshleyBoss/Textures/Role/
+  FILE_COUNT=15
+  RESULT=EXACT_UTOC_MOUNTED
+
+CANDIDATE 45/117 72B3BBDD40ED34134CAB1DA084CD4D95
+  Fingerprint_in_original_report=93b3054257faa616
+  Core_key_offset=9786279040
+  UTOC_basename=pakchunk10-mapswpsp_ow_main_a_to_m-iosclient_28_p.utoc
+  Fingerprint_matches_report=True
+  GUID_immediately_before_key_matches_UTOC=True
+  UTOC_PATH_MATCH_COUNT=1
+  EXACT_UTOC_MOUNTED=/Users/denisrazuvaev/Library/Containers/com.elementagames.silverpalace.apple/Data/Documents/SilverPalace/PersistentDownloadDir/Paks/Normal-1.0.0.41-001/pakchunk10-mapswpsp_ow_main_a_to_m-iosclient_28_p.utoc
+  MOUNT_POINT=SilverPalace/Content/Maps/WP/SP_OW_Main/SP_OW_Main/_Generated_/
+  FILE_COUNT=5
+  RESULT=EXACT_UTOC_MOUNTED
+
+CANDIDATE 46/117 78AEAF964058FF482FB13B8A99291853
+  Fingerprint_in_original_report=48d610172b926dc7
+  Core_key_offset=9786301608
+  UTOC_basename=pakchunk8ab-mapswpsp_ow_main_two_and_three-iosclient_25_p.utoc
+  Fingerprint_matches_report=True
+  GUID_immediately_before_key_matches_UTOC=True
+  UTOC_PATH_MATCH_COUNT=1
+  EXACT_UTOC_MOUNTED=/Users/denisrazuvaev/Library/Containers/com.elementagames.silverpalace.apple/Data/Documents/SilverPalace/PersistentDownloadDir/Paks/Normal-1.0.0.38-001/pakchunk8ab-mapswpsp_ow_main_two_and_three-iosclient_25_p.utoc
+  MOUNT_POINT=SilverPalace/Content/Maps/WP/SP_OW_Main/SP_OW_Main/_Generated_/
+  FILE_COUNT=2
+  RESULT=EXACT_UTOC_MOUNTED
+
+CANDIDATE 47/117 796E12504B25C6F626FB45B159DCFBE4
+  Fingerprint_in_original_report=c4a56df5bf1738bf
+  Core_key_offset=9456535174
+  UTOC_basename=pakchunk30-artresanimresftohsplit04-iosclient_23_p.utoc
+  Fingerprint_matches_report=False
+  GUID_immediately_before_key_matches_UTOC=False
+  RESULT=MEMORY_IDENTITY_CHECK_FAILED
+
+CANDIDATE 48/117 79837DCB429540C01E9BE9B61A6EF0FF
+  Fingerprint_in_original_report=1d582e6d0ee93f2e
+  Core_key_offset=9786285592
+  UTOC_basename=pakchunk21-artreseffectres-iosclient_26_p.utoc
+  Fingerprint_matches_report=True
+  GUID_immediately_before_key_matches_UTOC=True
+  UTOC_PATH_MATCH_COUNT=1
+  EXACT_UTOC_MOUNTED=/Users/denisrazuvaev/Library/Containers/com.elementagames.silverpalace.apple/Data/Documents/SilverPalace/PersistentDownloadDir/Paks/Normal-1.0.0.39-001/pakchunk21-artreseffectres-iosclient_26_p.utoc
+  MOUNT_POINT=SilverPalace/Content/ArtRes/EffectRes/
+  FILE_COUNT=6
+  RESULT=EXACT_UTOC_MOUNTED
+
+CANDIDATE 49/117 79EE86AF47BB8B8940481E8AC015D9C1
+  Fingerprint_in_original_report=f814c3c8001f5a6d
+  Core_key_offset=9786303400
+  UTOC_basename=pakchunk8ad-mapswpsp_ow_main_six_and_seven-iosclient_21_p.utoc
+  Fingerprint_matches_report=True
+  GUID_immediately_before_key_matches_UTOC=True
+  UTOC_PATH_MATCH_COUNT=1
+  EXACT_UTOC_MOUNTED=/Users/denisrazuvaev/Library/Containers/com.elementagames.silverpalace.apple/Data/Documents/SilverPalace/PersistentDownloadDir/Paks/Normal-1.0.0.34-001/pakchunk8ad-mapswpsp_ow_main_six_and_seven-iosclient_21_p.utoc
+  MOUNT_POINT=SilverPalace/Content/Maps/WP/SP_OW_Main/SP_OW_Main/_Generated_/
+  FILE_COUNT=3
+  RESULT=EXACT_UTOC_MOUNTED
+
+CANDIDATE 50/117 7A3F4571498303083B272C925CA5C5A2
+  Fingerprint_in_original_report=25c328a9d9f4715e
+  Core_key_offset=9786290968
+  UTOC_basename=pakchunk30-artresanimresftohsplit04-iosclient_22_p.utoc
+  Fingerprint_matches_report=True
+  GUID_immediately_before_key_matches_UTOC=True
+  UTOC_PATH_MATCH_COUNT=1
+  EXACT_UTOC_MOUNTED=/Users/denisrazuvaev/Library/Containers/com.elementagames.silverpalace.apple/Data/Documents/SilverPalace/PersistentDownloadDir/Paks/Normal-1.0.0.35-001/pakchunk30-artresanimresftohsplit04-iosclient_22_p.utoc
+  MOUNT_POINT=SilverPalace/Content/ArtRes/AnimRes/Hero/Rosy/PlotEdit/Action/
+  FILE_COUNT=2
+  RESULT=EXACT_UTOC_MOUNTED
+
+CANDIDATE 51/117 7A5F6F8C438331A330AF86AE8F6BECB9
+  Fingerprint_in_original_report=27f71fd66a4b2499
+  Core_key_offset=9786290856
+  UTOC_basename=pakchunk30-artresanimresftohsplit04-iosclient_20_p.utoc
+  Fingerprint_matches_report=True
+  GUID_immediately_before_key_matches_UTOC=True
+  UTOC_PATH_MATCH_COUNT=1
+  EXACT_UTOC_MOUNTED=/Users/denisrazuvaev/Library/Containers/com.elementagames.silverpalace.apple/Data/Documents/SilverPalace/PersistentDownloadDir/Paks/Normal-1.0.0.33-001/pakchunk30-artresanimresftohsplit04-iosclient_20_p.utoc
+  MOUNT_POINT=SilverPalace/Content/ArtRes/AnimRes/Hero/Rosy/PlotEdit/Action/
+  FILE_COUNT=2
+  RESULT=EXACT_UTOC_MOUNTED
+
+CANDIDATE 52/117 7A8045914E387F1C99684AA4F2C10381
+  Fingerprint_in_original_report=4512baa1e555dbe4
+  Core_key_offset=9786300600
+  UTOC_basename=pakchunk8aa-mapswpsp_ow_main_zero_and_one-iosclient_22_p.utoc
+  Fingerprint_matches_report=True
+  GUID_immediately_before_key_matches_UTOC=True
+  UTOC_PATH_MATCH_COUNT=1
+  EXACT_UTOC_MOUNTED=/Users/denisrazuvaev/Library/Containers/com.elementagames.silverpalace.apple/Data/Documents/SilverPalace/PersistentDownloadDir/Paks/Normal-1.0.0.35-001/pakchunk8aa-mapswpsp_ow_main_zero_and_one-iosclient_22_p.utoc
+  MOUNT_POINT=SilverPalace/Content/Maps/WP/SP_OW_Main/SP_OW_Main/_Generated_/
+  FILE_COUNT=1
+  RESULT=EXACT_UTOC_MOUNTED
+
+CANDIDATE 53/117 7BB704A746DC7B69FA416A85549DAED2
+  Fingerprint_in_original_report=1e6bcb79a8c42e5e
+  Core_key_offset=9786278648
+  UTOC_basename=pakchunk10-mapswpsp_ow_main_a_to_m-iosclient_21_p.utoc
+  Fingerprint_matches_report=True
+  GUID_immediately_before_key_matches_UTOC=True
+  UTOC_PATH_MATCH_COUNT=1
+  EXACT_UTOC_MOUNTED=/Users/denisrazuvaev/Library/Containers/com.elementagames.silverpalace.apple/Data/Documents/SilverPalace/PersistentDownloadDir/Paks/Normal-1.0.0.34-001/pakchunk10-mapswpsp_ow_main_a_to_m-iosclient_21_p.utoc
+  MOUNT_POINT=SilverPalace/Content/Maps/WP/SP_OW_Main/SP_OW_Main/_Generated_/
+  FILE_COUNT=5
+  RESULT=EXACT_UTOC_MOUNTED
+
+CANDIDATE 54/117 7C9A565944780B3A98E27897DEE6436F
+  Fingerprint_in_original_report=f2a41f205df7e20e
+  Core_key_offset=9786287944
+  UTOC_basename=pakchunk27ab-artresenvopenworldstaticmeshpoiitoq-iosclient_25_p.utoc
+  Fingerprint_matches_report=True
+  GUID_immediately_before_key_matches_UTOC=True
+  UTOC_PATH_MATCH_COUNT=1
+  EXACT_UTOC_MOUNTED=/Users/denisrazuvaev/Library/Containers/com.elementagames.silverpalace.apple/Data/Documents/SilverPalace/PersistentDownloadDir/Paks/Normal-1.0.0.38-001/pakchunk27ab-artresenvopenworldstaticmeshpoiitoq-iosclient_25_p.utoc
+  MOUNT_POINT=SilverPalace/Content/ArtRes/EnvRes/OpenWorld/PeerageDistrict/StaticMesh/POI/PrestonVilla/PD_PrestonVilla_In/
+  FILE_COUNT=6
+  RESULT=EXACT_UTOC_MOUNTED
+
+CANDIDATE 55/117 7C9F3E1A4BA3CC2D24E83C9980B475E6
+  Fingerprint_in_original_report=2d09de0061e0b166
+  Core_key_offset=9786292200
+  UTOC_basename=pakchunk31-artresenvres-iosclient_24_p.utoc
+  Fingerprint_matches_report=True
+  GUID_immediately_before_key_matches_UTOC=True
+  UTOC_PATH_MATCH_COUNT=1
+  EXACT_UTOC_MOUNTED=/Users/denisrazuvaev/Library/Containers/com.elementagames.silverpalace.apple/Data/Documents/SilverPalace/PersistentDownloadDir/Paks/Normal-1.0.0.37-001/pakchunk31-artresenvres-iosclient_24_p.utoc
+  MOUNT_POINT=SilverPalace/Content/ArtRes/EnvRes/MatLib/Landscape/Textures/GlobalMap/
+  FILE_COUNT=2
+  RESULT=EXACT_UTOC_MOUNTED
+
+CANDIDATE 56/117 7E4D84A44B8081796C4616A57AD679F7
+  Fingerprint_in_original_report=131586cb06205cce
+  Core_key_offset=9786294048
+  UTOC_basename=pakchunk39-artressplit01-iosclient_26_p.utoc
+  Fingerprint_matches_report=True
+  GUID_immediately_before_key_matches_UTOC=True
+  UTOC_PATH_MATCH_COUNT=1
+  EXACT_UTOC_MOUNTED=/Users/denisrazuvaev/Library/Containers/com.elementagames.silverpalace.apple/Data/Documents/SilverPalace/PersistentDownloadDir/Paks/Normal-1.0.0.39-001/pakchunk39-artressplit01-iosclient_26_p.utoc
+  MOUNT_POINT=SilverPalace/Content/ArtRes/MindPalace/Background/
+  FILE_COUNT=5
+  RESULT=EXACT_UTOC_MOUNTED
+
+CANDIDATE 57/117 7F16D0A24B46B9F80858C299A7690597
+  Fingerprint_in_original_report=26ef967f58768351
+  Core_key_offset=9786287776
+  UTOC_basename=pakchunk27ab-artresenvopenworldstaticmeshpoiitoq-iosclient_22_p.utoc
+  Fingerprint_matches_report=True
+  GUID_immediately_before_key_matches_UTOC=True
+  UTOC_PATH_MATCH_COUNT=1
+  EXACT_UTOC_MOUNTED=/Users/denisrazuvaev/Library/Containers/com.elementagames.silverpalace.apple/Data/Documents/SilverPalace/PersistentDownloadDir/Paks/Normal-1.0.0.35-001/pakchunk27ab-artresenvopenworldstaticmeshpoiitoq-iosclient_22_p.utoc
+  MOUNT_POINT=SilverPalace/Content/ArtRes/EnvRes/OpenWorld/PeerageDistrict/StaticMesh/POI/PrestonVilla/PD_PrestonVilla_In/
+  FILE_COUNT=6
+  RESULT=EXACT_UTOC_MOUNTED
+
+CANDIDATE 58/117 80423EF74A81F1A659F112A89FAB84D1
+  Fingerprint_in_original_report=31da12674368570c
+  Core_key_offset=9786303792
+  UTOC_basename=pakchunk8ad-mapswpsp_ow_main_six_and_seven-iosclient_28_p.utoc
+  Fingerprint_matches_report=True
+  GUID_immediately_before_key_matches_UTOC=True
+  UTOC_PATH_MATCH_COUNT=1
+  EXACT_UTOC_MOUNTED=/Users/denisrazuvaev/Library/Containers/com.elementagames.silverpalace.apple/Data/Documents/SilverPalace/PersistentDownloadDir/Paks/Normal-1.0.0.41-001/pakchunk8ad-mapswpsp_ow_main_six_and_seven-iosclient_28_p.utoc
+  MOUNT_POINT=SilverPalace/Content/Maps/WP/SP_OW_Main/SP_OW_Main/_Generated_/
+  FILE_COUNT=3
+  RESULT=EXACT_UTOC_MOUNTED
+
+CANDIDATE 59/117 8087BAE44376292E2412E39AE9E49861
+  Fingerprint_in_original_report=d9ba23e776bb5a7a
+  Core_key_offset=9459202496
+  UTOC_basename=pakchunk11-mapswpsp_ow_main_n_to_z-iosclient_25_p.utoc
+  Fingerprint_matches_report=True
+  GUID_immediately_before_key_matches_UTOC=True
+  UTOC_PATH_MATCH_COUNT=1
+  EXACT_UTOC_MOUNTED=/Users/denisrazuvaev/Library/Containers/com.elementagames.silverpalace.apple/Data/Documents/SilverPalace/PersistentDownloadDir/Paks/Normal-1.0.0.38-001/pakchunk11-mapswpsp_ow_main_n_to_z-iosclient_25_p.utoc
+  MOUNT_POINT=SilverPalace/Content/Maps/WP/SP_OW_Main/SP_OW_Main/_Generated_/
+  FILE_COUNT=5
+  RESULT=EXACT_UTOC_MOUNTED
+
+CANDIDATE 60/117 84A55B6B46DAB9648C5683A2D599D1A1
+  Fingerprint_in_original_report=0d3ad99a4fabc5aa
+  Core_key_offset=9786278592
+  UTOC_basename=pakchunk10-mapswpsp_ow_main_a_to_m-iosclient_20_p.utoc
+  Fingerprint_matches_report=True
+  GUID_immediately_before_key_matches_UTOC=True
+  UTOC_PATH_MATCH_COUNT=1
+  EXACT_UTOC_MOUNTED=/Users/denisrazuvaev/Library/Containers/com.elementagames.silverpalace.apple/Data/Documents/SilverPalace/PersistentDownloadDir/Paks/Normal-1.0.0.33-001/pakchunk10-mapswpsp_ow_main_a_to_m-iosclient_20_p.utoc
+  MOUNT_POINT=SilverPalace/Content/Maps/WP/SP_OW_Main/SP_OW_Main/_Generated_/
+  FILE_COUNT=5
+  RESULT=EXACT_UTOC_MOUNTED
+
+CANDIDATE 61/117 855BF41548E1004999EF8E938EF3D34C
+  Fingerprint_in_original_report=e263c5e0e4886f2c
+  Core_key_offset=9786283352
+  UTOC_basename=pakchunk19d-artrescharresboss-iosclient_24_p.utoc
+  Fingerprint_matches_report=True
+  GUID_immediately_before_key_matches_UTOC=True
+  UTOC_PATH_MATCH_COUNT=1
+  EXACT_UTOC_MOUNTED=/Users/denisrazuvaev/Library/Containers/com.elementagames.silverpalace.apple/Data/Documents/SilverPalace/PersistentDownloadDir/Paks/Normal-1.0.0.37-001/pakchunk19d-artrescharresboss-iosclient_24_p.utoc
+  MOUNT_POINT=SilverPalace/Content/ArtRes/CharRes/Boss/AshleyBoss/Textures/Role/
+  FILE_COUNT=15
+  RESULT=EXACT_UTOC_MOUNTED
+
+CANDIDATE 62/117 858EC4DC425F9BEE0EBB159374A4D27E
+  Fingerprint_in_original_report=484e71b522dee572
+  Core_key_offset=9786278984
+  UTOC_basename=pakchunk10-mapswpsp_ow_main_a_to_m-iosclient_27_p.utoc
+  Fingerprint_matches_report=True
+  GUID_immediately_before_key_matches_UTOC=True
+  UTOC_PATH_MATCH_COUNT=1
+  EXACT_UTOC_MOUNTED=/Users/denisrazuvaev/Library/Containers/com.elementagames.silverpalace.apple/Data/Documents/SilverPalace/PersistentDownloadDir/Paks/Normal-1.0.0.40-001/pakchunk10-mapswpsp_ow_main_a_to_m-iosclient_27_p.utoc
+  MOUNT_POINT=SilverPalace/Content/Maps/WP/SP_OW_Main/SP_OW_Main/_Generated_/
+  FILE_COUNT=5
+  RESULT=EXACT_UTOC_MOUNTED
+
+CANDIDATE 63/117 85E8201346BC97E13821498C2C5B4258
+  Fingerprint_in_original_report=5b3ce1dd9a4147c6
+  Core_key_offset=9786281224
+  UTOC_basename=pakchunk13-mapswp-iosclient_25_p.utoc
+  Fingerprint_matches_report=True
+  GUID_immediately_before_key_matches_UTOC=True
+  UTOC_PATH_MATCH_COUNT=1
+  EXACT_UTOC_MOUNTED=/Users/denisrazuvaev/Library/Containers/com.elementagames.silverpalace.apple/Data/Documents/SilverPalace/PersistentDownloadDir/Paks/Normal-1.0.0.38-001/pakchunk13-mapswp-iosclient_25_p.utoc
+  MOUNT_POINT=SilverPalace/Content/Maps/WP/SpecialSystemLevel/LI_WP_LA_PD_LuxuryDistrictSewer/
+  FILE_COUNT=1
+  RESULT=EXACT_UTOC_MOUNTED
+
+CANDIDATE 64/117 8828C5DE45EBBCBDC62840BBCE07C01E
+  Fingerprint_in_original_report=f397101a0085b1a9
+  Core_key_offset=9786303568
+  UTOC_basename=pakchunk8ad-mapswpsp_ow_main_six_and_seven-iosclient_24_p.utoc
+  Fingerprint_matches_report=True
+  GUID_immediately_before_key_matches_UTOC=True
+  UTOC_PATH_MATCH_COUNT=1
+  EXACT_UTOC_MOUNTED=/Users/denisrazuvaev/Library/Containers/com.elementagames.silverpalace.apple/Data/Documents/SilverPalace/PersistentDownloadDir/Paks/Normal-1.0.0.37-001/pakchunk8ad-mapswpsp_ow_main_six_and_seven-iosclient_24_p.utoc
+  MOUNT_POINT=SilverPalace/Content/Maps/WP/SP_OW_Main/SP_OW_Main/_Generated_/
+  FILE_COUNT=4
+  RESULT=EXACT_UTOC_MOUNTED
+
+CANDIDATE 65/117 89B80AD94C637E1F14AB3297977E8057
+  Fingerprint_in_original_report=b594f215bd49b521
+  Core_key_offset=9786287720
+  UTOC_basename=pakchunk27ab-artresenvopenworldstaticmeshpoiitoq-iosclient_21_p.utoc
+  Fingerprint_matches_report=True
+  GUID_immediately_before_key_matches_UTOC=True
+  UTOC_PATH_MATCH_COUNT=1
+  EXACT_UTOC_MOUNTED=/Users/denisrazuvaev/Library/Containers/com.elementagames.silverpalace.apple/Data/Documents/SilverPalace/PersistentDownloadDir/Paks/Normal-1.0.0.34-001/pakchunk27ab-artresenvopenworldstaticmeshpoiitoq-iosclient_21_p.utoc
+  MOUNT_POINT=SilverPalace/Content/ArtRes/EnvRes/OpenWorld/PeerageDistrict/StaticMesh/POI/PrestonVilla/PD_PrestonVilla_In/
+  FILE_COUNT=6
+  RESULT=EXACT_UTOC_MOUNTED
+
+CANDIDATE 66/117 8C8023504618B4A41139DDAF53487D73
+  Fingerprint_in_original_report=c599ba45450a6798
+  Core_key_offset=9786295672
+  UTOC_basename=pakchunk41-audio-iosclient_24_p.utoc
+  Fingerprint_matches_report=True
+  GUID_immediately_before_key_matches_UTOC=True
+  UTOC_PATH_MATCH_COUNT=1
+  EXACT_UTOC_MOUNTED=/Users/denisrazuvaev/Library/Containers/com.elementagames.silverpalace.apple/Data/Documents/SilverPalace/PersistentDownloadDir/Paks/Normal-1.0.0.37-001/pakchunk41-audio-iosclient_24_p.utoc
+  MOUNT_POINT=SilverPalace/Content/Audio/WwiseAudio/Events/v1/
+  FILE_COUNT=2
+  RESULT=EXACT_UTOC_MOUNTED
+
+CANDIDATE 67/117 8CA513D6447401FAA9001084723C71A9
+  Fingerprint_in_original_report=b98c70cfd8266a7f
+  Core_key_offset=9456535378
+  UTOC_basename=pakchunk30-artresanimresftohsplit04-iosclient_27_p.utoc
+  Fingerprint_matches_report=False
+  GUID_immediately_before_key_matches_UTOC=False
+  RESULT=MEMORY_IDENTITY_CHECK_FAILED
+
+CANDIDATE 68/117 8E8AE8A3425EE07CEEFF0CB858C62608
+  Fingerprint_in_original_report=1ae29c97e4b97263
+  Core_key_offset=9786278816
+  UTOC_basename=pakchunk10-mapswpsp_ow_main_a_to_m-iosclient_24_p.utoc
+  Fingerprint_matches_report=True
+  GUID_immediately_before_key_matches_UTOC=True
+  UTOC_PATH_MATCH_COUNT=1
+  EXACT_UTOC_MOUNTED=/Users/denisrazuvaev/Library/Containers/com.elementagames.silverpalace.apple/Data/Documents/SilverPalace/PersistentDownloadDir/Paks/Normal-1.0.0.37-001/pakchunk10-mapswpsp_ow_main_a_to_m-iosclient_24_p.utoc
+  MOUNT_POINT=SilverPalace/Content/Maps/WP/SP_OW_Main/SP_OW_Main/_Generated_/
+  FILE_COUNT=8
+  RESULT=EXACT_UTOC_MOUNTED
+
+CANDIDATE 69/117 8F4CE04245BA7689FFAC1EB105B6B78B
+  Fingerprint_in_original_report=54b0796b7a14bd43
+  Core_key_offset=9786294552
+  UTOC_basename=pakchunk39-artressplit02-iosclient_25_p.utoc
+  Fingerprint_matches_report=True
+  GUID_immediately_before_key_matches_UTOC=True
+  UTOC_PATH_MATCH_COUNT=1
+  EXACT_UTOC_MOUNTED=/Users/denisrazuvaev/Library/Containers/com.elementagames.silverpalace.apple/Data/Documents/SilverPalace/PersistentDownloadDir/Paks/Normal-1.0.0.38-001/pakchunk39-artressplit02-iosclient_25_p.utoc
+  MOUNT_POINT=SilverPalace/Content/ArtRes/Ultimate/Char/Hero/
+  FILE_COUNT=2
+  RESULT=EXACT_UTOC_MOUNTED
+
+CANDIDATE 70/117 956132EC4B18CD070F1C03A91CC99674
+  Fingerprint_in_original_report=8b57b40f6e715a86
+  Core_key_offset=9456535225
+  UTOC_basename=pakchunk30-artresanimresftohsplit04-iosclient_24_p.utoc
+  Fingerprint_matches_report=False
+  GUID_immediately_before_key_matches_UTOC=False
+  RESULT=MEMORY_IDENTITY_CHECK_FAILED
+
+CANDIDATE 71/117 9A7B989949B63C18EED7739D2B8D0624
+  Fingerprint_in_original_report=ba4a8b7cd8ccb478
+  Core_key_offset=9786292424
+  UTOC_basename=pakchunk31-artresenvres-iosclient_28_p.utoc
+  Fingerprint_matches_report=True
+  GUID_immediately_before_key_matches_UTOC=True
+  UTOC_PATH_MATCH_COUNT=1
+  EXACT_UTOC_MOUNTED=/Users/denisrazuvaev/Library/Containers/com.elementagames.silverpalace.apple/Data/Documents/SilverPalace/PersistentDownloadDir/Paks/Normal-1.0.0.41-001/pakchunk31-artresenvres-iosclient_28_p.utoc
+  MOUNT_POINT=SilverPalace/Content/ArtRes/EnvRes/MatLib/Landscape/Textures/GlobalMap/
+  FILE_COUNT=2
+  RESULT=EXACT_UTOC_MOUNTED
+
+CANDIDATE 72/117 9B1099FD480AFC7D4CC387B04BC2E805
+  Fingerprint_in_original_report=1be050926a658077
+  Core_key_offset=9786285480
+  UTOC_basename=pakchunk21-artreseffectres-iosclient_24_p.utoc
+  Fingerprint_matches_report=True
+  GUID_immediately_before_key_matches_UTOC=True
+  UTOC_PATH_MATCH_COUNT=1
+  EXACT_UTOC_MOUNTED=/Users/denisrazuvaev/Library/Containers/com.elementagames.silverpalace.apple/Data/Documents/SilverPalace/PersistentDownloadDir/Paks/Normal-1.0.0.37-001/pakchunk21-artreseffectres-iosclient_24_p.utoc
+  MOUNT_POINT=SilverPalace/Content/ArtRes/EffectRes/
+  FILE_COUNT=16
+  RESULT=EXACT_UTOC_MOUNTED
+
+CANDIDATE 73/117 9B42B3004CD702C4C6D5BFA204BF9AD5
+  Fingerprint_in_original_report=387cbcca88eacf46
+  Core_key_offset=9786305024
+  UTOC_basename=pakchunk8ae-mapswpsp_ow_main_eight_and_nine-iosclient_22_p.utoc
+  Fingerprint_matches_report=True
+  GUID_immediately_before_key_matches_UTOC=True
+  UTOC_PATH_MATCH_COUNT=1
+  EXACT_UTOC_MOUNTED=/Users/denisrazuvaev/Library/Containers/com.elementagames.silverpalace.apple/Data/Documents/SilverPalace/PersistentDownloadDir/Paks/Normal-1.0.0.35-001/pakchunk8ae-mapswpsp_ow_main_eight_and_nine-iosclient_22_p.utoc
+  MOUNT_POINT=SilverPalace/Content/Maps/WP/SP_OW_Main/SP_OW_Main/_Generated_/
+  FILE_COUNT=5
+  RESULT=EXACT_UTOC_MOUNTED
+
+CANDIDATE 74/117 9B4BB04A4AC91AAF5D461EAE246355AE
+  Fingerprint_in_original_report=24a44acf427e007f
+  Core_key_offset=9786305080
+  UTOC_basename=pakchunk8ae-mapswpsp_ow_main_eight_and_nine-iosclient_23_p.utoc
+  Fingerprint_matches_report=True
+  GUID_immediately_before_key_matches_UTOC=True
+  UTOC_PATH_MATCH_COUNT=1
+  EXACT_UTOC_MOUNTED=/Users/denisrazuvaev/Library/Containers/com.elementagames.silverpalace.apple/Data/Documents/SilverPalace/PersistentDownloadDir/Paks/Normal-1.0.0.36-001/pakchunk8ae-mapswpsp_ow_main_eight_and_nine-iosclient_23_p.utoc
+  MOUNT_POINT=SilverPalace/Content/Maps/WP/SP_OW_Main/SP_OW_Main/_Generated_/
+  FILE_COUNT=5
+  RESULT=EXACT_UTOC_MOUNTED
+
+CANDIDATE 75/117 9D1AEB6048C204FD6CF4CEA38C303058
+  Fingerprint_in_original_report=e87345dc92b527a1
+  Core_key_offset=9786296960
+  UTOC_basename=pakchunk51-extra-iosclient_26_p.utoc
+  Fingerprint_matches_report=True
+  GUID_immediately_before_key_matches_UTOC=True
+  UTOC_PATH_MATCH_COUNT=1
+  EXACT_UTOC_MOUNTED=/Users/denisrazuvaev/Library/Containers/com.elementagames.silverpalace.apple/Data/Documents/SilverPalace/PersistentDownloadDir/Paks/Normal-1.0.0.39-001/pakchunk51-extra-iosclient_26_p.utoc
+  MOUNT_POINT=SilverPalace/Content/SPSkill/
+  FILE_COUNT=3
+  RESULT=EXACT_UTOC_MOUNTED
+
+CANDIDATE 76/117 9F5AECBD48D9CB75366BAE8A7112627D
+  Fingerprint_in_original_report=903019895f923939
+  Core_key_offset=9786285256
+  UTOC_basename=pakchunk21-artreseffectres-iosclient_20_p.utoc
+  Fingerprint_matches_report=True
+  GUID_immediately_before_key_matches_UTOC=True
+  UTOC_PATH_MATCH_COUNT=1
+  EXACT_UTOC_MOUNTED=/Users/denisrazuvaev/Library/Containers/com.elementagames.silverpalace.apple/Data/Documents/SilverPalace/PersistentDownloadDir/Paks/Normal-1.0.0.33-001/pakchunk21-artreseffectres-iosclient_20_p.utoc
+  MOUNT_POINT=SilverPalace/Content/ArtRes/EffectRes/
+  FILE_COUNT=3
+  RESULT=EXACT_UTOC_MOUNTED
+
+CANDIDATE 77/117 9F6B3AF849AB31B00B89AFAACC5563A1
+  Fingerprint_in_original_report=7ce7a5f0bde6d5cc
+  Core_key_offset=9786283184
+  UTOC_basename=pakchunk19d-artrescharresboss-iosclient_21_p.utoc
+  Fingerprint_matches_report=True
+  GUID_immediately_before_key_matches_UTOC=True
+  UTOC_PATH_MATCH_COUNT=1
+  EXACT_UTOC_MOUNTED=/Users/denisrazuvaev/Library/Containers/com.elementagames.silverpalace.apple/Data/Documents/SilverPalace/PersistentDownloadDir/Paks/Normal-1.0.0.34-001/pakchunk19d-artrescharresboss-iosclient_21_p.utoc
+  MOUNT_POINT=SilverPalace/Content/ArtRes/CharRes/Boss/AshleyBoss/Textures/Role/
+  FILE_COUNT=15
+  RESULT=EXACT_UTOC_MOUNTED
+
+CANDIDATE 78/117 9FC5436447B73DD594DEB78BD4540166
+  Fingerprint_in_original_report=244fb4a4c213f55a
+  Core_key_offset=9786285424
+  UTOC_basename=pakchunk21-artreseffectres-iosclient_23_p.utoc
+  Fingerprint_matches_report=True
+  GUID_immediately_before_key_matches_UTOC=True
+  UTOC_PATH_MATCH_COUNT=1
+  EXACT_UTOC_MOUNTED=/Users/denisrazuvaev/Library/Containers/com.elementagames.silverpalace.apple/Data/Documents/SilverPalace/PersistentDownloadDir/Paks/Normal-1.0.0.36-001/pakchunk21-artreseffectres-iosclient_23_p.utoc
+  MOUNT_POINT=SilverPalace/Content/ArtRes/EffectRes/
+  FILE_COUNT=3
+  RESULT=EXACT_UTOC_MOUNTED
+
+CANDIDATE 79/117 A01B2A20452F0CD415539A941374994E
+  Fingerprint_in_original_report=dc7072613e34dc33
+  Core_key_offset=9786278872
+  UTOC_basename=pakchunk10-mapswpsp_ow_main_a_to_m-iosclient_25_p.utoc
+  Fingerprint_matches_report=True
+  GUID_immediately_before_key_matches_UTOC=True
+  UTOC_PATH_MATCH_COUNT=1
+  EXACT_UTOC_MOUNTED=/Users/denisrazuvaev/Library/Containers/com.elementagames.silverpalace.apple/Data/Documents/SilverPalace/PersistentDownloadDir/Paks/Normal-1.0.0.38-001/pakchunk10-mapswpsp_ow_main_a_to_m-iosclient_25_p.utoc
+  MOUNT_POINT=SilverPalace/Content/Maps/WP/SP_OW_Main/SP_OW_Main/_Generated_/
+  FILE_COUNT=8
+  RESULT=EXACT_UTOC_MOUNTED
+
+CANDIDATE 80/117 A1A82A4348D6E0B27826B9B5A8F2A244
+  Fingerprint_in_original_report=dcbcfed747f24c63
+  Core_key_offset=9786288112
+  UTOC_basename=pakchunk27ab-artresenvopenworldstaticmeshpoiitoq-iosclient_28_p.utoc
+  Fingerprint_matches_report=True
+  GUID_immediately_before_key_matches_UTOC=True
+  UTOC_PATH_MATCH_COUNT=1
+  EXACT_UTOC_MOUNTED=/Users/denisrazuvaev/Library/Containers/com.elementagames.silverpalace.apple/Data/Documents/SilverPalace/PersistentDownloadDir/Paks/Normal-1.0.0.41-001/pakchunk27ab-artresenvopenworldstaticmeshpoiitoq-iosclient_28_p.utoc
+  MOUNT_POINT=SilverPalace/Content/ArtRes/EnvRes/OpenWorld/PeerageDistrict/StaticMesh/POI/PrestonVilla/PD_PrestonVilla_In/
+  FILE_COUNT=6
+  RESULT=EXACT_UTOC_MOUNTED
+
+CANDIDATE 81/117 A36127774E12473DF72C22BD0EF6A84A
+  Fingerprint_in_original_report=79c1575aa7b28b19
+  Core_key_offset=9786295728
+  UTOC_basename=pakchunk41-audio-iosclient_25_p.utoc
+  Fingerprint_matches_report=True
+  GUID_immediately_before_key_matches_UTOC=True
+  UTOC_PATH_MATCH_COUNT=1
+  EXACT_UTOC_MOUNTED=/Users/denisrazuvaev/Library/Containers/com.elementagames.silverpalace.apple/Data/Documents/SilverPalace/PersistentDownloadDir/Paks/Normal-1.0.0.38-001/pakchunk41-audio-iosclient_25_p.utoc
+  MOUNT_POINT=SilverPalace/Content/Audio/WwiseAudio/Events/v1/
+  FILE_COUNT=72
+  RESULT=EXACT_UTOC_MOUNTED
+
+CANDIDATE 82/117 A5F3F6F04B2BF11AFA3540A2BD7EB9FC
+  Fingerprint_in_original_report=69f033967360f99c
+  Core_key_offset=9456535327
+  UTOC_basename=pakchunk30-artresanimresftohsplit04-iosclient_26_p.utoc
+  Fingerprint_matches_report=False
+  GUID_immediately_before_key_matches_UTOC=False
+  RESULT=MEMORY_IDENTITY_CHECK_FAILED
+
+CANDIDATE 83/117 A6CDE2284C9B60199E04B5A13D9CBAFB
+  Fingerprint_in_original_report=28f6378425b4f4c0
+  Core_key_offset=9786280552
+  UTOC_basename=pakchunk11-mapswpsp_ow_main_n_to_z-iosclient_28_p.utoc
+  Fingerprint_matches_report=True
+  GUID_immediately_before_key_matches_UTOC=True
+  UTOC_PATH_MATCH_COUNT=1
+  EXACT_UTOC_MOUNTED=/Users/denisrazuvaev/Library/Containers/com.elementagames.silverpalace.apple/Data/Documents/SilverPalace/PersistentDownloadDir/Paks/Normal-1.0.0.41-001/pakchunk11-mapswpsp_ow_main_n_to_z-iosclient_28_p.utoc
+  MOUNT_POINT=SilverPalace/Content/Maps/WP/SP_OW_Main/SP_OW_Main/_Generated_/
+  FILE_COUNT=3
+  RESULT=EXACT_UTOC_MOUNTED
+
+CANDIDATE 84/117 A8D55E1B44AF637DE446BABD1DDC22B0
+  Fingerprint_in_original_report=daa9f032eac1897b
+  Core_key_offset=9786305360
+  UTOC_basename=pakchunk8ae-mapswpsp_ow_main_eight_and_nine-iosclient_28_p.utoc
+  Fingerprint_matches_report=True
+  GUID_immediately_before_key_matches_UTOC=True
+  UTOC_PATH_MATCH_COUNT=1
+  EXACT_UTOC_MOUNTED=/Users/denisrazuvaev/Library/Containers/com.elementagames.silverpalace.apple/Data/Documents/SilverPalace/PersistentDownloadDir/Paks/Normal-1.0.0.41-001/pakchunk8ae-mapswpsp_ow_main_eight_and_nine-iosclient_28_p.utoc
+  MOUNT_POINT=SilverPalace/Content/Maps/WP/SP_OW_Main/SP_OW_Main/_Generated_/
+  FILE_COUNT=5
+  RESULT=EXACT_UTOC_MOUNTED
+
+CANDIDATE 85/117 A90B177A4020533FFB4805A576EFE947
+  Fingerprint_in_original_report=52be9999aed28b66
+  Core_key_offset=9786304968
+  UTOC_basename=pakchunk8ae-mapswpsp_ow_main_eight_and_nine-iosclient_21_p.utoc
+  Fingerprint_matches_report=True
+  GUID_immediately_before_key_matches_UTOC=True
+  UTOC_PATH_MATCH_COUNT=1
+  EXACT_UTOC_MOUNTED=/Users/denisrazuvaev/Library/Containers/com.elementagames.silverpalace.apple/Data/Documents/SilverPalace/PersistentDownloadDir/Paks/Normal-1.0.0.34-001/pakchunk8ae-mapswpsp_ow_main_eight_and_nine-iosclient_21_p.utoc
+  MOUNT_POINT=SilverPalace/Content/Maps/WP/SP_OW_Main/SP_OW_Main/_Generated_/
+  FILE_COUNT=5
+  RESULT=EXACT_UTOC_MOUNTED
+
+CANDIDATE 86/117 A967E4604ADBC99CF992DC9FA55AC2E2
+  Fingerprint_in_original_report=fff6649538a1a1dc
+  Core_key_offset=9786300824
+  UTOC_basename=pakchunk8aa-mapswpsp_ow_main_zero_and_one-iosclient_26_p.utoc
+  Fingerprint_matches_report=True
+  GUID_immediately_before_key_matches_UTOC=True
+  UTOC_PATH_MATCH_COUNT=1
+  EXACT_UTOC_MOUNTED=/Users/denisrazuvaev/Library/Containers/com.elementagames.silverpalace.apple/Data/Documents/SilverPalace/PersistentDownloadDir/Paks/Normal-1.0.0.39-001/pakchunk8aa-mapswpsp_ow_main_zero_and_one-iosclient_26_p.utoc
+  MOUNT_POINT=SilverPalace/Content/Maps/WP/SP_OW_Main/SP_OW_Main/_Generated_/
+  FILE_COUNT=1
+  RESULT=EXACT_UTOC_MOUNTED
+
+CANDIDATE 87/117 A9CF13F046599DF1412069B224F932D9
+  Fingerprint_in_original_report=02496ab680a0a979
+  Core_key_offset=9786287832
+  UTOC_basename=pakchunk27ab-artresenvopenworldstaticmeshpoiitoq-iosclient_23_p.utoc
+  Fingerprint_matches_report=True
+  GUID_immediately_before_key_matches_UTOC=True
+  UTOC_PATH_MATCH_COUNT=1
+  EXACT_UTOC_MOUNTED=/Users/denisrazuvaev/Library/Containers/com.elementagames.silverpalace.apple/Data/Documents/SilverPalace/PersistentDownloadDir/Paks/Normal-1.0.0.36-001/pakchunk27ab-artresenvopenworldstaticmeshpoiitoq-iosclient_23_p.utoc
+  MOUNT_POINT=SilverPalace/Content/ArtRes/EnvRes/OpenWorld/PeerageDistrict/StaticMesh/POI/PrestonVilla/PD_PrestonVilla_In/
+  FILE_COUNT=6
+  RESULT=EXACT_UTOC_MOUNTED
+
+CANDIDATE 88/117 AA55F3AB4606B1F1AEA861B22F91E436
+  Fingerprint_in_original_report=087b7f673d022080
+  Core_key_offset=9786305304
+  UTOC_basename=pakchunk8ae-mapswpsp_ow_main_eight_and_nine-iosclient_27_p.utoc
+  Fingerprint_matches_report=True
+  GUID_immediately_before_key_matches_UTOC=True
+  UTOC_PATH_MATCH_COUNT=1
+  EXACT_UTOC_MOUNTED=/Users/denisrazuvaev/Library/Containers/com.elementagames.silverpalace.apple/Data/Documents/SilverPalace/PersistentDownloadDir/Paks/Normal-1.0.0.40-001/pakchunk8ae-mapswpsp_ow_main_eight_and_nine-iosclient_27_p.utoc
+  MOUNT_POINT=SilverPalace/Content/Maps/WP/SP_OW_Main/SP_OW_Main/_Generated_/
+  FILE_COUNT=5
+  RESULT=EXACT_UTOC_MOUNTED
+
+CANDIDATE 89/117 AD675994464D990581BC3F81C0BB25E8
+  Fingerprint_in_original_report=175da3a4a77e0fce
+  Core_key_offset=9786285704
+  UTOC_basename=pakchunk21-artreseffectres-iosclient_28_p.utoc
+  Fingerprint_matches_report=True
+  GUID_immediately_before_key_matches_UTOC=True
+  UTOC_PATH_MATCH_COUNT=1
+  EXACT_UTOC_MOUNTED=/Users/denisrazuvaev/Library/Containers/com.elementagames.silverpalace.apple/Data/Documents/SilverPalace/PersistentDownloadDir/Paks/Normal-1.0.0.41-001/pakchunk21-artreseffectres-iosclient_28_p.utoc
+  MOUNT_POINT=SilverPalace/Content/ArtRes/EffectRes/
+  FILE_COUNT=6
+  RESULT=EXACT_UTOC_MOUNTED
+
+CANDIDATE 90/117 B1C5FD684A26068818C49F907A1F5D10
+  Fingerprint_in_original_report=c47428db39a09f8d
+  Core_key_offset=9786289232
+  UTOC_basename=pakchunk28-artresenvopenworld-iosclient_24_p.utoc
+  Fingerprint_matches_report=True
+  GUID_immediately_before_key_matches_UTOC=True
+  UTOC_PATH_MATCH_COUNT=1
+  EXACT_UTOC_MOUNTED=/Users/denisrazuvaev/Library/Containers/com.elementagames.silverpalace.apple/Data/Documents/SilverPalace/PersistentDownloadDir/Paks/Normal-1.0.0.37-001/pakchunk28-artresenvopenworld-iosclient_24_p.utoc
+  MOUNT_POINT=SilverPalace/Content/ArtRes/EnvRes/OpenWorld/PeerageDistrict/Blueprints/PCGPlacement_Presets/
+  FILE_COUNT=2
+  RESULT=EXACT_UTOC_MOUNTED
+
+CANDIDATE 91/117 B2D263784B4FAB4985D40B973DF24B8A
+  Fingerprint_in_original_report=6bfd64016bc89a5a
+  Core_key_offset=9786278760
+  UTOC_basename=pakchunk10-mapswpsp_ow_main_a_to_m-iosclient_23_p.utoc
+  Fingerprint_matches_report=True
+  GUID_immediately_before_key_matches_UTOC=True
+  UTOC_PATH_MATCH_COUNT=1
+  EXACT_UTOC_MOUNTED=/Users/denisrazuvaev/Library/Containers/com.elementagames.silverpalace.apple/Data/Documents/SilverPalace/PersistentDownloadDir/Paks/Normal-1.0.0.36-001/pakchunk10-mapswpsp_ow_main_a_to_m-iosclient_23_p.utoc
+  MOUNT_POINT=SilverPalace/Content/Maps/WP/SP_OW_Main/SP_OW_Main/_Generated_/
+  FILE_COUNT=5
+  RESULT=EXACT_UTOC_MOUNTED
+
+CANDIDATE 92/117 B5B454E24CA78A0FAC71D9AF3318F5F5
+  Fingerprint_in_original_report=e5a212a02396e1d1
+  Core_key_offset=9786283464
+  UTOC_basename=pakchunk19d-artrescharresboss-iosclient_26_p.utoc
+  Fingerprint_matches_report=True
+  GUID_immediately_before_key_matches_UTOC=True
+  UTOC_PATH_MATCH_COUNT=1
+  EXACT_UTOC_MOUNTED=/Users/denisrazuvaev/Library/Containers/com.elementagames.silverpalace.apple/Data/Documents/SilverPalace/PersistentDownloadDir/Paks/Normal-1.0.0.39-001/pakchunk19d-artrescharresboss-iosclient_26_p.utoc
+  MOUNT_POINT=SilverPalace/Content/ArtRes/CharRes/Boss/AshleyBoss/Textures/Role/
+  FILE_COUNT=15
+  RESULT=EXACT_UTOC_MOUNTED
+
+CANDIDATE 93/117 B60F99D14C1E17C3D32E618B6B128BCC
+  Fingerprint_in_original_report=0aa44a3e24dc7241
+  Core_key_offset=9786294496
+  UTOC_basename=pakchunk39-artressplit02-iosclient_24_p.utoc
+  Fingerprint_matches_report=True
+  GUID_immediately_before_key_matches_UTOC=True
+  UTOC_PATH_MATCH_COUNT=1
+  EXACT_UTOC_MOUNTED=/Users/denisrazuvaev/Library/Containers/com.elementagames.silverpalace.apple/Data/Documents/SilverPalace/PersistentDownloadDir/Paks/Normal-1.0.0.37-001/pakchunk39-artressplit02-iosclient_24_p.utoc
+  MOUNT_POINT=SilverPalace/Content/ArtRes/Ultimate/Char/Hero/
+  FILE_COUNT=3
+  RESULT=EXACT_UTOC_MOUNTED
+
+CANDIDATE 94/117 B660E69E4FB46B16BD537E8712874839
+  Fingerprint_in_original_report=039b3f3555628e56
+  Core_key_offset=9786302280
+  UTOC_basename=pakchunk8ac-mapswpsp_ow_main_four_and_five-iosclient_25_p.utoc
+  Fingerprint_matches_report=True
+  GUID_immediately_before_key_matches_UTOC=True
+  UTOC_PATH_MATCH_COUNT=1
+  EXACT_UTOC_MOUNTED=/Users/denisrazuvaev/Library/Containers/com.elementagames.silverpalace.apple/Data/Documents/SilverPalace/PersistentDownloadDir/Paks/Normal-1.0.0.38-001/pakchunk8ac-mapswpsp_ow_main_four_and_five-iosclient_25_p.utoc
+  MOUNT_POINT=SilverPalace/Content/Maps/WP/SP_OW_Main/SP_OW_Main/_Generated_/
+  FILE_COUNT=2
+  RESULT=EXACT_UTOC_MOUNTED
+
+CANDIDATE 95/117 B83A164D4B4FB4D0A32282A19CAF96A1
+  Fingerprint_in_original_report=57c42ff95753986d
+  Core_key_offset=9786300544
+  UTOC_basename=pakchunk8aa-mapswpsp_ow_main_zero_and_one-iosclient_21_p.utoc
+  Fingerprint_matches_report=True
+  GUID_immediately_before_key_matches_UTOC=True
+  UTOC_PATH_MATCH_COUNT=1
+  EXACT_UTOC_MOUNTED=/Users/denisrazuvaev/Library/Containers/com.elementagames.silverpalace.apple/Data/Documents/SilverPalace/PersistentDownloadDir/Paks/Normal-1.0.0.34-001/pakchunk8aa-mapswpsp_ow_main_zero_and_one-iosclient_21_p.utoc
+  MOUNT_POINT=SilverPalace/Content/Maps/WP/SP_OW_Main/SP_OW_Main/_Generated_/
+  FILE_COUNT=1
+  RESULT=EXACT_UTOC_MOUNTED
+
+CANDIDATE 96/117 BE4C7466483A6502A1C4B98D81F02973
+  Fingerprint_in_original_report=e977fba5d3d74fcd
+  Core_key_offset=9786305248
+  UTOC_basename=pakchunk8ae-mapswpsp_ow_main_eight_and_nine-iosclient_26_p.utoc
+  Fingerprint_matches_report=True
+  GUID_immediately_before_key_matches_UTOC=True
+  UTOC_PATH_MATCH_COUNT=1
+  EXACT_UTOC_MOUNTED=/Users/denisrazuvaev/Library/Containers/com.elementagames.silverpalace.apple/Data/Documents/SilverPalace/PersistentDownloadDir/Paks/Normal-1.0.0.39-001/pakchunk8ae-mapswpsp_ow_main_eight_and_nine-iosclient_26_p.utoc
+  MOUNT_POINT=SilverPalace/Content/Maps/WP/SP_OW_Main/SP_OW_Main/_Generated_/
+  FILE_COUNT=5
+  RESULT=EXACT_UTOC_MOUNTED
+
+CANDIDATE 97/117 BF7360B0442EE6D1C8139BA6455AFB3F
+  Fingerprint_in_original_report=8783476f35f72613
+  Core_key_offset=9786288616
+  UTOC_basename=pakchunk27ab-artresenvopenworldstaticmeshpoiqtoz-iosclient.utoc
+  Fingerprint_matches_report=True
+  GUID_immediately_before_key_matches_UTOC=True
+  UTOC_PATH_MATCH_COUNT=1
+  EXACT_UTOC_MOUNTED=/Users/denisrazuvaev/Library/Containers/com.elementagames.silverpalace.apple/Data/Documents/SilverPalace/PersistentDownloadDir/Paks/Normal-1.0.0.1-003/pakchunk27ab-artresenvopenworldstaticmeshpoiqtoz-iosclient.utoc
+  MOUNT_POINT=SilverPalace/Content/ArtRes/EnvRes/OpenWorld/PeerageDistrict/StaticMesh/POI/
+  FILE_COUNT=2714
+  RESULT=EXACT_UTOC_MOUNTED
+
+CANDIDATE 98/117 C91467134D9A9706889762A21319A32C
+  Fingerprint_in_original_report=25d469c508101b87
+  Core_key_offset=9786293992
+  UTOC_basename=pakchunk39-artressplit01-iosclient_25_p.utoc
+  Fingerprint_matches_report=True
+  GUID_immediately_before_key_matches_UTOC=True
+  UTOC_PATH_MATCH_COUNT=1
+  EXACT_UTOC_MOUNTED=/Users/denisrazuvaev/Library/Containers/com.elementagames.silverpalace.apple/Data/Documents/SilverPalace/PersistentDownloadDir/Paks/Normal-1.0.0.38-001/pakchunk39-artressplit01-iosclient_25_p.utoc
+  MOUNT_POINT=SilverPalace/Content/ArtRes/MindPalace/Background/
+  FILE_COUNT=5
+  RESULT=EXACT_UTOC_MOUNTED
+
+CANDIDATE 99/117 C95381B14A643FCD7C122E9A8160F016
+  Fingerprint_in_original_report=a7aa789bb4ee7c95
+  Core_key_offset=9786300768
+  UTOC_basename=pakchunk8aa-mapswpsp_ow_main_zero_and_one-iosclient_25_p.utoc
+  Fingerprint_matches_report=True
+  GUID_immediately_before_key_matches_UTOC=True
+  UTOC_PATH_MATCH_COUNT=1
+  EXACT_UTOC_MOUNTED=/Users/denisrazuvaev/Library/Containers/com.elementagames.silverpalace.apple/Data/Documents/SilverPalace/PersistentDownloadDir/Paks/Normal-1.0.0.38-001/pakchunk8aa-mapswpsp_ow_main_zero_and_one-iosclient_25_p.utoc
+  MOUNT_POINT=SilverPalace/Content/Maps/WP/SP_OW_Main/SP_OW_Main/_Generated_/
+  FILE_COUNT=3
+  RESULT=EXACT_UTOC_MOUNTED
+
+CANDIDATE 100/117 CA353E6841820306BC3190B7E6BE6914
+  Fingerprint_in_original_report=2ac569c737216776
+  Core_key_offset=9786294104
+  UTOC_basename=pakchunk39-artressplit01-iosclient_27_p.utoc
+  Fingerprint_matches_report=True
+  GUID_immediately_before_key_matches_UTOC=True
+  UTOC_PATH_MATCH_COUNT=1
+  EXACT_UTOC_MOUNTED=/Users/denisrazuvaev/Library/Containers/com.elementagames.silverpalace.apple/Data/Documents/SilverPalace/PersistentDownloadDir/Paks/Normal-1.0.0.40-001/pakchunk39-artressplit01-iosclient_27_p.utoc
+  MOUNT_POINT=SilverPalace/Content/ArtRes/MindPalace/Background/
+  FILE_COUNT=5
+  RESULT=EXACT_UTOC_MOUNTED
+
+CANDIDATE 101/117 CD9F27E843BDA0C9DB2245A2A3FDAB8F
+  Fingerprint_in_original_report=17cd34bb743495b9
+  Core_key_offset=9786300712
+  UTOC_basename=pakchunk8aa-mapswpsp_ow_main_zero_and_one-iosclient_24_p.utoc
+  Fingerprint_matches_report=True
+  GUID_immediately_before_key_matches_UTOC=True
+  UTOC_PATH_MATCH_COUNT=1
+  EXACT_UTOC_MOUNTED=/Users/denisrazuvaev/Library/Containers/com.elementagames.silverpalace.apple/Data/Documents/SilverPalace/PersistentDownloadDir/Paks/Normal-1.0.0.37-001/pakchunk8aa-mapswpsp_ow_main_zero_and_one-iosclient_24_p.utoc
+  MOUNT_POINT=SilverPalace/Content/Maps/WP/SP_OW_Main/SP_OW_Main/_Generated_/
+  FILE_COUNT=3
+  RESULT=EXACT_UTOC_MOUNTED
+
+CANDIDATE 102/117 D33E6A254948911BB919EF8099EF3A2F
+  Fingerprint_in_original_report=fd6e10ba2e25ceae
+  Core_key_offset=9459202328
+  UTOC_basename=pakchunk11-mapswpsp_ow_main_n_to_z-iosclient_22_p.utoc
+  Fingerprint_matches_report=True
+  GUID_immediately_before_key_matches_UTOC=True
+  UTOC_PATH_MATCH_COUNT=1
+  EXACT_UTOC_MOUNTED=/Users/denisrazuvaev/Library/Containers/com.elementagames.silverpalace.apple/Data/Documents/SilverPalace/PersistentDownloadDir/Paks/Normal-1.0.0.35-001/pakchunk11-mapswpsp_ow_main_n_to_z-iosclient_22_p.utoc
+  MOUNT_POINT=SilverPalace/Content/Maps/WP/SP_OW_Main/SP_OW_Main/_Generated_/
+  FILE_COUNT=3
+  RESULT=EXACT_UTOC_MOUNTED
+
+CANDIDATE 103/117 D4104D0C4257765468968E8CD308E9BE
+  Fingerprint_in_original_report=a52a625d7fec0c54
+  Core_key_offset=9636366848
+  UTOC_basename=pakchunk27ab-artresenvopenworldstaticmeshpoiitoq-iosclient_24_p.utoc
+  Fingerprint_matches_report=True
+  GUID_immediately_before_key_matches_UTOC=True
+  UTOC_PATH_MATCH_COUNT=1
+  EXACT_UTOC_MOUNTED=/Users/denisrazuvaev/Library/Containers/com.elementagames.silverpalace.apple/Data/Documents/SilverPalace/PersistentDownloadDir/Paks/Normal-1.0.0.37-001/pakchunk27ab-artresenvopenworldstaticmeshpoiitoq-iosclient_24_p.utoc
+  MOUNT_POINT=SilverPalace/Content/ArtRes/EnvRes/OpenWorld/PeerageDistrict/StaticMesh/POI/PrestonVilla/PD_PrestonVilla_In/
+  FILE_COUNT=6
+  RESULT=EXACT_UTOC_MOUNTED
+
+CANDIDATE 104/117 D57B87304B37DD30891BF692FEC2D04C
+  Fingerprint_in_original_report=7b430ecfa6203fbf
+  Core_key_offset=9786300656
+  UTOC_basename=pakchunk8aa-mapswpsp_ow_main_zero_and_one-iosclient_23_p.utoc
+  Fingerprint_matches_report=True
+  GUID_immediately_before_key_matches_UTOC=True
+  UTOC_PATH_MATCH_COUNT=1
+  EXACT_UTOC_MOUNTED=/Users/denisrazuvaev/Library/Containers/com.elementagames.silverpalace.apple/Data/Documents/SilverPalace/PersistentDownloadDir/Paks/Normal-1.0.0.36-001/pakchunk8aa-mapswpsp_ow_main_zero_and_one-iosclient_23_p.utoc
+  MOUNT_POINT=SilverPalace/Content/Maps/WP/SP_OW_Main/SP_OW_Main/_Generated_/
+  FILE_COUNT=1
+  RESULT=EXACT_UTOC_MOUNTED
+
+CANDIDATE 105/117 D6B2F8BE49842CBCF13C87AC02647C95
+  Fingerprint_in_original_report=5f2c34ba723f19b2
+  Core_key_offset=9786303624
+  UTOC_basename=pakchunk8ad-mapswpsp_ow_main_six_and_seven-iosclient_25_p.utoc
+  Fingerprint_matches_report=True
+  GUID_immediately_before_key_matches_UTOC=True
+  UTOC_PATH_MATCH_COUNT=1
+  EXACT_UTOC_MOUNTED=/Users/denisrazuvaev/Library/Containers/com.elementagames.silverpalace.apple/Data/Documents/SilverPalace/PersistentDownloadDir/Paks/Normal-1.0.0.38-001/pakchunk8ad-mapswpsp_ow_main_six_and_seven-iosclient_25_p.utoc
+  MOUNT_POINT=SilverPalace/Content/Maps/WP/SP_OW_Main/SP_OW_Main/_Generated_/
+  FILE_COUNT=4
+  RESULT=EXACT_UTOC_MOUNTED
+
+CANDIDATE 106/117 D8B948D444881BCACE61E4B493362807
+  Fingerprint_in_original_report=3f8ab75f43aad633
+  Core_key_offset=9459202608
+  UTOC_basename=pakchunk11-mapswpsp_ow_main_n_to_z-iosclient_27_p.utoc
+  Fingerprint_matches_report=True
+  GUID_immediately_before_key_matches_UTOC=True
+  UTOC_PATH_MATCH_COUNT=1
+  EXACT_UTOC_MOUNTED=/Users/denisrazuvaev/Library/Containers/com.elementagames.silverpalace.apple/Data/Documents/SilverPalace/PersistentDownloadDir/Paks/Normal-1.0.0.40-001/pakchunk11-mapswpsp_ow_main_n_to_z-iosclient_27_p.utoc
+  MOUNT_POINT=SilverPalace/Content/Maps/WP/SP_OW_Main/SP_OW_Main/_Generated_/
+  FILE_COUNT=3
+  RESULT=EXACT_UTOC_MOUNTED
+
+CANDIDATE 107/117 D9195B234327BD5ADA73EEB5C8D2C7ED
+  Fingerprint_in_original_report=4983619aa0fde5f2
+  Core_key_offset=9786292368
+  UTOC_basename=pakchunk31-artresenvres-iosclient_27_p.utoc
+  Fingerprint_matches_report=True
+  GUID_immediately_before_key_matches_UTOC=True
+  UTOC_PATH_MATCH_COUNT=1
+  EXACT_UTOC_MOUNTED=/Users/denisrazuvaev/Library/Containers/com.elementagames.silverpalace.apple/Data/Documents/SilverPalace/PersistentDownloadDir/Paks/Normal-1.0.0.40-001/pakchunk31-artresenvres-iosclient_27_p.utoc
+  MOUNT_POINT=SilverPalace/Content/ArtRes/EnvRes/MatLib/Landscape/Textures/GlobalMap/
+  FILE_COUNT=2
+  RESULT=EXACT_UTOC_MOUNTED
+
+CANDIDATE 108/117 DB119EE74177B603A98F809B9C8E334A
+  Fingerprint_in_original_report=dc6614487099173d
+  Core_key_offset=9786295560
+  UTOC_basename=pakchunk41-audio-iosclient_22_p.utoc
+  Fingerprint_matches_report=True
+  GUID_immediately_before_key_matches_UTOC=True
+  UTOC_PATH_MATCH_COUNT=1
+  EXACT_UTOC_MOUNTED=/Users/denisrazuvaev/Library/Containers/com.elementagames.silverpalace.apple/Data/Documents/SilverPalace/PersistentDownloadDir/Paks/Normal-1.0.0.35-001/pakchunk41-audio-iosclient_22_p.utoc
+  MOUNT_POINT=SilverPalace/Content/Audio/WwiseAudio/Events/v1/
+  FILE_COUNT=2
+  RESULT=EXACT_UTOC_MOUNTED
+
+CANDIDATE 109/117 DDFE58F34B128E22EC46EAA4A8B2E272
+  Fingerprint_in_original_report=0c0cc940de221c29
+  Core_key_offset=9786295896
+  UTOC_basename=pakchunk41-audio-iosclient_28_p.utoc
+  Fingerprint_matches_report=True
+  GUID_immediately_before_key_matches_UTOC=True
+  UTOC_PATH_MATCH_COUNT=1
+  EXACT_UTOC_MOUNTED=/Users/denisrazuvaev/Library/Containers/com.elementagames.silverpalace.apple/Data/Documents/SilverPalace/PersistentDownloadDir/Paks/Normal-1.0.0.41-001/pakchunk41-audio-iosclient_28_p.utoc
+  MOUNT_POINT=SilverPalace/Content/Audio/WwiseAudio/Events/v1/
+  FILE_COUNT=2
+  RESULT=EXACT_UTOC_MOUNTED
+
+CANDIDATE 110/117 E26C9CCC46842AE7CCA6429A76D01712
+  Fingerprint_in_original_report=3c9b8442bd6d4b0b
+  Core_key_offset=9786283128
+  UTOC_basename=pakchunk19d-artrescharresboss-iosclient_20_p.utoc
+  Fingerprint_matches_report=True
+  GUID_immediately_before_key_matches_UTOC=True
+  UTOC_PATH_MATCH_COUNT=1
+  EXACT_UTOC_MOUNTED=/Users/denisrazuvaev/Library/Containers/com.elementagames.silverpalace.apple/Data/Documents/SilverPalace/PersistentDownloadDir/Paks/Normal-1.0.0.33-001/pakchunk19d-artrescharresboss-iosclient_20_p.utoc
+  MOUNT_POINT=SilverPalace/Content/ArtRes/CharRes/Boss/AshleyBoss/Textures/Role/
+  FILE_COUNT=15
+  RESULT=EXACT_UTOC_MOUNTED
+
+CANDIDATE 111/117 E29E43974A4FC7C25D22B5B4D3F324BD
+  Fingerprint_in_original_report=a85a357ffc06d148
+  Core_key_offset=9786303680
+  UTOC_basename=pakchunk8ad-mapswpsp_ow_main_six_and_seven-iosclient_26_p.utoc
+  Fingerprint_matches_report=True
+  GUID_immediately_before_key_matches_UTOC=True
+  UTOC_PATH_MATCH_COUNT=1
+  EXACT_UTOC_MOUNTED=/Users/denisrazuvaev/Library/Containers/com.elementagames.silverpalace.apple/Data/Documents/SilverPalace/PersistentDownloadDir/Paks/Normal-1.0.0.39-001/pakchunk8ad-mapswpsp_ow_main_six_and_seven-iosclient_26_p.utoc
+  MOUNT_POINT=SilverPalace/Content/Maps/WP/SP_OW_Main/SP_OW_Main/_Generated_/
+  FILE_COUNT=3
+  RESULT=EXACT_UTOC_MOUNTED
+
+CANDIDATE 112/117 E4043AC94D2A744D20C634A54671BD20
+  Fingerprint_in_original_report=3e5c00d73a7a96af
+  Core_key_offset=9786295840
+  UTOC_basename=pakchunk41-audio-iosclient_27_p.utoc
+  Fingerprint_matches_report=True
+  GUID_immediately_before_key_matches_UTOC=True
+  UTOC_PATH_MATCH_COUNT=1
+  EXACT_UTOC_MOUNTED=/Users/denisrazuvaev/Library/Containers/com.elementagames.silverpalace.apple/Data/Documents/SilverPalace/PersistentDownloadDir/Paks/Normal-1.0.0.40-001/pakchunk41-audio-iosclient_27_p.utoc
+  MOUNT_POINT=SilverPalace/Content/Audio/WwiseAudio/Events/v1/
+  FILE_COUNT=2
+  RESULT=EXACT_UTOC_MOUNTED
+
+CANDIDATE 113/117 E4CEB4D34CA74EECF6CF0FAA13757140
+  Fingerprint_in_original_report=c32d060a451a85cc
+  Core_key_offset=9786288000
+  UTOC_basename=pakchunk27ab-artresenvopenworldstaticmeshpoiitoq-iosclient_26_p.utoc
+  Fingerprint_matches_report=True
+  GUID_immediately_before_key_matches_UTOC=True
+  UTOC_PATH_MATCH_COUNT=1
+  EXACT_UTOC_MOUNTED=/Users/denisrazuvaev/Library/Containers/com.elementagames.silverpalace.apple/Data/Documents/SilverPalace/PersistentDownloadDir/Paks/Normal-1.0.0.39-001/pakchunk27ab-artresenvopenworldstaticmeshpoiitoq-iosclient_26_p.utoc
+  MOUNT_POINT=SilverPalace/Content/ArtRes/EnvRes/OpenWorld/PeerageDistrict/StaticMesh/POI/PrestonVilla/PD_PrestonVilla_In/
+  FILE_COUNT=6
+  RESULT=EXACT_UTOC_MOUNTED
+
+CANDIDATE 114/117 E8E12E9C4DB3AD81EDEE24A8BCC53A63
+  Fingerprint_in_original_report=0cb8d94d901d855a
+  Core_key_offset=9786285536
+  UTOC_basename=pakchunk21-artreseffectres-iosclient_25_p.utoc
+  Fingerprint_matches_report=True
+  GUID_immediately_before_key_matches_UTOC=True
+  UTOC_PATH_MATCH_COUNT=1
+  EXACT_UTOC_MOUNTED=/Users/denisrazuvaev/Library/Containers/com.elementagames.silverpalace.apple/Data/Documents/SilverPalace/PersistentDownloadDir/Paks/Normal-1.0.0.38-001/pakchunk21-artreseffectres-iosclient_25_p.utoc
+  MOUNT_POINT=SilverPalace/Content/ArtRes/EffectRes/
+  FILE_COUNT=6
+  RESULT=EXACT_UTOC_MOUNTED
+
+CANDIDATE 115/117 ED7DC563474702C7DAD26F8F9EBDF3CA
+  Fingerprint_in_original_report=4cb48a0acd536bdc
+  Core_key_offset=9786301552
+  UTOC_basename=pakchunk8ab-mapswpsp_ow_main_two_and_three-iosclient_24_p.utoc
+  Fingerprint_matches_report=True
+  GUID_immediately_before_key_matches_UTOC=True
+  UTOC_PATH_MATCH_COUNT=1
+  EXACT_UTOC_MOUNTED=/Users/denisrazuvaev/Library/Containers/com.elementagames.silverpalace.apple/Data/Documents/SilverPalace/PersistentDownloadDir/Paks/Normal-1.0.0.37-001/pakchunk8ab-mapswpsp_ow_main_two_and_three-iosclient_24_p.utoc
+  MOUNT_POINT=SilverPalace/Content/Maps/WP/SP_OW_Main/SP_OW_Main/_Generated_/
+  FILE_COUNT=2
+  RESULT=EXACT_UTOC_MOUNTED
+
+CANDIDATE 116/117 EDBD122E4BA2A78B404964A47C7B8AAA
+  Fingerprint_in_original_report=f9efceb597529cb9
+  Core_key_offset=9456535276
+  UTOC_basename=pakchunk30-artresanimresftohsplit04-iosclient_25_p.utoc
+  Fingerprint_matches_report=False
+  GUID_immediately_before_key_matches_UTOC=False
+  RESULT=MEMORY_IDENTITY_CHECK_FAILED
+
+CANDIDATE 117/117 F67B5384410DCF051D9BB683769D3D3A
+  Fingerprint_in_original_report=444875d3d16290ee
+  Core_key_offset=9786285368
+  UTOC_basename=pakchunk21-artreseffectres-iosclient_22_p.utoc
+  Fingerprint_matches_report=True
+  GUID_immediately_before_key_matches_UTOC=True
+  UTOC_PATH_MATCH_COUNT=1
+  EXACT_UTOC_MOUNTED=/Users/denisrazuvaev/Library/Containers/com.elementagames.silverpalace.apple/Data/Documents/SilverPalace/PersistentDownloadDir/Paks/Normal-1.0.0.35-001/pakchunk21-artreseffectres-iosclient_22_p.utoc
+  MOUNT_POINT=SilverPalace/Content/ArtRes/EffectRes/
+  FILE_COUNT=3
+  RESULT=EXACT_UTOC_MOUNTED
+
+SUMMARY
+-------
+CANDIDATE_ROWS=117
+EXACT_UTOC_MOUNTED=109
+NOT_CONFIRMED=8
+VERIFIED_MANIFEST_CONTAINS_FULL_KEYS=YES
+VERIFIED_MANIFEST_MUST_REMAIN_LOCAL_UNTIL_MERGED_INTO_AES_Key.txt=YES
+REPORT_CONTAINS_NO_AES_KEY_BYTES=YES
+Full core rescan: NO
+END

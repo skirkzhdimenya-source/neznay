@@ -1,0 +1,124 @@
+SILVER PALACE 1.0.0.41 — VERIFIED AES KEY MERGE
+==============================================
+Verified candidate rows: 109
+New GUID mappings appended: 109
+Already-present identical mappings: 0
+Conflicting existing GUID mappings: 0
+Canonical AES key count after merge: 452
+Key bytes are not included in this report.
+All appended mappings passed CUE4Parse exact-UTOC mounting.
+
+New GUIDs:
+  063ACD4F429FB6AF38BCF2BE5402A0DC | 69edae738fa482d5 | Paks/Normal-1.0.0.40-001/pakchunk21-artreseffectres-iosclient_27_p.utoc
+  070749FD4DA9D95627D65381229F0A94 | 16f812067d6d99b7 | Paks/Normal-1.0.0.38-001/pakchunk8ae-mapswpsp_ow_main_eight_and_nine-iosclient_25_p.utoc
+  071DE8ED406FD554BBDF52B50CA94775 | 3cf1dd95105420f1 | Paks/Normal-1.0.0.37-001/pakchunk8ac-mapswpsp_ow_main_four_and_five-iosclient_24_p.utoc
+  0ABD57FF4AF611A7F7A25C8BE5E77643 | 6173d931b749f6de | Paks/Normal-1.0.0.38-001/pakchunk51-extra-iosclient_25_p.utoc
+  0AC758614E39B06281A7F7B839D91391 | 41a3708c94a10a79 | Paks/Normal-1.0.0.37-001/pakchunk8ae-mapswpsp_ow_main_eight_and_nine-iosclient_24_p.utoc
+  0DD2F4A04302BA05908C9CA8FB256336 | 389c3fed8aeca6a5 | Paks/Normal-1.0.0.39-001/pakchunk10-mapswpsp_ow_main_a_to_m-iosclient_26_p.utoc
+  0EA417F145A39E0780E5E79DBAC390DD | d3e59193f652388e | Paks/Normal-1.0.0.38-001/pakchunk31-artresenvres-iosclient_25_p.utoc
+  101A049B449298C17489E6B213C7EC49 | 93f395e9f3f2169b | Paks/Normal-1.0.0.35-001/pakchunk10-mapswpsp_ow_main_a_to_m-iosclient_22_p.utoc
+  12A369FD4BD917B017A97A9CAFC97F65 | ffdff29dcc7f2a86 | Paks/Normal-1.0.0.37-001/pakchunk13-mapswp-iosclient_24_p.utoc
+  13AC94AE499AAB2E947BF980797CB78C | e0386e88efbd2870 | Paks/Normal-1.0.0.37-001/pakchunk51-extra-iosclient_24_p.utoc
+  150B51BD4323281753A737BEE9BE9625 | 8165723a754b72bb | Paks/Normal-1.0.0.36-001/pakchunk11-mapswpsp_ow_main_n_to_z-iosclient_23_p.utoc
+  1EA6E17A4B08A5D7D221BBB1C79C19C0 | e5ccf92a2f57df6d | Paks/Normal-1.0.0.33-001/pakchunk27ab-artresenvopenworldstaticmeshpoiitoq-iosclient_20_p.utoc
+  1F14434746633A2EA7DF4980B8900767 | fc2299aa79854c5a | Paks/Normal-1.0.0.35-001/pakchunk19d-artrescharresboss-iosclient_22_p.utoc
+  215369C54255350E78550286D34AF09E | 08df2ca0d54d86cf | Paks/Normal-1.0.0.36-001/pakchunk41-audio-iosclient_23_p.utoc
+  25B28E2C44D3E38403B202BDB9A95FAA | 1bb4525599945e5f | Paks/Normal-1.0.0.36-001/pakchunk8ad-mapswpsp_ow_main_six_and_seven-iosclient_23_p.utoc
+  25C5076241153501D472149FF0471F67 | 540458782bed98a0 | Paks/Normal-1.0.0.40-001/pakchunk27ab-artresenvopenworldstaticmeshpoiitoq-iosclient_27_p.utoc
+  2857C50546DFB370B74FBE8085921783 | 7a0e7cea822b5f77 | Paks/Normal-1.0.0.34-001/pakchunk21-artreseffectres-iosclient_21_p.utoc
+  2BFCDB0E480E819DBAB850BC5A6DCA58 | b652bc62d86e1ef5 | Paks/Normal-1.0.0.33-001/pakchunk11-mapswpsp_ow_main_n_to_z-iosclient_20_p.utoc
+  2CD387454D38401468CEB59833683778 | a754f0d8d61da988 | Paks/Normal-1.0.0.40-001/pakchunk19d-artrescharresboss-iosclient_27_p.utoc
+  380C1B974E6C4010A0E12BB6F2AB10AC | c132f0c560805857 | Paks/Normal-1.0.0.37-001/pakchunk11-mapswpsp_ow_main_n_to_z-iosclient_24_p.utoc
+  39385EBC4446E9C66C70D4982C98DF00 | e539f43aeaf4cfa6 | Paks/Normal-1.0.0.33-001/pakchunk8ad-mapswpsp_ow_main_six_and_seven-iosclient_20_p.utoc
+  3BB4081940E0A1308A3799A05B6E92FE | a983db5e5feb2205 | Paks/Normal-1.0.0.34-001/pakchunk11-mapswpsp_ow_main_n_to_z-iosclient_21_p.utoc
+  40588EEA478A80BEF4C2808F145AF0D6 | 2cc602345a679e41 | Paks/Normal-1.0.0.33-001/pakchunk8ae-mapswpsp_ow_main_eight_and_nine-iosclient_20_p.utoc
+  416AAC4D416BDE6F8913DC8F35AB6784 | ce5e04a8ff1287da | Paks/Normal-1.0.0.34-001/pakchunk41-audio-iosclient_21_p.utoc
+  43EB47C64860D9EC987F15914DBBF30F | c3269cae6f4d0e42 | Paks/Normal-1.0.0.41-001/pakchunk19d-artrescharresboss-iosclient_28_p.utoc
+  464CCD81435B9B1756676BBAB7E2C5AB | 013289bc70843c4b | Paks/Normal-1.0.0.34-001/pakchunk30-artresanimresftohsplit04-iosclient_21_p.utoc
+  4692F5C54D3760690E1858A901661529 | 4401bdff8a8d591b | Paks/Normal-1.0.0.33-001/pakchunk41-audio-iosclient_20_p.utoc
+  4E075C08423EA35082FF45A42EC7E97C | fe1994e74fcf90c8 | Paks/Normal-1.0.0.39-001/pakchunk11-mapswpsp_ow_main_n_to_z-iosclient_26_p.utoc
+  4F03C3784F88EBBFF5E3B394E0AB3036 | 7c95abf96301c06f | Paks/Normal-1.0.0.33-001/pakchunk8aa-mapswpsp_ow_main_zero_and_one-iosclient_20_p.utoc
+  55BC05EA4582D2D982AD6AB9762C8482 | 119227e71258217c | Paks/Normal-1.0.0.41-001/pakchunk39-artressplit01-iosclient_28_p.utoc
+  564DF5FF43CA16BFDAF0CC890C8396D7 | 357dd376f7c9547d | Paks/Normal-1.0.0.38-001/pakchunk28-artresenvopenworld-iosclient_25_p.utoc
+  5AFB2875476D4FB51BFCF08044D59E0F | d16d12602d770fdc | Paks/Normal-1.0.0.41-001/pakchunk8aa-mapswpsp_ow_main_zero_and_one-iosclient_28_p.utoc
+  5BF421C841BA87C65DBED184FC4E0756 | e6d0422f86fdfa81 | Paks/Normal-1.0.0.33-001/pakchunk51-extra-iosclient_20_p.utoc
+  5D7A96414FE06C9A187268A0AB91F854 | 61b111b41ff8d17e | Paks/Normal-1.0.0.39-001/pakchunk41-audio-iosclient_26_p.utoc
+  64C80AD442DF27F6C6DB928652BF77A7 | 9530ee5087d7aaff | Paks/Normal-1.0.0.40-001/pakchunk8ad-mapswpsp_ow_main_six_and_seven-iosclient_27_p.utoc
+  68114E8C4C2F9E518B8EED85B814769C | b37aaae2b01e31d4 | Paks/Normal-1.0.0.39-001/pakchunk31-artresenvres-iosclient_26_p.utoc
+  6E7C80C94C24B2C5934CFFBD43C75315 | 6d089326da3aa365 | Paks/Normal-1.0.0.40-001/pakchunk8aa-mapswpsp_ow_main_zero_and_one-iosclient_27_p.utoc
+  6F54522543B4392886AE3D91AE707631 | 26f3eeede5f2b820 | Paks/Normal-1.0.0.37-001/pakchunk39-artressplit01-iosclient_24_p.utoc
+  6F615236488E39CC6579C285DE084727 | f9b63875e1987c8d | Paks/Normal-1.0.0.35-001/pakchunk8ad-mapswpsp_ow_main_six_and_seven-iosclient_22_p.utoc
+  6F8E2CE240EA6B56CB4A1C8A76B0F2F0 | b919e8e20da0da8a | Paks/Normal-1.0.0.38-001/pakchunk19d-artrescharresboss-iosclient_25_p.utoc
+  6FD3E99A47489ABC379EE291AC40EAA1 | f35c08fb30b6709e | Paks/Normal-1.0.0.36-001/pakchunk19d-artrescharresboss-iosclient_23_p.utoc
+  72B3BBDD40ED34134CAB1DA084CD4D95 | 93b3054257faa616 | Paks/Normal-1.0.0.41-001/pakchunk10-mapswpsp_ow_main_a_to_m-iosclient_28_p.utoc
+  78AEAF964058FF482FB13B8A99291853 | 48d610172b926dc7 | Paks/Normal-1.0.0.38-001/pakchunk8ab-mapswpsp_ow_main_two_and_three-iosclient_25_p.utoc
+  79837DCB429540C01E9BE9B61A6EF0FF | 1d582e6d0ee93f2e | Paks/Normal-1.0.0.39-001/pakchunk21-artreseffectres-iosclient_26_p.utoc
+  79EE86AF47BB8B8940481E8AC015D9C1 | f814c3c8001f5a6d | Paks/Normal-1.0.0.34-001/pakchunk8ad-mapswpsp_ow_main_six_and_seven-iosclient_21_p.utoc
+  7A3F4571498303083B272C925CA5C5A2 | 25c328a9d9f4715e | Paks/Normal-1.0.0.35-001/pakchunk30-artresanimresftohsplit04-iosclient_22_p.utoc
+  7A5F6F8C438331A330AF86AE8F6BECB9 | 27f71fd66a4b2499 | Paks/Normal-1.0.0.33-001/pakchunk30-artresanimresftohsplit04-iosclient_20_p.utoc
+  7A8045914E387F1C99684AA4F2C10381 | 4512baa1e555dbe4 | Paks/Normal-1.0.0.35-001/pakchunk8aa-mapswpsp_ow_main_zero_and_one-iosclient_22_p.utoc
+  7BB704A746DC7B69FA416A85549DAED2 | 1e6bcb79a8c42e5e | Paks/Normal-1.0.0.34-001/pakchunk10-mapswpsp_ow_main_a_to_m-iosclient_21_p.utoc
+  7C9A565944780B3A98E27897DEE6436F | f2a41f205df7e20e | Paks/Normal-1.0.0.38-001/pakchunk27ab-artresenvopenworldstaticmeshpoiitoq-iosclient_25_p.utoc
+  7C9F3E1A4BA3CC2D24E83C9980B475E6 | 2d09de0061e0b166 | Paks/Normal-1.0.0.37-001/pakchunk31-artresenvres-iosclient_24_p.utoc
+  7E4D84A44B8081796C4616A57AD679F7 | 131586cb06205cce | Paks/Normal-1.0.0.39-001/pakchunk39-artressplit01-iosclient_26_p.utoc
+  7F16D0A24B46B9F80858C299A7690597 | 26ef967f58768351 | Paks/Normal-1.0.0.35-001/pakchunk27ab-artresenvopenworldstaticmeshpoiitoq-iosclient_22_p.utoc
+  80423EF74A81F1A659F112A89FAB84D1 | 31da12674368570c | Paks/Normal-1.0.0.41-001/pakchunk8ad-mapswpsp_ow_main_six_and_seven-iosclient_28_p.utoc
+  8087BAE44376292E2412E39AE9E49861 | d9ba23e776bb5a7a | Paks/Normal-1.0.0.38-001/pakchunk11-mapswpsp_ow_main_n_to_z-iosclient_25_p.utoc
+  84A55B6B46DAB9648C5683A2D599D1A1 | 0d3ad99a4fabc5aa | Paks/Normal-1.0.0.33-001/pakchunk10-mapswpsp_ow_main_a_to_m-iosclient_20_p.utoc
+  855BF41548E1004999EF8E938EF3D34C | e263c5e0e4886f2c | Paks/Normal-1.0.0.37-001/pakchunk19d-artrescharresboss-iosclient_24_p.utoc
+  858EC4DC425F9BEE0EBB159374A4D27E | 484e71b522dee572 | Paks/Normal-1.0.0.40-001/pakchunk10-mapswpsp_ow_main_a_to_m-iosclient_27_p.utoc
+  85E8201346BC97E13821498C2C5B4258 | 5b3ce1dd9a4147c6 | Paks/Normal-1.0.0.38-001/pakchunk13-mapswp-iosclient_25_p.utoc
+  8828C5DE45EBBCBDC62840BBCE07C01E | f397101a0085b1a9 | Paks/Normal-1.0.0.37-001/pakchunk8ad-mapswpsp_ow_main_six_and_seven-iosclient_24_p.utoc
+  89B80AD94C637E1F14AB3297977E8057 | b594f215bd49b521 | Paks/Normal-1.0.0.34-001/pakchunk27ab-artresenvopenworldstaticmeshpoiitoq-iosclient_21_p.utoc
+  8C8023504618B4A41139DDAF53487D73 | c599ba45450a6798 | Paks/Normal-1.0.0.37-001/pakchunk41-audio-iosclient_24_p.utoc
+  8E8AE8A3425EE07CEEFF0CB858C62608 | 1ae29c97e4b97263 | Paks/Normal-1.0.0.37-001/pakchunk10-mapswpsp_ow_main_a_to_m-iosclient_24_p.utoc
+  8F4CE04245BA7689FFAC1EB105B6B78B | 54b0796b7a14bd43 | Paks/Normal-1.0.0.38-001/pakchunk39-artressplit02-iosclient_25_p.utoc
+  9A7B989949B63C18EED7739D2B8D0624 | ba4a8b7cd8ccb478 | Paks/Normal-1.0.0.41-001/pakchunk31-artresenvres-iosclient_28_p.utoc
+  9B1099FD480AFC7D4CC387B04BC2E805 | 1be050926a658077 | Paks/Normal-1.0.0.37-001/pakchunk21-artreseffectres-iosclient_24_p.utoc
+  9B42B3004CD702C4C6D5BFA204BF9AD5 | 387cbcca88eacf46 | Paks/Normal-1.0.0.35-001/pakchunk8ae-mapswpsp_ow_main_eight_and_nine-iosclient_22_p.utoc
+  9B4BB04A4AC91AAF5D461EAE246355AE | 24a44acf427e007f | Paks/Normal-1.0.0.36-001/pakchunk8ae-mapswpsp_ow_main_eight_and_nine-iosclient_23_p.utoc
+  9D1AEB6048C204FD6CF4CEA38C303058 | e87345dc92b527a1 | Paks/Normal-1.0.0.39-001/pakchunk51-extra-iosclient_26_p.utoc
+  9F5AECBD48D9CB75366BAE8A7112627D | 903019895f923939 | Paks/Normal-1.0.0.33-001/pakchunk21-artreseffectres-iosclient_20_p.utoc
+  9F6B3AF849AB31B00B89AFAACC5563A1 | 7ce7a5f0bde6d5cc | Paks/Normal-1.0.0.34-001/pakchunk19d-artrescharresboss-iosclient_21_p.utoc
+  9FC5436447B73DD594DEB78BD4540166 | 244fb4a4c213f55a | Paks/Normal-1.0.0.36-001/pakchunk21-artreseffectres-iosclient_23_p.utoc
+  A01B2A20452F0CD415539A941374994E | dc7072613e34dc33 | Paks/Normal-1.0.0.38-001/pakchunk10-mapswpsp_ow_main_a_to_m-iosclient_25_p.utoc
+  A1A82A4348D6E0B27826B9B5A8F2A244 | dcbcfed747f24c63 | Paks/Normal-1.0.0.41-001/pakchunk27ab-artresenvopenworldstaticmeshpoiitoq-iosclient_28_p.utoc
+  A36127774E12473DF72C22BD0EF6A84A | 79c1575aa7b28b19 | Paks/Normal-1.0.0.38-001/pakchunk41-audio-iosclient_25_p.utoc
+  A6CDE2284C9B60199E04B5A13D9CBAFB | 28f6378425b4f4c0 | Paks/Normal-1.0.0.41-001/pakchunk11-mapswpsp_ow_main_n_to_z-iosclient_28_p.utoc
+  A8D55E1B44AF637DE446BABD1DDC22B0 | daa9f032eac1897b | Paks/Normal-1.0.0.41-001/pakchunk8ae-mapswpsp_ow_main_eight_and_nine-iosclient_28_p.utoc
+  A90B177A4020533FFB4805A576EFE947 | 52be9999aed28b66 | Paks/Normal-1.0.0.34-001/pakchunk8ae-mapswpsp_ow_main_eight_and_nine-iosclient_21_p.utoc
+  A967E4604ADBC99CF992DC9FA55AC2E2 | fff6649538a1a1dc | Paks/Normal-1.0.0.39-001/pakchunk8aa-mapswpsp_ow_main_zero_and_one-iosclient_26_p.utoc
+  A9CF13F046599DF1412069B224F932D9 | 02496ab680a0a979 | Paks/Normal-1.0.0.36-001/pakchunk27ab-artresenvopenworldstaticmeshpoiitoq-iosclient_23_p.utoc
+  AA55F3AB4606B1F1AEA861B22F91E436 | 087b7f673d022080 | Paks/Normal-1.0.0.40-001/pakchunk8ae-mapswpsp_ow_main_eight_and_nine-iosclient_27_p.utoc
+  AD675994464D990581BC3F81C0BB25E8 | 175da3a4a77e0fce | Paks/Normal-1.0.0.41-001/pakchunk21-artreseffectres-iosclient_28_p.utoc
+  B1C5FD684A26068818C49F907A1F5D10 | c47428db39a09f8d | Paks/Normal-1.0.0.37-001/pakchunk28-artresenvopenworld-iosclient_24_p.utoc
+  B2D263784B4FAB4985D40B973DF24B8A | 6bfd64016bc89a5a | Paks/Normal-1.0.0.36-001/pakchunk10-mapswpsp_ow_main_a_to_m-iosclient_23_p.utoc
+  B5B454E24CA78A0FAC71D9AF3318F5F5 | e5a212a02396e1d1 | Paks/Normal-1.0.0.39-001/pakchunk19d-artrescharresboss-iosclient_26_p.utoc
+  B60F99D14C1E17C3D32E618B6B128BCC | 0aa44a3e24dc7241 | Paks/Normal-1.0.0.37-001/pakchunk39-artressplit02-iosclient_24_p.utoc
+  B660E69E4FB46B16BD537E8712874839 | 039b3f3555628e56 | Paks/Normal-1.0.0.38-001/pakchunk8ac-mapswpsp_ow_main_four_and_five-iosclient_25_p.utoc
+  B83A164D4B4FB4D0A32282A19CAF96A1 | 57c42ff95753986d | Paks/Normal-1.0.0.34-001/pakchunk8aa-mapswpsp_ow_main_zero_and_one-iosclient_21_p.utoc
+  BE4C7466483A6502A1C4B98D81F02973 | e977fba5d3d74fcd | Paks/Normal-1.0.0.39-001/pakchunk8ae-mapswpsp_ow_main_eight_and_nine-iosclient_26_p.utoc
+  BF7360B0442EE6D1C8139BA6455AFB3F | 8783476f35f72613 | Paks/Normal-1.0.0.1-003/pakchunk27ab-artresenvopenworldstaticmeshpoiqtoz-iosclient.utoc
+  C91467134D9A9706889762A21319A32C | 25d469c508101b87 | Paks/Normal-1.0.0.38-001/pakchunk39-artressplit01-iosclient_25_p.utoc
+  C95381B14A643FCD7C122E9A8160F016 | a7aa789bb4ee7c95 | Paks/Normal-1.0.0.38-001/pakchunk8aa-mapswpsp_ow_main_zero_and_one-iosclient_25_p.utoc
+  CA353E6841820306BC3190B7E6BE6914 | 2ac569c737216776 | Paks/Normal-1.0.0.40-001/pakchunk39-artressplit01-iosclient_27_p.utoc
+  CD9F27E843BDA0C9DB2245A2A3FDAB8F | 17cd34bb743495b9 | Paks/Normal-1.0.0.37-001/pakchunk8aa-mapswpsp_ow_main_zero_and_one-iosclient_24_p.utoc
+  D33E6A254948911BB919EF8099EF3A2F | fd6e10ba2e25ceae | Paks/Normal-1.0.0.35-001/pakchunk11-mapswpsp_ow_main_n_to_z-iosclient_22_p.utoc
+  D4104D0C4257765468968E8CD308E9BE | a52a625d7fec0c54 | Paks/Normal-1.0.0.37-001/pakchunk27ab-artresenvopenworldstaticmeshpoiitoq-iosclient_24_p.utoc
+  D57B87304B37DD30891BF692FEC2D04C | 7b430ecfa6203fbf | Paks/Normal-1.0.0.36-001/pakchunk8aa-mapswpsp_ow_main_zero_and_one-iosclient_23_p.utoc
+  D6B2F8BE49842CBCF13C87AC02647C95 | 5f2c34ba723f19b2 | Paks/Normal-1.0.0.38-001/pakchunk8ad-mapswpsp_ow_main_six_and_seven-iosclient_25_p.utoc
+  D8B948D444881BCACE61E4B493362807 | 3f8ab75f43aad633 | Paks/Normal-1.0.0.40-001/pakchunk11-mapswpsp_ow_main_n_to_z-iosclient_27_p.utoc
+  D9195B234327BD5ADA73EEB5C8D2C7ED | 4983619aa0fde5f2 | Paks/Normal-1.0.0.40-001/pakchunk31-artresenvres-iosclient_27_p.utoc
+  DB119EE74177B603A98F809B9C8E334A | dc6614487099173d | Paks/Normal-1.0.0.35-001/pakchunk41-audio-iosclient_22_p.utoc
+  DDFE58F34B128E22EC46EAA4A8B2E272 | 0c0cc940de221c29 | Paks/Normal-1.0.0.41-001/pakchunk41-audio-iosclient_28_p.utoc
+  E26C9CCC46842AE7CCA6429A76D01712 | 3c9b8442bd6d4b0b | Paks/Normal-1.0.0.33-001/pakchunk19d-artrescharresboss-iosclient_20_p.utoc
+  E29E43974A4FC7C25D22B5B4D3F324BD | a85a357ffc06d148 | Paks/Normal-1.0.0.39-001/pakchunk8ad-mapswpsp_ow_main_six_and_seven-iosclient_26_p.utoc
+  E4043AC94D2A744D20C634A54671BD20 | 3e5c00d73a7a96af | Paks/Normal-1.0.0.40-001/pakchunk41-audio-iosclient_27_p.utoc
+  E4CEB4D34CA74EECF6CF0FAA13757140 | c32d060a451a85cc | Paks/Normal-1.0.0.39-001/pakchunk27ab-artresenvopenworldstaticmeshpoiitoq-iosclient_26_p.utoc
+  E8E12E9C4DB3AD81EDEE24A8BCC53A63 | 0cb8d94d901d855a | Paks/Normal-1.0.0.38-001/pakchunk21-artreseffectres-iosclient_25_p.utoc
+  ED7DC563474702C7DAD26F8F9EBDF3CA | 4cb48a0acd536bdc | Paks/Normal-1.0.0.37-001/pakchunk8ab-mapswpsp_ow_main_two_and_three-iosclient_24_p.utoc
+  F67B5384410DCF051D9BB683769D3D3A | 444875d3d16290ee | Paks/Normal-1.0.0.35-001/pakchunk21-artreseffectres-iosclient_22_p.utoc
+
+Conflicts:
+
+Canonical file: archive/data/AES_Key.txt
