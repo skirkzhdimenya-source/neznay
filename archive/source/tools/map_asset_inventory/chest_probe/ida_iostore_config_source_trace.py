@@ -40,11 +40,11 @@ TARGET_FUNCTIONS = (
 )
 
 STRING_PATTERN = re.compile(
-    r"(IoStoreOnDemand|Ias\\.|EncryptionKey|"
-    r"\\.ini\\b|ConfigCache|ConfigFile|ConfigSection|"
+    r"(IoStoreOnDemand|Ias\.|EncryptionKey|"
+    r"\.ini\b|ConfigCache|ConfigFile|ConfigSection|"
     r"LoadGlobalIni|GetConfigFilename|"
     r"DistributionUrl|FallbackUrl|ServiceUrl|"
-    r"\\bCloud\\b|Base64|b64)",
+    r"\bCloud\b|Base64|b64)",
     re.IGNORECASE,
 )
 
@@ -57,7 +57,7 @@ def add(value=""):
 
 
 def clean(value, limit=500):
-    value = str(value).replace("\\r", " ").replace("\\n", " ")
+    value = str(value).replace("\r", " ").replace("\n", " ")
     return value if len(value) <= limit else value[:limit] + "...[TRUNCATED]"
 
 
@@ -85,6 +85,25 @@ def segment_info(ea):
         seg.start_ea,
         seg.end_ea,
     )
+
+
+def string_at(ea):
+    for string_type in (idc.STRTYPE_C_16, idc.STRTYPE_C):
+        try:
+            raw = idc.get_strlit_contents(ea, -1, string_type)
+            if raw:
+                if isinstance(raw, bytes):
+                    for encoding in ("utf-16-le", "utf-8", "latin-1"):
+                        try:
+                            value = raw.decode(encoding).rstrip("\x00")
+                            if value:
+                                return value
+                        except Exception:
+                            pass
+                return clean(raw, 1200)
+        except Exception:
+            pass
+    return None
 
 
 def dump_callers(start):
@@ -173,7 +192,7 @@ def dump_function(ea, label):
                 else:
                     body = str(pseudocode)
                     if len(body) > MAX_PSEUDOCODE_CHARS:
-                        body = body[:MAX_PSEUDOCODE_CHARS] + "\\n/* PSEUDOCODE_TRUNCATED */"
+                        body = body[:MAX_PSEUDOCODE_CHARS] + "\n/* PSEUDOCODE_TRUNCATED */"
                     add(body)
         except Exception:
             add("  DECOMPILE_ERROR")
@@ -263,7 +282,7 @@ def main():
         add("DISCOVERED_FUNCTIONS=%d" % len(discovered_functions))
         add("NOTE=No function names/comments were modified. Existing IDB names are shown exactly as stored.")
 
-    report = "\\n".join(lines) + "\\n"
+    report = "\n".join(lines) + "\n"
     try:
         with OUTPUT.open("x", encoding="utf-8") as handle:
             handle.write(report)
