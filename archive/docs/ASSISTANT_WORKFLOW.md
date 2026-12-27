@@ -10,7 +10,7 @@ This document records how the assistant must work with the Silver Palace reverse
 - \`skirkzhdimenya-source/neznay\` is for the game itself: extracted game data, tables, assets, schemas, game-content research, World Partition actors, and reports derived from game files.
 - \`skirkzhdimenya-source/SpMap\` is exclusively for the BigMap dylib: dylib sources/snapshots, build artifacts, runtime logs, and reports about dylib behavior.
 - Do not copy game research or extracted game data into SpMap. Do not put dylib code, runtime logs, or dylib-specific reports in neznay.
-- For IDA reports, use the already established \`~/SilverPalaceMapInventory/ida_scripts/send_ida_report.sh\` transfer helper. Do not invent a replacement or ask the user to commit IDA output manually.
+- For IDA reports, use the already established \`$HOME/neznay/archive/source/tools/map_asset_inventory/chest_probe/ida/send_ida_report.sh\` transfer helper. Do not invent a replacement or ask the user to commit IDA output manually.
 - BigMap runtime logs belong in \`SpMap/logs/runtime/\` and must be captured with the existing \`tools/capture_bigmap_runtime_log.sh\` helper. Invoke it with \`bash\` because its executable bit is not set. Report a log as saved only after the helper confirms the commit and push.
 
 
