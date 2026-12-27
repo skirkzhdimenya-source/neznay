@@ -1,0 +1,62 @@
+SILVER PALACE — IOSTORE ON-DEMAND SOURCE TRACE
+USER-SUPPLIED TERMINAL RECEIPT
+2026-12-27 16:18 Europe/Brussels
+
+NORMALIZED TRANSCRIPTION — this file preserves the terminal output pasted in chat; it is not claimed to be a byte-identical copy of a local terminal-log file.
+
+Visible tail of the user's shell block:
+REL="${REPORT#"$NEZNAY"/}"
+
+git -C "$NEZNAY" add "$REL"
+
+STAGED="$(git -C "$NEZNAY" diff --cached --name-only)"
+
+test "$STAGED" = "$REL" || {
+    echo "STOP: unexpected staged files"
+    printf '%s\n' "$STAGED"
+    exit 1
+}
+
+git -C "$NEZNAY" commit -m "Trace Silver Palace IoStore On-Demand key source"
+
+git -C "$NEZNAY" push origin main
+
+LOCAL_SHA="$(git -C "$NEZNAY" rev-parse HEAD)"
+
+REMOTE_SHA="$(git -C "$NEZNAY" ls-remote origin refs/heads/main | awk '{print $1}')"
+
+echo "LOCAL_COMMIT=$LOCAL_SHA"
+echo "REMOTE_MAIN=$REMOTE_SHA"
+
+test "$LOCAL_SHA" = "$REMOTE_SHA"
+
+echo "PUSH_VERIFIED=YES"
+
+echo "REPORT=$REPORT"
+
+Observed terminal output:
+From https://github.com/skirkzhdimenya-source/neznay
+ * branch            main       -> FETCH_HEAD
+Already up to date.
+
+[main 8b5f0a0] Trace Silver Palace IoStore On-Demand key source
+
+ 1 file changed, 3868 insertions(+)
+ create mode 100644 automap-transfer/SilverPalace_IoStoreOnDemand_SourceTrace_20261227_161849.txt
+
+Enumerating objects: 6, done.
+Counting objects: 100% (6/6), done.
+Delta compression using up to 12 threads
+Compressing objects: 100% (4/4), done.
+Writing objects: 100% (4/4), done.
+Total 4 (delta 2), reused 0 (delta 0), pack-reused 0 (from 0)
+
+To https://github.com/skirkzhdimenya-source/neznay.git
+   bb42ba6..8b5f0a0  main -> main
+
+LOCAL_COMMIT=8b5f0a015b744498d80263bca8c02be7fc044a1e
+REMOTE_MAIN=8b5f0a015b744498d80263bca8c02be7fc044a1e
+PUSH_VERIFIED=YES
+REPORT=/Users/denisrazuvaev/neznay/automap-transfer/SilverPalace_IoStoreOnDemand_SourceTrace_20261227_161849.txt
+
+END OF VISIBLE CHAT RECEIPT
