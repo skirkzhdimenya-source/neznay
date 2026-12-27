@@ -316,12 +316,12 @@ def self_test() -> None:
         with (app / "Info.plist").open("wb") as f:
             plistlib.dump({"CFBundleIdentifier": "fixture.identifier", "CFBundleExecutable": EXECUTABLE}, f)
         (app / "IoStoreOnDemand.ini").write_text(
-            "[Cloud]\\nC=3455B7BA4BBC2BC46365C39BE37765EB:TEST_SECRET_NOT_TO_LEAK\\nDistributionUrl=https://example.invalid/path\\n",
+            "[Cloud]\nC=3455B7BA4BBC2BC46365C39BE37765EB:TEST_SECRET_NOT_TO_LEAK\nDistributionUrl=https://example.invalid/path\n",
             encoding="utf-8",
         )
         paks = app / "Paks"
         paks.mkdir()
-        (paks / "hidden.ini").write_text("[Cloud]\\nC=37866CFC47150995B7423487A04AF9E9:PAK_SECRET_NOT_TO_LEAK\\n", encoding="utf-8")
+        (paks / "hidden.ini").write_text("[Cloud]\nC=37866CFC47150995B7423487A04AF9E9:PAK_SECRET_NOT_TO_LEAK\n", encoding="utf-8")
         alias = root / "SilverPalaceAlias.app"
         alias.symlink_to(app, target_is_directory=True)
         apps, roots = discover_apps([root])
