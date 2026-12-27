@@ -53,11 +53,11 @@ The bounded loose-text scan of the exact PlayCover app bundle is complete; do no
 3. **The guard/accessor relationship is now explained.** 0x1010C31DC returns the primary global command-line text object at 0x10D4E04FA; the guard bit byte_10D4E04F8 is set by 0x1010CB790. When the guard is clear, the accessor invokes the fatal-error path (0x101071CF0), rather than initializing the buffer itself.
 4. **The config-cache startup stage reads the same command-line buffer.** Startup function 0x104A3DE18 labels the call into 0x1010DF4D0 as FConfigCacheIni::InitializeConfigSystem, followed by 0x1010E1194. The decompiled 0x1010DF4D0 queries values from the same global command-line object through sub_10112CAD4 and HYP_Config_QueryStringSetting; this does not change the direct evidence that the Ias lookup path consumes command-line text.
 5. **The INI file is a separate input.** The IoStore On-Demand consumer independently constructs Cloud/IoStoreOnDemand.ini and reads it relative to NSBundle.mainBundle.bundlePath. Its Cloud section contains DistributionUrl, FallbackUrl, ServiceUrl, T, and optional C fields. The path is established statically, but actual file presence/content is not. Do not conflate this file with the global command-line source of Ias.TocUrl and Ias.EncryptionKey.
-6. **The source of the command-line input remains unresolved.** 0x1010CB790 has five callsites in startup routine 0x104A3ADC8 and two in another caller at 0x1014899EC. The next trace inspects those callers and their input-register setup to identify whether the command line originates in iOS process arguments, a PlayCover/app launch adapter, or another initialization source.
+6. **The iOS command-line assembly path is now identified, but its providers remain unresolved.** The app's start routine at 0x104A39F88 calls 0x1014899EC, then the engine startup path passes the resulting UTF-16 string into 0x104A3ADC8 at 0x104A36B8C. 0x1014899EC assembles an iOS command line using NSBundle.mainBundle.bundlePath, the Documents directory, two override lookups (ReplacementCL and AppendCL) through 0x10107D4EC, an argument array supplied as a1, and the global UTF-16 string at 0x10D57DD28. It logs the result as Combined iOS Commandline. Still unresolved: the backing source for ReplacementCL/AppendCL, the producer of 0x10D57DD28, and the exact origin/semantics of the a1 argument array. The next trace inspects those providers and their xrefs.
 7. **Decoder remains confirmed:** 0x1010CB438 is Base64 (alphabet-table lookup, symbol validation, padding handling); 0x1010CB598 is its output-size/allocation wrapper. Do not label this path hex.
 8. 0x1010D65E8 and 0x1010D69AC remain case-insensitive hashed config-entry lookup helpers in the Cloud parser path; they are not the producer of the Ias.* global text.
 
-**Next operation:** run the incremental IDA probe ida_commandline_iostore_source_trace.py linked below. It inspects the five startup calls into 0x1010CB790, the second caller family at 0x1014899EC, the setter and its switch-filter helpers, the config-cache startup routine, and the IoStore On-Demand consumer. Its two-entry rename delta names the command-line setter and corrects our earlier accessor hypothesis to CommandLine_GetGlobalTextBuffer. It performs no process attach, live-memory read, byte patch, core scan, or AES-key-byte extraction.
+**Next operation:** run ida_ios_commandline_config_provenance_trace.py, linked below, to trace the ReplacementCL/AppendCL providers, the argument array passed to the iOS command-line builder, and the global appended string qword_10D57DD28. No process attach, live-memory read, byte patch, core scan, or AES-key-byte extraction.
 ## Archive history and repository notes
 
 - The source trace was initially committed by the user as `8b5f0a015b744498d80263bca8c02be7fc044a1e` to `automap-transfer/`. The report has since been moved without content changes to the canonical path above; Git blob SHA remains `d8cd7184f924b5cd779e1634f94dec8c3974cb55`.
@@ -266,4 +266,51 @@ The read-only-binary probe inspects:
 
 Its only naming changes are: 0x1010CB790 → CommandLine_SetGlobalBuffers (confirmed), and 0x1010C31DC → CommandLine_GetGlobalTextBuffer (correct our own previous HYP name). It removes only the older assistant-owned comment line for that accessor and preserves all other IDB comments/names. It does not reapply the historical rename manifest.
 
-The source is committed and read back; the probe has **not** yet been run in the persistent IDB. After execution, use the canonical sender script and then update the cumulative registry with only the names actually verified in the new report.
+The probe was run in the persistent IDB and its raw report is archived below. The successful rename delta was applied and the cumulative registry was updated with the confirmed setter name and corrected getter name.
+
+
+## iOS command-line source trace — assembly path identified (2026-12-27 17:50)
+
+Source: [IDA_IoStoreCommandLine_Source_Trace_20261227_175016_upload_20261227_175027_29156.txt](../reports/ida/IDA_IoStoreCommandLine_Source_Trace_20261227_175027_29156.txt), blob 393d835a03e1d6494dbca82e50859172bea0623c.
+
+### Confirmed findings
+
+- The IDA rename delta completed without collisions or failures:
+  - 0x1010CB790 → CommandLine_SetGlobalBuffers (RENAMED).
+  - 0x1010C31DC → CommandLine_GetGlobalTextBuffer (CORRECTED_OWN_HYPOTHESIS, replacing our earlier HYP_Config_GetGlobalTextBuffer name).
+  - Delta counts: renamed 1, corrected own hypothesis 1, collisions 0, missing 0, rename failures 0, comments added 2, comment failures 0.
+- The function 0x1014899EC is called from the process start function at 0x104A39F88 and twice from -[IOSAppDelegate handleOpenURL:sourceApplication:annotation:] at 0x10148965C. Its main startup invocation is at 0x104A3A0F8.
+- 0x1014899EC starts with an empty command line, converts NSBundle.mainBundle.bundlePath and the Documents directory into UTF-16 strings, then performs two lookups through 0x10107D4EC:
+  - section I, key ReplacementCL;
+  - section I, key AppendCL.
+- When ReplacementCL is present, the function replaces the active command line with that value. When AppendCL is present, it appends the value through 0x1010CBDCC. It then appends each entry from its a1 argument array (subject to its filtering path) and appends the global UTF-16 string at qword_10D57DD28 when nonempty.
+- The completed string is logged with the exact label Combined iOS Commandline: %s.
+- The app's start routine at 0x104A39F88 invokes this builder; the engine startup path subsequently calls 0x104A3ADC8 from 0x104A36B78 at 0x104A36B8C. In 0x104A3ADC8, the second argument is passed directly to CommandLine_SetGlobalBuffers, so the assembled iOS command line is the input consumed by the engine's global command-line buffers.
+- HYP_IoStoreOnDemand_ProcessConfig queries Ias.TocUrl= and Ias.EncryptionKey= from this command-line buffer. Therefore, the remaining key-source search should follow ReplacementCL, AppendCL, the a1 argument array, and qword_10D57DD28, not repeat the already completed app-bundle loose-text scan.
+
+### Remaining unknowns
+
+- The body and callers of 0x10107D4EC must establish where ReplacementCL and AppendCL are read from (for example, bundle metadata, an app configuration resource, a settings store, or another provider). Do not assume a provider based only on the argument names.
+- The three callers of 0x1014899EC must be separated: the process-start invocation is the primary boot path; the two UIApplication URL callback invocations may be deep-link handling rather than initial launch.
+- The origin and contents of a1 passed to 0x1014899EC remain unverified. Trace the start caller and its input construction before classifying it as process argv or a platform-specific launch-argument array.
+- The producer and lifecycle of global string qword_10D57DD28 remain unknown. The next probe records all data references and callers for the object and its adjacent length field qword_10D57DD30.
+- No command-line value or AES key bytes were printed or recovered by this trace. The two target GUIDs remain unconfirmed.
+
+### IDA rename registry updated
+
+The cumulative registry now contains 122 entries. Commit: 3fcb695424b0bdf900e504ccfb75ec1232340d28; blob: 7d666c17a6501837f5e5cd46e3e2621d0306c7be. It now records CommandLine_SetGlobalBuffers and the corrected CommandLine_GetGlobalTextBuffer name from the verified delta.
+
+### Prepared next IDA trace — iOS override/config provider provenance
+
+Source: [ida_ios_commandline_config_provenance_trace.py](../source/tools/map_asset_inventory/chest_probe/ida/ida_ios_commandline_config_provenance_trace.py), commit 3e983bc589ad7bac60003a0257e3d351cf2699d2.
+
+The read-only-binary probe targets:
+- process start at 0x104A39F88 and engine startup caller 0x104A36B78;
+- iOS command-line assembly 0x1014899EC and its UIApplication URL callback;
+- override lookup helper 0x10107D4EC, append helper 0x1010CBDCC, and receipt/path helper 0x1014965A0;
+- the engine PreInit consumer 0x104A3ADC8;
+- global string 0x10D57DD28, adjacent metadata 0x10D57DD30, command-line guard/buffer references, and xrefs to strings ReplacementCL, AppendCL, Combined iOS Commandline, and the two Ias.* option names.
+
+Its only rename delta is 0x1014899EC → IOS_AssembleCommandLine (confirmed from its complete construction, override, append, and diagnostic behavior). The probe does not reapply the historical manifest, attach to the game, read live memory, patch bytes, scan a core, or extract AES-key bytes.
+
+After syncing ~/neznay, run it in the already-open IDA database through **File → Script file…**. The report is written to the existing ~/SilverPalaceMapInventory/ida_map_recon/ directory. Transfer it with the canonical sender script recorded in IDA_SCRIPT_AND_REPORT_TRANSFER.md.
