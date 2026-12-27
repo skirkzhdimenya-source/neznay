@@ -24,7 +24,7 @@ TARGETS = [
     ("41_Anim", "Normal-1.0.0.41-001", "pakchunk30-artresanimresftohsplit04-iosclient_28_p.utoc", "648FD06D41CDBCE92E81A39B21BA3AD6", "TARGET"),
     ("41_EnvRes", "Normal-1.0.0.41-001", "pakchunk31-artresenvres-iosclient_28_p.utoc", "9A7B989949B63C18EED7739D2B8D0624", "TARGET"),
     ("41_ArtSplit", "Normal-1.0.0.41-001", "pakchunk39-artressplit01-iosclient_28_p.utoc", "55BC05EA4582D2D982AD6AB9762C8482", "TARGET"),
-    ("41_Audio", "Normal-1.0.0.41-001", "pakchunk41-audio-iosclient_28_p.utoc", "DDFE58F34B128E22EC46EAA2B8D8B72E", "TARGET"),
+    ("41_Audio", "Normal-1.0.0.41-001", "pakchunk41-audio-iosclient_28_p.utoc", "DDFE58F34B128E22EC46EAA4A8B2E272", "TARGET"),
     ("41_Map_0-1", "Normal-1.0.0.41-001", "pakchunk8aa-mapswpsp_ow_main_zero_and_one-iosclient_28_p.utoc", "5AFB2875476D4FB51BFCF08044D59E0F", "TARGET"),
     ("41_Map_6-7", "Normal-1.0.0.41-001", "pakchunk8ad-mapswpsp_ow_main_six_and_seven-iosclient_28_p.utoc", "80423EF74A81F1A659F112A89FAB84D1", "TARGET"),
     ("41_Map_8-9", "Normal-1.0.0.41-001", "pakchunk8ae-mapswpsp_ow_main_eight_and_nine-iosclient_28_p.utoc", "A8D55E1B44AF637DE446BABD1DDC22B0", "TARGET"),
