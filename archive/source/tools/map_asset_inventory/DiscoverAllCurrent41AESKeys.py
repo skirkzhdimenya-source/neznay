@@ -24,6 +24,7 @@ MERGE_REPORT = OUT_DIR / "merge_report.txt"
 CHUNK = 64 * 1024 * 1024
 CONTEXT = 512
 BASE64_RE = re.compile(rb"(?<![A-Za-z0-9+/])[A-Za-z0-9+/]{43}=(?![A-Za-z0-9+/=])")
+BASE64_UTF16_RE = re.compile(rb"(?<!\\x00)(?:[A-Za-z0-9+/]\\x00){43}=\\x00")
 
 PAK_ROOTS = [
     Path.home() / "Library/Containers/com.elementagames.silverpalace.apple/Data/Documents/SilverPalace/PersistentDownloadDir/Paks",
@@ -97,6 +98,14 @@ def valid_directory_key(key, target):
 def decode_base64_token(token):
     try:
         value = base64.b64decode(token, validate=True)
+        return value if len(value) == 32 else None
+    except Exception:
+        return None
+
+def decode_base64_utf16_token(token):
+    try:
+        compact = token[::2]
+        value = base64.b64decode(compact, validate=True)
         return value if len(value) == 32 else None
     except Exception:
         return None
@@ -197,14 +206,19 @@ def main_scan():
         start = 0
         block_index = 0
         while start < core_size:
-            read_length = min(CHUNK + CONTEXT * 2 + 64, core_size - start)
-            source_file.seek(start)
-            data = source_file.read(read_length)
+            read_start = max(0, start - CONTEXT)
+            primary_start = start - read_start
             primary_length = min(CHUNK, core_size - start)
+            read_length = min(primary_start + primary_length + CONTEXT + 64, core_size - read_start)
+            source_file.seek(read_start)
+            data = source_file.read(read_length)
+            primary_end = primary_start + primary_length
 
             for match in raw_pattern.finditer(data):
                 pos = match.start()
-                if pos >= primary_length:
+                if pos < primary_start:
+                    continue
+                if pos >= primary_end:
                     break
                 raw_guid = match.group(1)
                 guid = raw_to_guid.get(raw_guid)
@@ -212,25 +226,32 @@ def main_scan():
                     continue
                 raw_guid_hits += 1
                 if pos + 48 <= len(data):
-                    offer(guid, data[pos + 16:pos + 48], "aligned-memory", start + pos + 16)
+                    offer(guid, data[pos + 16:pos + 48], "aligned-memory", read_start + pos + 16)
                 lo = max(0, pos - CONTEXT)
                 hi = min(len(data), pos + 16 + CONTEXT)
                 for token_match in BASE64_RE.finditer(data, lo, hi):
                     base64_tokens_seen += 1
                     decoded = decode_base64_token(token_match.group(0))
                     if decoded is not None:
-                        offer(guid, decoded, "base64-near-binary-guid", start + token_match.start())
+                        offer(guid, decoded, "base64-near-binary-guid", read_start + token_match.start())
+                for token_match in BASE64_UTF16_RE.finditer(data, lo, hi):
+                    base64_tokens_seen += 1
+                    decoded = decode_base64_utf16_token(token_match.group(0))
+                    if decoded is not None:
+                        offer(guid, decoded, "base64-utf16-near-binary-guid", read_start + token_match.start())
 
             for match in ascii_guid_pattern.finditer(data):
                 pos = match.start()
-                if pos >= primary_length:
+                if pos < primary_start:
+                    continue
+                if pos >= primary_end:
                     break
                 guid = match.group(1).decode("ascii").upper()
                 if guid not in targets_by_guid:
                     continue
                 ascii_guid_hits += 1
                 if pos + 64 <= len(data):
-                    offer(guid, data[pos + 32:pos + 64], "ascii-guid-adjacent", start + pos + 32)
+                    offer(guid, data[pos + 32:pos + 64], "ascii-guid-adjacent", read_start + pos + 32)
                 lo = max(0, pos - CONTEXT)
                 hi = min(len(data), pos + 32 + CONTEXT)
                 for token_match in BASE64_RE.finditer(data, lo, hi):
