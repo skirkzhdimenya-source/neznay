@@ -1,0 +1,377 @@
+#!/usr/bin/env python3
+from pathlib import Path
+from Crypto.Cipher import AES
+import argparse
+import base64
+import csv
+import hashlib
+import os
+import re
+import struct
+import sys
+import time
+
+ROOT = Path(__file__).resolve().parents[4]
+CORE = Path.home() / "sp.multikey_1.0.0.41_full.core"
+EXPECTED_CORE_BYTES = 11599642624
+EXPECTED_CORE_MTIME_NS = 1798125447057859436
+CANONICAL = ROOT / "archive/data/AES_Key.txt"
+OUT_DIR = Path("/tmp/SilverPalace_Current41_AllKeyDiscovery")
+CANDIDATES = OUT_DIR / "candidates.tsv"
+SCAN_REPORT = OUT_DIR / "scan_report.txt"
+VERIFIED = OUT_DIR / "verified.tsv"
+MERGE_REPORT = OUT_DIR / "merge_report.txt"
+CHUNK = 64 * 1024 * 1024
+CONTEXT = 512
+BASE64_RE = re.compile(rb"(?<![A-Za-z0-9+/])[A-Za-z0-9+/]{43}=(?![A-Za-z0-9+/=])")
+
+PAK_ROOTS = [
+    Path.home() / "Library/Containers/com.elementagames.silverpalace.apple/Data/Documents/SilverPalace/PersistentDownloadDir/Paks",
+    Path.home() / "Library/Containers/io.playcover.PlayCover/Applications/com.elementagames.silverpalace.apple.app/cookeddata/silverpalace/content/paks",
+]
+
+def parse_key_file(path):
+    if not path.is_file():
+        raise RuntimeError("Canonical AES key file not found: " + str(path))
+    mapping = {}
+    malformed = []
+    for line_no, line in enumerate(path.read_text(encoding="utf-8", errors="strict").splitlines(), 1):
+        stripped = line.strip()
+        if not stripped or stripped.startswith("#"):
+            continue
+        match = re.fullmatch(r"([0-9A-Fa-f]{32})\s*=\s*([0-9A-Fa-f]{64})", stripped)
+        if not match:
+            malformed.append(line_no)
+            continue
+        guid = match.group(1).upper()
+        key_hex = match.group(2).upper()
+        if guid in mapping:
+            raise RuntimeError(f"Duplicate GUID in canonical key file at line {line_no}: {guid}")
+        mapping[guid] = key_hex
+    if malformed:
+        raise RuntimeError("Malformed AES_Key.txt mapping lines: " + ",".join(map(str, malformed[:20])))
+    if mapping.get("0" * 32) is None:
+        raise RuntimeError("Canonical AES_Key.txt must retain exactly one zero-GUID Default mapping.")
+    return mapping
+
+def parse_utoc(path):
+    data = path.read_bytes()
+    if len(data) < 144 or data[16] != 7:
+        return None
+    hsize, entries, blocks, block_entry_size, mcount, mlen, block_size, dirsize, partitions = struct.unpack_from("<9I", data, 20)
+    flags = data[80]
+    if hsize != 144 or (flags & 0x0A) != 0x0A or (flags & 0x04):
+        return None
+    if block_entry_size != 12 or dirsize < 16 or dirsize % 16:
+        return None
+    seeds = struct.unpack_from("<I", data, 84)[0]
+    nohash = struct.unpack_from("<I", data, 96)[0]
+    offset = hsize + entries * 12 + entries * 10
+    offset += seeds * 4 + nohash * 4
+    offset += blocks * block_entry_size + mcount * mlen
+    if offset + dirsize > len(data):
+        return None
+    guid = "".join(f"{word:08X}" for word in struct.unpack_from("<4I", data, 0x40))
+    if guid == "0" * 32:
+        return None
+    return {
+        "guid": guid,
+        "raw_guid": struct.pack("<4I", *[int(guid[i:i + 8], 16) for i in range(0, 32, 8)]),
+        "first": data[offset:offset + 16],
+        "path": str(path.resolve()),
+    }
+
+def valid_directory_key(key, target):
+    try:
+        plain = AES.new(key, AES.MODE_ECB).decrypt(target["first"])
+        length = struct.unpack_from("<i", plain)[0]
+        if not 3 <= length <= 2048:
+            return False
+        if plain[4:7] not in (b"../", b"..\\") and plain[4:5] != b"/":
+            return False
+        sample = plain[4:16].split(b"\0", 1)[0]
+        return len(sample) >= 3 and all(32 <= value < 127 for value in sample)
+    except Exception:
+        return False
+
+def decode_base64_token(token):
+    try:
+        value = base64.b64decode(token, validate=True)
+        return value if len(value) == 32 else None
+    except Exception:
+        return None
+
+def main_scan():
+    OUT_DIR.mkdir(parents=True, exist_ok=True)
+    os.chmod(OUT_DIR, 0o700)
+    if not CORE.is_file():
+        raise RuntimeError("Existing 1.0.0.41 core not found: " + str(CORE))
+    core_stat = CORE.stat()
+    if core_stat.st_size != EXPECTED_CORE_BYTES:
+        raise RuntimeError(f"Core size mismatch: expected={EXPECTED_CORE_BYTES} actual={core_stat.st_size}; scan refused.")
+    if core_stat.st_mtime_ns != EXPECTED_CORE_MTIME_NS:
+        raise RuntimeError(f"Core mtime mismatch: expected={EXPECTED_CORE_MTIME_NS} actual={core_stat.st_mtime_ns}; scan refused.")
+
+    known = parse_key_file(CANONICAL)
+    all_utocs = []
+    for root in PAK_ROOTS:
+        if root.is_dir():
+            all_utocs.extend(root.rglob("*.utoc"))
+    all_utocs = sorted({path.resolve() for path in all_utocs if path.is_file()})
+    targets_by_guid = {}
+    malformed_utocs = 0
+    encrypted_utocs = 0
+    for path in all_utocs:
+        try:
+            target = parse_utoc(path)
+        except Exception:
+            malformed_utocs += 1
+            continue
+        if target is None:
+            continue
+        encrypted_utocs += 1
+        if target["guid"] not in known:
+            targets_by_guid.setdefault(target["guid"], []).append(target)
+
+    guids = sorted(targets_by_guid)
+    if not guids:
+        raise RuntimeError("No encrypted non-zero UTOC GUIDs missing from AES_Key.txt were found in the searched Paks roots.")
+    raw_to_guid = {}
+    for guid in guids:
+        raw = targets_by_guid[guid][0]["raw_guid"]
+        raw_to_guid[raw] = guid
+    raw_pattern = re.compile(b"(?=(" + b"|".join(re.escape(raw) for raw in raw_to_guid) + b"))")
+    ascii_guid_pattern = re.compile(
+        b"(?=(" + b"|".join(re.escape(guid.encode("ascii")) for guid in guids) + b"))",
+        re.IGNORECASE,
+    )
+
+    candidates = {}
+    raw_guid_hits = 0
+    ascii_guid_hits = 0
+    base64_tokens_seen = 0
+    started = time.time()
+
+    def offer(guid, key, source, offset):
+        if len(key) != 32:
+            return
+        target_path = None
+        for target in targets_by_guid[guid]:
+            if valid_directory_key(key, target):
+                target_path = target["path"]
+                break
+        if target_path is None:
+            return
+        key_hex = key.hex().upper()
+        identity = (guid, key_hex)
+        fingerprint = hashlib.sha256(key).hexdigest()[:16]
+        if identity not in candidates:
+            candidates[identity] = {
+                "guid": guid,
+                "key_hex": key_hex,
+                "source": source,
+                "offset": offset,
+                "fingerprint": fingerprint,
+                "utoc_path": target_path,
+                "sources": {source},
+            }
+        else:
+            candidates[identity]["sources"].add(source)
+
+    print("SILVER PALACE 1.0.0.41 — FULL AES KEY DISCOVERY")
+    print("CORE=" + str(CORE))
+    print("CORE_BYTES=" + str(core_stat.st_size))
+    print("CORE_MTIME_NS=" + str(core_stat.st_mtime_ns))
+    print("CORE_ACCESS=READ_ONLY")
+    print("NEW_CORE_CAPTURE=NO")
+    print(f"UTOC_FILES_ENUMERATED={len(all_utocs)}")
+    print(f"ENCRYPTED_NONZERO_UTOC_FILES={encrypted_utocs}")
+    print(f"UNIQUE_MISSING_GUIDS={len(guids)}")
+    print(f"CANONICAL_KEYS_ALREADY_PRESENT={len(known)}")
+    print("SCAN_METHODS=raw GUID plus adjacent 32-byte key; base64 32-byte tokens near binary/text GUIDs")
+    print("KEY_BYTES_ARE_NOT_PRINTED")
+    print("", flush=True)
+
+    core_size = core_stat.st_size
+    with open(CORE, "rb") as source_file:
+        start = 0
+        block_index = 0
+        while start < core_size:
+            read_length = min(CHUNK + CONTEXT * 2 + 64, core_size - start)
+            source_file.seek(start)
+            data = source_file.read(read_length)
+            primary_length = min(CHUNK, core_size - start)
+
+            for match in raw_pattern.finditer(data):
+                pos = match.start()
+                if pos >= primary_length:
+                    break
+                raw_guid = match.group(1)
+                guid = raw_to_guid.get(raw_guid)
+                if guid is None:
+                    continue
+                raw_guid_hits += 1
+                if pos + 48 <= len(data):
+                    offer(guid, data[pos + 16:pos + 48], "aligned-memory", start + pos + 16)
+                lo = max(0, pos - CONTEXT)
+                hi = min(len(data), pos + 16 + CONTEXT)
+                for token_match in BASE64_RE.finditer(data, lo, hi):
+                    base64_tokens_seen += 1
+                    decoded = decode_base64_token(token_match.group(0))
+                    if decoded is not None:
+                        offer(guid, decoded, "base64-near-binary-guid", start + token_match.start())
+
+            for match in ascii_guid_pattern.finditer(data):
+                pos = match.start()
+                if pos >= primary_length:
+                    break
+                guid = match.group(1).decode("ascii").upper()
+                if guid not in targets_by_guid:
+                    continue
+                ascii_guid_hits += 1
+                if pos + 64 <= len(data):
+                    offer(guid, data[pos + 32:pos + 64], "ascii-guid-adjacent", start + pos + 32)
+                lo = max(0, pos - CONTEXT)
+                hi = min(len(data), pos + 32 + CONTEXT)
+                for token_match in BASE64_RE.finditer(data, lo, hi):
+                    base64_tokens_seen += 1
+                    decoded = decode_base64_token(token_match.group(0))
+                    if decoded is not None:
+                        offer(guid, decoded, "base64-near-text-guid", start + token_match.start())
+
+            block_index += 1
+            scanned = min(start + primary_length, core_size)
+            if block_index % 8 == 0 or scanned == core_size:
+                print(f"PROGRESS={scanned}/{core_size} ({100.0 * scanned / core_size:.1f}%) | QUICK_VALID_CANDIDATES={len(candidates)}", flush=True)
+            start += primary_length
+
+    rows = sorted(candidates.values(), key=lambda item: (item["guid"], item["offset"]))
+    with CANDIDATES.open("w", encoding="utf-8", newline="") as output:
+        writer = csv.writer(output, delimiter="\t", lineterminator="\n")
+        writer.writerow(["GUID", "KEY_HEX", "SOURCE", "OFFSET", "FINGERPRINT", "UTOC_PATH"])
+        for item in rows:
+            writer.writerow([
+                item["guid"], item["key_hex"], "+".join(sorted(item["sources"])),
+                item["offset"], item["fingerprint"], item["utoc_path"],
+            ])
+    os.chmod(CANDIDATES, 0o600)
+
+    report = [
+        "SILVER PALACE 1.0.0.41 — FULL AES KEY DISCOVERY",
+        "================================================",
+        f"Core: {CORE}",
+        f"Core bytes: {core_size}",
+        f"Core mtime ns: {core_stat.st_mtime_ns}",
+        "Core access: read-only",
+        "New core capture: NO",
+        f"UTOC files enumerated: {len(all_utocs)}",
+        f"Encrypted non-zero UTOC files: {encrypted_utocs}",
+        f"Malformed/unreadable UTOCs: {malformed_utocs}",
+        f"Unique encrypted GUIDs absent from canonical key file: {len(guids)}",
+        f"Binary GUID occurrences: {raw_guid_hits}",
+        f"ASCII GUID occurrences: {ascii_guid_hits}",
+        f"Nearby base64 tokens inspected: {base64_tokens_seen}",
+        f"Directory-index quick-valid candidate pairs: {len(rows)}",
+        f"GUIDs with quick-valid candidates: {len({item['guid'] for item in rows})}",
+        "",
+        "Candidate key bytes are held only in a local mode-0600 temporary manifest for the CUE4Parse exact-UTOC validator.",
+        "The scan report contains no AES key bytes.",
+        "A candidate is not added to AES_Key.txt until CUE4Parse reports the exact UTOC mounted.",
+        "",
+        "Missing GUIDs with quick-valid candidates:",
+    ]
+    for guid in sorted({item["guid"] for item in rows}):
+        choices = [item for item in rows if item["guid"] == guid]
+        report.append(f"  {guid} | candidates={len(choices)} | " + ",".join(sorted({item["source"] for item in choices})))
+    report.extend([
+        "",
+        "All missing encrypted GUIDs:",
+        *[f"  {guid} | UTOCs={len(targets_by_guid[guid])}" for guid in guids],
+        "",
+        f"Elapsed seconds: {time.time() - started:.1f}",
+        f"Candidate manifest: {CANDIDATES}",
+    ])
+    SCAN_REPORT.write_text("\n".join(report) + "\n", encoding="utf-8")
+    os.chmod(SCAN_REPORT, 0o600)
+    print("\n".join(report))
+    print("CANDIDATE_MANIFEST=" + str(CANDIDATES))
+    print("SCAN_REPORT=" + str(SCAN_REPORT))
+
+def merge_verified():
+    OUT_DIR.mkdir(parents=True, exist_ok=True)
+    existing = parse_key_file(CANONICAL)
+    if not VERIFIED.is_file():
+        raise RuntimeError("CUE4Parse verified-key file is missing: " + str(VERIFIED))
+    verified_rows = []
+    with VERIFIED.open("r", encoding="utf-8", newline="") as source:
+        reader = csv.DictReader(source, delimiter="\t")
+        required = {"GUID", "KEY_HEX", "SOURCE", "OFFSET", "FINGERPRINT", "UTOC_PATH"}
+        if not reader.fieldnames or not required.issubset(set(reader.fieldnames)):
+            raise RuntimeError("Verified-key manifest has an unexpected header.")
+        for row in reader:
+            guid = row["GUID"].upper()
+            key_hex = row["KEY_HEX"].upper()
+            if not re.fullmatch(r"[0-9A-F]{32}", guid) or not re.fullmatch(r"[0-9A-F]{64}", key_hex):
+                raise RuntimeError("Verified-key manifest contains malformed mapping data.")
+            verified_rows.append(row)
+
+    additions = []
+    conflicts = []
+    already_present = 0
+    for row in verified_rows:
+        guid = row["GUID"].upper()
+        key_hex = row["KEY_HEX"].upper()
+        if guid in existing:
+            if existing[guid] == key_hex:
+                already_present += 1
+            else:
+                conflicts.append(guid)
+            continue
+        existing[guid] = key_hex
+        additions.append(row)
+
+    if additions:
+        with CANONICAL.open("a", encoding="utf-8", newline="\n") as output:
+            if CANONICAL.stat().st_size and not CANONICAL.read_bytes().endswith(b"\n"):
+                output.write("\n")
+            output.write("\n# Silver Palace — additional keys recovered from the existing 1.0.0.41 full core\n")
+            for row in additions:
+                output.write(f"# Source: {row['SOURCE']}\n")
+                output.write(f"# Dump offset: {row['OFFSET']}\n")
+                output.write(f"# SHA-256 prefix: {row['FINGERPRINT']}\n")
+                output.write("# CUE4Parse exact UTOC mount: PASS\n")
+                output.write(f"# UTOC: {row['UTOC_PATH']}\n")
+                output.write(f"{row['GUID'].upper()} = {row['KEY_HEX'].lower()}\n\n")
+
+    final_mapping = parse_key_file(CANONICAL)
+    lines = [
+        "SILVER PALACE 1.0.0.41 — VERIFIED AES KEY MERGE",
+        "==============================================",
+        f"Verified candidate rows: {len(verified_rows)}",
+        f"New GUID mappings appended: {len(additions)}",
+        f"Already-present identical mappings: {already_present}",
+        f"Conflicting existing GUID mappings: {len(conflicts)}",
+        f"Canonical AES key count after merge: {len(final_mapping)}",
+        "Key bytes are not included in this report.",
+        "All appended mappings passed CUE4Parse exact-UTOC mounting.",
+        "",
+        "New GUIDs:",
+        *[f"  {row['GUID'].upper()} | {row['FINGERPRINT']} | {row['UTOC_PATH']}" for row in additions],
+        "",
+        "Conflicts:",
+        *[f"  {guid}" for guid in conflicts],
+        "",
+        f"Canonical file: {CANONICAL}",
+    ]
+    MERGE_REPORT.write_text("\n".join(lines) + "\n", encoding="utf-8")
+    print("\n".join(lines))
+    print("MERGE_REPORT=" + str(MERGE_REPORT))
+
+if __name__ == "__main__":
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--merge-verified", action="store_true")
+    args = parser.parse_args()
+    if args.merge_verified:
+        merge_verified()
+    else:
+        main_scan()
