@@ -151,3 +151,39 @@ Current probe commit: `f1498f240dea896328b14bcb938c33ab5772cb5a`.
 Current probe blob: `39fcb364803986d8ff99cff4f62cccadbcf68c0c`.
 
 The actual user app has not yet been read/scanned by this revision. Do not treat the supplied path alone as proof that the executable was validated; the next Mac run will perform that check.
+
+
+## Explicit app-bundle search — complete, bounded negative result (2026-12-27 17:29)
+
+User-run source: the exact installed app bundle was supplied as `/Users/denisrazuvaev/Library/Containers/io.playcover.PlayCover/Applications/com.elementagames.silverpalace.apple.app`. The probe verified readable Info.plist, `CFBundleIdentifier=com.elementagames.silverpalace.apple`, and `CFBundleExecutable=SilverPalaceClient`.
+
+Raw evidence:
+- Report: [SilverPalace_IoStoreOnDemand_AppBundle_20261227_172952_22081.txt](../reports/probes/SilverPalace_IoStoreOnDemand_AppBundle_20261227_172952_22081.txt), blob `e37280362428fa2fca4dfc77c69cb1cd5bf71f36`.
+- Probe terminal log: [SilverPalace_IoStoreOnDemand_AppBundle_Terminal_20261227_172952_22081.log](../reports/probes/SilverPalace_IoStoreOnDemand_AppBundle_Terminal_20261227_172952_22081.log), blob `f7abb5df669884554ba5d4713eeb7f4832c8f663`.
+- Full user-pasted terminal session (normalized transcript; probe log above remains the raw probe output): [SilverPalace_IoStoreOnDemand_AppBundle_Chat_Transcript_20261227_172952_22081.txt](../reports/probes/SilverPalace_IoStoreOnDemand_AppBundle_Chat_Transcript_20261227_172952_22081.txt).
+- User-run probe commit: `929999c462224e9d27b6c1a506f38bdb6103ea0e`; both probe artifacts had Git blob and byte-for-byte readback verified. Repository root was exactly `archive/` + `j.txt`; `j.txt` blob remained `a98d75c0060ab55f280e56736b74072cde6618ee`; recursive tree `truncated=false` (1,742 entries after probe archive).
+
+Execution:
+- Self-tests all passed, including explicit path override, executable identification, symlink deduplication, malformed Info.plist handling, GUID extraction, AES-value redaction, and Paks exclusion.
+- Exactly one app bundle was selected; `SilverPalaceClient` executable and Info.plist were verified.
+- 25 loose text/config files scanned; read errors 0; oversized skips 0.
+- Exact `IoStoreOnDemand.ini` count 0; matching text files 0.
+- Both target GUIDs absent from these scanned files:
+  - `3455B7BA4BBC2BC46365C39BE37765EB`
+  - `37866CFC47150995B7423487A04AF9E9`
+- `Ias.EncryptionKey=` and `[Cloud]` not found; Paks/UTOC/UCAS were not scanned; AES key bytes were not printed.
+- Probe exit 0 and archive status SUCCESS.
+
+Interpretation:
+- This conclusively closes the **bounded loose-text app-bundle search** only. It does not show that the two keys are absent from binary resources, Paks, downloaded/on-demand content, generated configuration, or other runtime sources.
+- Do not repeat this same app-bundle loose-text scan or broaden it blindly into Paks.
+- The previous IDA report shows `0x1010C31DC` is a small guarded lazy accessor: if `byte_10D4E04F8 & 1` is clear, it calls `sub_101071CF0(&byte_10D501384, off_10B60DC98, ...)`; it then returns `&word_10D4E04FA`. This is a global/config-object accessor, not itself the INI reader. The accessor has 345 code references (the prior report emitted only the first 160 callers).
+- The INI helper functions `0x10107C8E0` and `0x10107C3E8` prepend/compose `NSBundle.mainBundle.bundlePath` with the caller-supplied relative path, then use `access` or `open/fstat/read`. The exact resolved path argument and the config-object population path remain to be established.
+- The prior static report also has `FConfigCacheIni::InitializeConfigSystem` / `IoStoreOnDemand` strings xref'd from `0x104A3DE18`; this startup/config-init function has not yet been decompiled in the targeted investigation.
+
+Next concrete IDA operation (no file/core sweep):
+1. Inspect `0x10112CCCC` (the `Ias.*` string-setting query wrapper) and the existing `HYP_Config_QueryStringSetting` call/data path; trace which singleton/config cache it queries.
+2. Inspect `sub_101071CF0`, its caller/initializer data `off_10B60DC98`, and the one-time static object initialization at `0x1010C31DC`.
+3. Inspect `0x104A3DE18` around the `FConfigCacheIni::InitializeConfigSystem` / `IoStoreOnDemand` string references and the `HYP_IoStoreOnDemand_ProcessConfig` call site. Establish the exact filename/relative path passed to the bundle-path helpers and whether the file is loaded from the app bundle, synthesized, or copied from another config source.
+4. Only after the provider/path is confirmed, search that exact source location or producer for the two target GUIDs. No full-core rescan, Paks-wide sweep, process attachment, live-memory read, byte patch, or AES-key-byte output.
+
