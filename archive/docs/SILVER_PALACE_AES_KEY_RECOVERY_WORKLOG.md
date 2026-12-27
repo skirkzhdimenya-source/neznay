@@ -46,17 +46,18 @@ The function at `0x1010CB598` was provisionally labelled a hexadecimal decoder i
 
 ## Remaining unknowns / next concrete inspection
 
-The bounded loose-text scan of the exact PlayCover app bundle is complete; do not repeat it or expand blindly into Paks. The unresolved work is now the producer of the global UTF-16 configuration text buffer and the precise startup population path.
+The bounded loose-text scan of the exact PlayCover app bundle is complete; do not repeat it or expand blindly into Paks. The current investigation has separated two independent inputs used by IoStore On-Demand:
 
-1. **Exact IoStore config path is now reconstructed:** the consumer constructs the ordered path segments `Cloud` (length 5) and `IoStoreOnDemand.ini`, passes both to `0x1011373A0`, and the join helper `0x100F87120` inserts a slash between segments. The bundle-path helpers `0x10107C8E0` / `0x10107C3E8` prepend `NSBundle.mainBundle.bundlePath`. The candidate file is therefore `<mainBundle.bundlePath>/Cloud/IoStoreOnDemand.ini`.
-2. **Exact file behavior:** `0x10107C8E0` checks the composed path with `access(path, 0)`; `0x10107C3E8` opens it, calls `fstat`, checks file size, and reads it. If present, the data is passed to `HYP_IoStoreOnDemand_ParseConfigEntry`.
-3. **Global setting query behavior:** `HYP_Config_QueryStringSetting` at `0x10112CCCC` calls `0x10112C7E8`. That backend scans a UTF-16 text buffer for a case-normalized key, handles quoted text and delimiters, and copies out the matching value. It is not itself a file loader or disk lookup.
-4. **Guarded global text accessor:** `0x1010C31DC` returns the global string object at `0x10D4E04FA`, guarded by `byte_10D4E04F8`. When the guard bit is clear it calls `0x101071CF0`; that function's body includes `Fatal error:` and routes through error-reporting helpers. This is a guarded accessor/fail-fast path, not evidence that `0x101071CF0` populates the buffer. The buffer's actual writer/initializer is still unknown.
-5. **Startup lead:** `0x104A3DE18` invokes the `FConfigCacheIni::InitializeConfigSystem` stage through the wrapper at `0x1010DF4D0`, then calls `0x1010E1194`. Later in the same startup routine it initializes/registers the `IoStoreOnDemand` module. The next trace targets those routines and the functions that read/write the global string object and its guard.
-6. **Decoder remains confirmed:** `0x1010CB438` is Base64 (alphabet-table lookup, symbol validation, padding handling); `0x1010CB598` is its output-size/allocation wrapper. Do not label this path hex.
-7. `0x1010D65E8` and `0x1010D69AC` remain case-insensitive hashed config-entry lookup helpers in the Cloud parser path; they do not identify the provider of the global text buffer.
+1. **Ias.* values are read from the global command-line text buffer.** HYP_IoStoreOnDemand_ProcessConfig calls HYP_Config_QueryStringSetting for Ias.TocUrl= and Ias.EncryptionKey=. That wrapper supplies the global UTF-16 object at 0x10D4E04FA; its parser ConfigText_FindSettingValue at 0x10112C7E8 searches a passed text buffer for keys and copies out matching values.
+2. **The global buffer is populated as a command line.** 0x1010CB790 copies its UTF-16 input into four global command-line text buffers, invokes the secondary switch/filter processing routine at 0x1010CBAF0, and sets byte_10D4E04F8 = 1. Its invalid-input path explicitly emits "Command-line contains an invalid '-' character" and "Cmdline = {0}". This is direct evidence that the object returned by 0x1010C31DC is a command-line buffer, not the contents of IoStoreOnDemand.ini.
+3. **The guard/accessor relationship is now explained.** 0x1010C31DC returns the primary global command-line text object at 0x10D4E04FA; the guard bit byte_10D4E04F8 is set by 0x1010CB790. When the guard is clear, the accessor invokes the fatal-error path (0x101071CF0), rather than initializing the buffer itself.
+4. **The config-cache startup stage reads the same command-line buffer.** Startup function 0x104A3DE18 labels the call into 0x1010DF4D0 as FConfigCacheIni::InitializeConfigSystem, followed by 0x1010E1194. The decompiled 0x1010DF4D0 queries values from the same global command-line object through sub_10112CAD4 and HYP_Config_QueryStringSetting; this does not change the direct evidence that the Ias lookup path consumes command-line text.
+5. **The INI file is a separate input.** The IoStore On-Demand consumer independently constructs Cloud/IoStoreOnDemand.ini and reads it relative to NSBundle.mainBundle.bundlePath. Its Cloud section contains DistributionUrl, FallbackUrl, ServiceUrl, T, and optional C fields. The path is established statically, but actual file presence/content is not. Do not conflate this file with the global command-line source of Ias.TocUrl and Ias.EncryptionKey.
+6. **The source of the command-line input remains unresolved.** 0x1010CB790 has five callsites in startup routine 0x104A3ADC8 and two in another caller at 0x1014899EC. The next trace inspects those callers and their input-register setup to identify whether the command line originates in iOS process arguments, a PlayCover/app launch adapter, or another initialization source.
+7. **Decoder remains confirmed:** 0x1010CB438 is Base64 (alphabet-table lookup, symbol validation, padding handling); 0x1010CB598 is its output-size/allocation wrapper. Do not label this path hex.
+8. 0x1010D65E8 and 0x1010D69AC remain case-insensitive hashed config-entry lookup helpers in the Cloud parser path; they are not the producer of the Ias.* global text.
 
-**Next operation:** run the incremental IDA probe `ida_iostore_config_buffer_population_trace.py` linked below. It inspects the global-string mutation/initialization family (`0x1010CB790`, `0x1010CBAF0`, `0x1010C4554`, `0x1010C4674`, `0x1010D2D18`), the startup functions (`0x1010DF4D0`, `0x1010E1194`), and the fatal-error sink. It also applies a five-entry naming delta only; it does not reapply the historical manifest. No process attach, live-memory read, byte patch, core scan, or AES-key-byte extraction is performed.
+**Next operation:** run the incremental IDA probe ida_commandline_iostore_source_trace.py linked below. It inspects the five startup calls into 0x1010CB790, the second caller family at 0x1014899EC, the setter and its switch-filter helpers, the config-cache startup routine, and the IoStore On-Demand consumer. Its two-entry rename delta names the command-line setter and corrects our earlier accessor hypothesis to CommandLine_GetGlobalTextBuffer. It performs no process attach, live-memory read, byte patch, core scan, or AES-key-byte extraction.
 ## Archive history and repository notes
 
 - The source trace was initially committed by the user as `8b5f0a015b744498d80263bca8c02be7fc044a1e` to `automap-transfer/`. The report has since been moved without content changes to the canonical path above; Git blob SHA remains `d8cd7184f924b5cd779e1634f94dec8c3974cb55`.
@@ -232,3 +233,37 @@ The probe focuses on the global text object's mutation/guard family and the star
 The script only renames generic function names, preserves analyst-owned non-generic names as collisions, adds function comments with confidence/evidence, and reports delta counts. It does not reapply the cumulative manifest or modify executable bytes. It also dumps caller/callee context for the global-text mutation candidates, the two startup routines, and the guard/string data references.
 
 The script has been committed and read back from GitHub; it has **not** been run in the user's persistent IDB. The cumulative rename manifest must be updated only after the user runs the probe and the report verifies which delta names/comments were actually applied.
+
+
+## Command-line buffer producer identified; Ias.* source narrowed (2026-12-27 17:43)
+
+Source: [IDA_IoStoreConfigBuffer_Population_Trace_20261227_174322_upload_20261227_174330_26736.txt](../reports/ida/IDA_IoStoreConfigBuffer_Population_Trace_20261227_174322_upload_20261227_174330_26736.txt), blob 5fa6e04702146e4f389814b9fea9b400668f528b.
+
+### Confirmed findings
+
+- The IDA run successfully applied all five names/comments from the previous delta: three confirmed utility/parser names and two explicitly prefixed hypotheses. Counts: renamed 5, collisions 0, missing 0, rename failures 0, comments added 5, comment failures 0.
+- 0x1010CB790 is the global command-line buffer setter. It copies the supplied UTF-16 text to word_10D4E84FA, word_10D4F84FA, word_10D4E04FA, and word_10D4F04FA; calls 0x1010CBAF0 for secondary command-line switch/filter processing; and sets guard byte byte_10D4E04F8 = 1.
+- Its error path passes the caller's string into the diagnostic template "Error: Command-line contains an invalid '-' character, likely pasted from an email. Cmdline = {0}". This removes ambiguity about the primary global object: it is command-line text, not the contents of the Cloud INI file.
+- 0x1010C31DC returns word_10D4E04FA; its guard is set by the setter above. The previous HYP_Config_GetGlobalTextBuffer hypothesis name can now be corrected to CommandLine_GetGlobalTextBuffer in the next IDB delta.
+- The startup function 0x104A3ADC8 calls the setter at 0x104A3AE88, 0x104A3AEE8, 0x104A3B138, 0x104A3BCD4, and 0x104A3BD18. A separate caller 0x1014899EC calls it at 0x101489A14 and 0x101489D68. The actual input-argument sources are not yet reconstructed.
+- 0x1010DF4D0, entered from the startup stage labelled FConfigCacheIni::InitializeConfigSystem, also reads command-line options from the same global text object. The IoStore On-Demand consumer queries Ias.TocUrl and Ias.EncryptionKey through the same parser.
+- Separately, the consumer constructs Cloud/IoStoreOnDemand.ini under NSBundle.mainBundle.bundlePath and parses Cloud section fields. This is a separate input; do not infer that the file supplies the Ias.* values.
+
+### IDA rename registry updated
+
+The cumulative registry now contains 121 entries, including the five names/comments verified by this run. Registry commit: 49259863e6f07d55eebee741558187475406c501; blob ddc46768846e57655205763738670ff29df31328. The setter 0x1010CB790 is not included yet because it has not been renamed in the active IDB; its name will be registered after the next probe reports a successful rename.
+
+### Prepared next IDA trace — command-line source provenance
+
+Source: [ida_commandline_iostore_source_trace.py](../source/tools/map_asset_inventory/chest_probe/ida/ida_commandline_iostore_source_trace.py), final blob 28e36dfeaafdd10683a791e9f69f3ed828ed6736, commit 4b0e433bfdfa4c03675c00165d33a89d8d9a14f6.
+
+The read-only-binary probe inspects:
+- startup producer 0x104A3ADC8 and every known callsite where it passes a value to 0x1010CB790;
+- the other setter caller 0x1014899EC;
+- setter 0x1010CB790 and related switch/filter helpers 0x1010CBAF0, 0x1010CBE1C, 0x1010F5AB8, and 0x101130930;
+- 0x1010DF4D0, 0x1023B9E18, and the two command-line text query functions;
+- exact disassembly windows around seven setter callsites, plus data references to all four command-line buffers and their initialization guard.
+
+Its only naming changes are: 0x1010CB790 → CommandLine_SetGlobalBuffers (confirmed), and 0x1010C31DC → CommandLine_GetGlobalTextBuffer (correct our own previous HYP name). It removes only the older assistant-owned comment line for that accessor and preserves all other IDB comments/names. It does not reapply the historical rename manifest.
+
+The source is committed and read back; the probe has **not** yet been run in the persistent IDB. After execution, use the canonical sender script and then update the cumulative registry with only the names actually verified in the new report.
