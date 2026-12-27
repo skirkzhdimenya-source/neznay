@@ -1,0 +1,117 @@
+NORMALIZED CHAT TRANSCRIPT — USER-PASTED macOS TERMINAL OUTPUT
+Silver Palace IoStore On-Demand app-bundle config search
+Run ID: 20261227_172952_22081
+
+This is a normalized transcription of the user's pasted Terminal session. The probe's own terminal log is separately preserved byte-for-byte at:
+archive/reports/probes/SilverPalace_IoStoreOnDemand_AppBundle_Terminal_20261227_172952_22081.log
+
+--- USER-PASTED OUTPUT BEGIN ---
+
+Last login: Sun Dec 27 17:18:51 on ttys000
+
+denisrazuvaev@MacBook-Pro ~ % set -euo pipefail
+
+REPO="$HOME/neznay"
+
+SCRIPT="$REPO/archive/source/tools/map_asset_inventory/chest_probe/IoStoreAppBundleConfigProbe.py"
+
+APP="/Users/denisrazuvaev/Library/Containers/io.playcover.PlayCover/Applications/com.elementagames.silverpalace.apple.app"
+
+git -C "$REPO" pull --ff-only origin main
+
+python3 "$SCRIPT" --self-test
+
+python3 "$SCRIPT" "$APP"
+
+remote: Enumerating objects: 22, done.
+
+remote: Counting objects: 100% (22/22), done.
+
+remote: Compressing objects: 100% (13/13), done.
+
+remote: Total 13 (delta 8), reused 0 (delta 0), pack-reused 0 (from 0)
+
+Unpacking objects: 100% (13/13), 2.71 KiB | 184.00 KiB/s, done.
+
+From https://github.com/skirkzhdimenya-source/neznay
+ * branch main -> FETCH_HEAD
+   a3a2e5b..b25cdd1 main -> origin/main
+
+Updating a3a2e5b..b25cdd1
+Fast-forward
+
+ .../docs/SILVER_PALACE_AES_KEY_RECOVERY_WORKLOG.md | 17 ++++++
+ .../chest_probe/IoStoreAppBundleConfigProbe.py | 61 +++++++++++++++++++++-
+ 2 files changed, 76 insertions(+), 2 deletions(-)
+
+SELF_TEST=PASS
+APP_DISCOVERY_BY_EXECUTABLE=PASS
+EXPLICIT_APP_PATH_OVERRIDE=PASS
+MALFORMED_INFO_PLIST_HANDLING=PASS
+SYMLINK_DEDUPLICATION=PASS
+CLOUD_GUID_EXTRACTION=PASS
+AES_VALUE_REDACTION=PASS
+PAKS_EXCLUSION=PASS
+
+SILVER PALACE — IOSTORE ON-DEMAND APP-BUNDLE CONFIG SEARCH
+===========================================================
+RUN_ID=20261227_172952_22081
+READ_ONLY=YES
+EXPECTED_BUNDLE_IDS=com.elementagames.silverpalace.apple,com.elementagames.silverpalace.apple.app
+EXPECTED_EXECUTABLE=SilverPalaceClient
+Paks/UTOC/UCAS excluded; only loose text/config files are inspected.
+AES key values are redacted; AES_KEY_BYTES_PRINTED=NO
+APP_BUNDLE_COUNT=1
+APP_BUNDLE_PATH_OVERRIDE=YES
+APP_BUNDLE_PATH_SUPPLIED=/Users/denisrazuvaev/Library/Containers/io.playcover.PlayCover/Applications/com.elementagames.silverpalace.apple.app
+APP_BUNDLE_PATH_RESOLVED=/Users/denisrazuvaev/Library/Containers/io.playcover.PlayCover/Applications/com.elementagames.silverpalace.apple.app
+APP_BUNDLE_PATH_INFO_PLIST_STATUS=READABLE
+APP_BUNDLE=/Users/denisrazuvaev/Library/Containers/io.playcover.PlayCover/Applications/com.elementagames.silverpalace.apple.app
+APP_INFO_PLIST=/Users/denisrazuvaev/Library/Containers/io.playcover.PlayCover/Applications/com.elementagames.silverpalace.apple.app/Info.plist
+APP_CF_BUNDLE_IDENTIFIER=com.elementagames.silverpalace.apple
+APP_EXECUTABLE=SilverPalaceClient
+CONFIG_TEXT_FILES_SCANNED=25
+CONFIG_READ_ERRORS=0
+CONFIG_OVERSIZE_SKIPPED=0
+EXACT_IOSTORE_ON_DEMAND_INI_COUNT=0
+MATCHING_TEXT_FILES=0
+TARGET_GUID_3455B7BA4BBC2BC46365C39BE37765EB_PRESENT=NO
+TARGET_GUID_37866CFC47150995B7423487A04AF9E9_PRESENT=NO
+EXACT_CONFIG_RESULT=NOT_FOUND_IN_SCANNED_APP_BUNDLES
+IAS_ENCRYPTION_KEY_FIELD=NOT_FOUND_IN_MATCHING_TEXT_FILES
+CLOUD_SECTION=NOT_FOUND_IN_MATCHING_TEXT_FILES
+PAKS_UTOC_UCAS_SCANNED=NO
+AES_KEY_BYTES_PRINTED=NO
+END
+
+REPORT_PATH=/tmp/SilverPalace_IoStoreOnDemand_AppBundle_20261227_172952_22081.txt
+TERMINAL_LOG_PATH=/tmp/SilverPalace_IoStoreOnDemand_AppBundle_Terminal_20261227_172952_22081.log
+PROBE_EXIT_STATUS=0
+
+[main 929999c] Archive IoStore app-bundle config probe
+ 2 files changed, 68 insertions(+)
+ create mode 100644 archive/reports/probes/SilverPalace_IoStoreOnDemand_AppBundle_20261227_172952_22081.txt
+ create mode 100644 archive/reports/probes/SilverPalace_IoStoreOnDemand_AppBundle_Terminal_20261227_172952_22081.log
+
+READBACK=VERIFIED PATH=archive/reports/probes/SilverPalace_IoStoreOnDemand_AppBundle_20261227_172952_22081.txt BLOB_SHA=e37280362428fa2fca4dfc77c69cb1cd5bf71f36
+READBACK=VERIFIED PATH=archive/reports/probes/SilverPalace_IoStoreOnDemand_AppBundle_Terminal_20261227_172952_22081.log BLOB_SHA=f7abb5df669884554ba5d4713eeb7f4832c8f663
+
+COMMIT_SHA=929999c462224e9d27b6c1a506f38bdb6103ea0e
+REPORT_GITHUB_PATH=archive/reports/probes/SilverPalace_IoStoreOnDemand_AppBundle_20261227_172952_22081.txt
+REPORT_SHA256=e7fe2e6f5b294a0088405db99c325fd751b4477fbea76e7480ab999e312a3284
+TERMINAL_GITHUB_PATH=archive/reports/probes/SilverPalace_IoStoreOnDemand_AppBundle_Terminal_20261227_172952_22081.log
+TERMINAL_SHA256=7be428c7c3276c8b95dd87e2aec0d5d1e1e2a7bc7c004e02f1c4c427e3dfc365
+
+PROBE_EXIT_STATUS=0
+REPORT_READBACK=VERIFIED
+TERMINAL_READBACK=VERIFIED
+J_TXT_UNCHANGED=YES
+ROOT_LAYOUT_VALID=YES
+TREE_TRUNCATED=NO
+TREE_ENTRIES_BEFORE=1740
+TREE_ENTRIES_AFTER=1742
+GITHUB_ARCHIVE_STATUS=SUCCESS
+
+--- USER-PASTED OUTPUT END ---
+
+Interpretation is maintained separately in the rolling worklog. No AES key bytes were included in this transcript.
