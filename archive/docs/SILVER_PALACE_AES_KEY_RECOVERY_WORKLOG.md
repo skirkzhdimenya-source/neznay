@@ -62,3 +62,29 @@ Do not return to blind core scanning. Do not attach to the game, read live memor
 - The three related prior reports listed above were also relocated byte-for-byte from `automap-transfer/` to `archive/reports/probes/`.
 - User-provided terminal output is preserved separately as a normalized Chat Receipt; it is not represented as a byte-identical local terminal log.
 - The repository's currently observed root still contains pre-existing entries beyond `j.txt` and `archive/`. Do not claim root-layout compliance. A full historical root/transfer-folder reorganization remains a separate preservation-sensitive task; no unrelated items were moved in this update.
+
+
+## Prepared next IDA trace — config source and decoder (2026-12-27)
+
+Source: [ida_iostore_config_source_trace.py](../source/tools/map_asset_inventory/chest_probe/ida_iostore_config_source_trace.py)
+- Commit containing the final, newline-normalized source: `d8b34d05ee9c8be578abad8c9c0eaab2bbe03e34`.
+- Git blob: `b7c39732f50cbb655e4d1cbfcbe0bcc161166a28`; this matches the tested local source file's `git hash-object` output.
+- Intended IDA image base: `0x100000000`.
+- Target functions: `0x1010C31DC`, `0x10107C8E0`, `0x10107C3E8`, `0x1011373A0`, `0x1010CB438`, `0x1010CB598`, `0x1010CE904`, `0x1010D1B5C`, `0x1010D65E8`, `0x1010D69AC`.
+- It inventories relevant static strings/xrefs and reports callers, direct branch/call targets, disassembly and Hex-Rays pseudocode.
+- Output path pattern: `/tmp/SilverPalace_IoStore_ConfigSource_Trace_<timestamp>.txt`.
+- Read-only scope: no IDB rename/comment, patch, process attach, live-memory read, core scan, or AES-key-byte extraction.
+
+### Preflight performed
+
+- `python3 -m py_compile` passed on the exact local source whose Git blob matches the committed GitHub blob above.
+- Four IDAPython-API stub integrations passed: nominal path with Hex-Rays; wrong-image-base guard; missing-function handling; and Hex-Rays-unavailable fallback.
+- The stub tests are not a run in the user's actual IDA environment. The probe has **not** been run against the persistent `SilverPalaceClient` IDB.
+
+### Handoff status — gated, not ready for user execution
+
+The current GitHub root is still not compliant with `archive/docs/REPOSITORY_RULES.md`. Its observed entries are `ASSISTANT_WORKFLOW.md`, `ContainerSurvey.txt`, `REPOSITORY_BOUNDARIES.md`, `archive/`, `automap-transfer/`, `handoff/`, and `j.txt`; only `archive/` and `j.txt` are allowed. The user has not yet authorized moving/reorganizing these pre-existing items, so no unrelated root content was moved.
+
+The higher-level assistant workflow also requires use of the existing local `~/SilverPalaceMapInventory/ida_scripts/send_ida_report.sh` helper for IDA-report transfer. Its local contents and invocation contract are not available in this environment and have not been guessed. Therefore no user run command has been issued, and the actual IDA/transfer integration gates remain untested.
+
+Next: resolve the root-layout authorization and verify the existing helper's invocation, then run this exact pinned source in IDA and archive its report through the established path. Do not treat the four stub tests as an IDA execution or as proof of the config source.
