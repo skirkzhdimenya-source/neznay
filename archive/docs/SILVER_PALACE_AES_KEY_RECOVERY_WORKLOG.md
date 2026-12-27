@@ -114,3 +114,23 @@ User-run result: [SilverPalace_IoStoreOnDemand_AppBundle_FailedRun_20261227_1718
 - The normalized user-pasted terminal result was preserved in neznay. It is not a byte-identical local terminal log.
 - Corrective discovery target: PlayCover's managed application directory is under `~/Library/Containers/io.playcover.PlayCover/Applications/` (with a possible legacy `Data/Applications/` location); the prior scanner did not positively identify the game bundle despite walking a broader root. Candidate identification must accept the game's executable name `SilverPalaceClient` as well as a matching bundle identifier, and must resolve symlinked app aliases.
 - Next run must separate the stages: discover and verify the exact bundle path first; only then scan loose text/config files inside that bundle, excluding Paks/UTOC/UCAS. Use Python's standard library for all file/report handling and the existing local `git` checkout for archival (exact pathspecs only); do not depend on unavailable `base64`, `tr`, or `gh`.
+
+
+## Corrected app-bundle config probe prepared (2026-12-27)
+
+Source: [IoStoreAppBundleConfigProbe.py](../source/tools/map_asset_inventory/chest_probe/IoStoreAppBundleConfigProbe.py)
+- Latest source commit: `ee7590dec4ea4137cc3f994092a2c9f684c4b9c4`.
+- Latest source blob: `304ae4d79b4deae0db185233b4873d45296f981f`.
+- Searches PlayCover managed app roots, including `~/Library/Containers/io.playcover.PlayCover/Applications/` and the legacy `Data/Applications/` variants, plus app aliases under `~/Applications` and `/Applications`.
+- Identifies the client using `CFBundleExecutable=SilverPalaceClient`, known bundle identifiers, or a Silver Palace app-bundle name; it no longer requires exact equality with one possibly variant bundle identifier.
+- Scans only loose text/config files inside the selected app bundle; skips `Paks`, `.utoc`, and `.ucas`; rejects files above 8 MiB. It records file path/hash, line, field, and GUID prefix, but always redacts the value after the GUID separator.
+- `--self-test` passed: app discovery with a nonmatching bundle ID but matching executable, symlink deduplication, Cloud GUID extraction, key-value redaction, and Paks exclusion.
+- `python3 -m py_compile` passed. A mocked end-to-end archive simulation using a temporary local repo and bare Git remote passed: exact-path staging, commit, push, remote readback, unchanged `j.txt`, and repository root checks all passed.
+- The helper does not use `gh`, `base64`, or `tr`; it archives its own timestamped report and terminal log using the existing `~/neznay` Git checkout and `git push origin main`.
+- These are assistant-side fixture/simulation checks only. The actual PlayCover bundle has **not** yet been discovered or scanned on the user's Mac.
+
+Next command sequence after syncing `neznay`:
+`python3 archive/source/tools/map_asset_inventory/chest_probe/IoStoreAppBundleConfigProbe.py --self-test`
+then
+`python3 archive/source/tools/map_asset_inventory/chest_probe/IoStoreAppBundleConfigProbe.py`.
+
