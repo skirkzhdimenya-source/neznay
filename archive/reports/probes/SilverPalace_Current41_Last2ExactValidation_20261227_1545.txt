@@ -1,0 +1,15 @@
+SILVER PALACE 1.0.0.41 — PAK + IOSTORE EXACT CONTAINER VALIDATION
+=================================================================
+Candidate rows: 3172
+Target GUID groups: 2
+A key is accepted only after TestAesKey PASS and exact target container in MountedVfs.
+AES key bytes are not included in this report.
+
+3455B7BA4BBC2BC46365C39BE37765EB | NOT_CONFIRMED | candidates=1586 | TestAesKeyPasses=0 | pakchunk27bb-artresenvopenworldstaticmesh-iosclient_7_p.utoc
+37866CFC47150995B7423487A04AF9E9 | NOT_CONFIRMED | candidates=1586 | TestAesKeyPasses=0 | pakchunk27ab-artresenvopenworldstaticmeshpoiitoq-iosclient_1_p.utoc
+
+CANDIDATE_ROWS=3172
+GUID_GROUPS=2
+EXACT_CONTAINER_MOUNTED=0
+NOT_CONFIRMED=2
+Verified key bytes are stored only in the local mode-0600 manifest.
