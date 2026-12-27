@@ -1,0 +1,70 @@
+SILVER PALACE — TWO UNRESOLVED GUID UTOC HEADER VERIFICATION
+Date: 2026-12-27
+Repository: skirkzhdimenya-source/neznay
+Scope: Read-only parsing of the two exact UTOC files previously matched to the remaining unresolved GUIDs.
+No UCAS files were downloaded or needed. No AES key bytes are included.
+
+SOURCE FILES AND ARCHIVE LOCATIONS
+1) Original upload: pakchunk27bb-artresenvopenworldstaticmesh-iosclient_7_p.utoc
+   Original ContainerSurvey location: Normal-1.0.0.17-001/pakchunk27bb-artresenvopenworldstaticmesh-iosclient_7_p.utoc
+   Original size: 614 bytes
+   Original Git blob SHA-1: 6f295d5d98f21072fa14188dc14386d023c115de
+   Archived path: archive/data/pakchunk27bb-artresenvopenworldstaticmesh-iosclient_7_p.utoc
+
+2) Original upload: pakchunk27ab-artresenvopenworldstaticmeshpoiitoq-iosclient_1_p.utoc
+   Original ContainerSurvey location: Normal-1.0.0.10-001/pakchunk27ab-artresenvopenworldstaticmeshpoiitoq-iosclient_1_p.utoc
+   Original size: 594 bytes
+   Original Git blob SHA-1: a44ed38d1547eed459bf033e91dea0af0d54d820
+   Archived path: archive/data/pakchunk27ab-artresenvopenworldstaticmeshpoiitoq-iosclient_1_p.utoc
+
+PARSING METHOD
+- Both files were fetched directly from GitHub Contents API using base64 encoding and decoded in-memory.
+- File lengths were checked against the surveyed sizes.
+- IoStore header fields were read from the original bytes:
+  * magic: bytes 0x00–0x0F
+  * version: byte 0x10
+  * TocHeaderSize: uint32 little-endian at 0x14
+  * EncryptionKeyGuid: 16 bytes at 0x40, formatted as four little-endian uint32 FGuid components
+  * ContainerFlags: byte 0x50
+  * EncryptionMethod: byte 0x51
+- Flag definitions were checked against the repository's pinned CUE4Parse source: Compressed=0x01, Encrypted=0x02, Signed=0x04, Indexed=0x08, OnDemand=0x10, Patch=0x20.
+
+HEADER RESULTS
+Field                                      | UTOC 27bb..._7_p                  | UTOC 27ab..._1_p
+-------------------------------------------|-----------------------------------|-----------------------------------
+Decoded file size                          | 614                               | 594
+Magic                                      | 2d3d3d2d2d3d3d2d2d3d3d2d2d3d3d2d | 2d3d3d2d2d3d3d2d2d3d3d2d2d3d3d2d
+IoStore version                            | 7                                 | 7
+TocHeaderSize                              | 144 (0x90)                        | 144 (0x90)
+EncryptionKeyGuid at 0x40                  | 3455B7BA4BBC2BC46365C39BE37765EB | 37866CFC47150995B7423487A04AF9E9
+Expected unresolved GUID                   | 3455B7BA4BBC2BC46365C39BE37765EB | 37866CFC47150995B7423487A04AF9E9
+GUID match                                 | YES                               | YES
+ContainerFlags at 0x50                     | 0x0B                              | 0x0B
+Compressed (0x01)                          | YES                               | YES
+Encrypted (0x02)                           | YES                               | YES
+Signed (0x04)                              | NO                                | NO
+Indexed (0x08)                             | YES                               | YES
+OnDemand (0x10)                            | NO                                | NO
+Patch (0x20)                               | NO                                | NO
+EncryptionMethod at 0x51                  | 0x00                              | 0x00
+
+CONFIRMED CONCLUSIONS
+1. Both files are structurally valid enough for the expected 16-byte UTOC magic and version/header fields to be read.
+2. Each UTOC's EncryptionKeyGuid exactly matches its corresponding outstanding GUID. This confirms the previous path/GUID association.
+3. Both containers are marked Encrypted and Indexed. Both have ContainerFlags=0x0B.
+4. Neither container has the OnDemand flag: (ContainerFlags & 0x10) == 0.
+5. The two exact containers are therefore NOT On-Demand IoStore containers. Do not classify these GUIDs as On-Demand key records on the basis of these files.
+6. This result does not validate any AES candidate. The existing direct CUE4Parse validation reported TestAesKey failure for both exact UTOCs; that failure remains unchanged. The uploaded headers do not contain AES key material.
+7. These two header checks do not establish whether other containers in the game use On-Demand. The raw headers of the other surveyed UTOCs were not examined here.
+
+IMPACT ON THE INVESTIGATION
+- The hypothesis that these two outstanding GUIDs are associated with On-Demand UTOCs is rejected for the exact files inspected.
+- The separate static code path querying Ias.TocUrl and Ias.EncryptionKey remains real, but there is no evidence in this check that it supplies keys for these two non-On-Demand containers.
+- Keep the two AES mappings unresolved. Do not add candidate keys to archive/data/AES_Key.txt and do not change their validation status.
+- The next targeted investigation remains identifying the actual provider/value source for standard defaults I/ReplacementCL and I/AppendCL, as documented in the preceding IDA trace. A separate On-Demand container search should only be started when a new, bounded evidence source identifies candidate containers; do not repeat broad scans.
+
+REPOSITORY HANDLING
+- The uploaded binary blobs were moved without rewriting their contents. Their Git blob SHAs remain unchanged.
+- Both files are stored under archive/data/ because they are original game IoStore data.
+- The original ContainerSurvey.txt remains an immutable inventory snapshot; this focused header result is recorded in this report and linked from the AES recovery worklog.
+- Root-level j.txt is unchanged.

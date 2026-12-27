@@ -426,3 +426,18 @@ The string-conversion question is closed by the existing 18:00 report; do not re
 
 The unresolved provider is now the actual persisted/default value source for `I/ReplacementCL` and `I/AppendCL`. The only application call to the custom `NSUserDefaults` writer found in these traces writes `Unreal Engine/Identifiers/M`, which is unrelated. The next useful evidence should come from the already-existing PlayCover app container's standard-defaults domain, after its exact preferences-file path is established from the known workspace/container inventory. Inspect read-only; do not dump credential values or AES key bytes. If that path is not yet established, first resolve the container/preferences location without broad filesystem scans. Do not repeat the app-bundle text scan, PAK/UTOC/UCAS scan, or core scan.
 The next useful static target is `sub_100FB2AA8` (called immediately before `_openssl_fopen_0`), together with only the directly relevant UTF-16-to-C-string sizing/conversion helpers `0x100FB2494` and `0x100FB2830`. Establish whether the helper merely encodes/copies the supplied path or changes it, and record the precise C-string construction. In parallel, restrict the defaults-provider search to the literal `I`, `ReplacementCL`, and `AppendCL` references and the exact setting callsites; do not broaden to all thousands of generic `fb_setObject:forKey:` references. Do not repeat the bundle scan, PAK/UTOC/UCAS scan, or core scan.
+
+
+## Two outstanding GUID UTOC header verification — 2026-12-27
+
+Source report: [SilverPalace_TwoUnresolvedGuid_UTOCHeader_20261227.txt](../reports/probes/SilverPalace_TwoUnresolvedGuid_UTOCHeader_20261227.txt).
+
+The two UTOC files uploaded to the repository root were inspected directly from their exact GitHub blobs and moved without content changes to:
+- `archive/data/pakchunk27bb-artresenvopenworldstaticmesh-iosclient_7_p.utoc` (614 bytes; blob `6f295d5d98f21072fa14188dc14386d023c115de`).
+- `archive/data/pakchunk27ab-artresenvopenworldstaticmeshpoiitoq-iosclient_1_p.utoc` (594 bytes; blob `a44ed38d1547eed459bf033e91dea0af0d54d820`).
+
+Both headers are IoStore version 7 with `TocHeaderSize=144`. Their `EncryptionKeyGuid` values at offset `0x40` exactly match the two outstanding GUIDs. Both have `ContainerFlags=0x0B` at offset `0x50`: Compressed, Encrypted and Indexed are set; Signed, OnDemand and Patch are not. `EncryptionMethod=0x00` at offset `0x51`.
+
+**Consequence:** these exact two containers are not On-Demand. This rejects the earlier working assumption that the two unresolved GUIDs identify On-Demand containers. It does not validate either AES candidate: the prior direct CUE4Parse `TestAesKey` checks still fail, so both mappings remain unresolved and no keys were added or changed. This check also says nothing about whether other game containers are On-Demand.
+
+The static `Ias.TocUrl` / `Ias.EncryptionKey` path remains a separate confirmed code path, but no link from that path to these two non-On-Demand containers has been demonstrated. The next narrow investigation remains identifying the actual provider/value source for standard defaults `I/ReplacementCL` and `I/AppendCL`; do not repeat the broad app-bundle, PAK/UTOC/UCAS, or core scans.
