@@ -28,11 +28,11 @@ Do not redirect IDA reports to `/tmp`, `archive/reports`, or a new scratch direc
 
 Use the existing helper:
 
-`~/SilverPalaceMapInventory/ida_scripts/send_ida_report.sh`
+`$HOME/neznay/archive/source/tools/map_asset_inventory/chest_probe/ida/send_ida_report.sh`
 
 Without arguments it selects the newest `IDA_*.txt` from `ida_map_recon`. It validates the report, computes SHA-256, and checks `.sent_reports.tsv` for duplicates. An optional explicit report path is supported:
 
-`~/SilverPalaceMapInventory/ida_scripts/send_ida_report.sh /absolute/path/to/IDA_Report.txt`
+`$HOME/neznay/archive/source/tools/map_asset_inventory/chest_probe/ida/send_ida_report.sh /absolute/path/to/IDA_Report.txt`
 
 The canonical GitHub destination after the repository migration is:
 
@@ -48,7 +48,7 @@ Never ask the user to manually stage or commit the IDA report. Do not replace th
 2. User runs `cd ~/neznay && git pull --ff-only`.
 3. User runs the script in IDA via **File → Script file…**.
 4. The script writes `IDA_<purpose>_<timestamp>.txt` to `~/SilverPalaceMapInventory/ida_map_recon/`.
-5. User runs `~/SilverPalaceMapInventory/ida_scripts/send_ida_report.sh`.
+5. User runs `$HOME/neznay/archive/source/tools/map_asset_inventory/chest_probe/ida/send_ida_report.sh`.
 6. The helper prints its exact `GITHUB_REPORT` path. Assistant reads that exact path from GitHub and verifies the actual report; it must be under `archive/reports/ida/`.
 
 ## 5. Rules against repeat-work and false success
