@@ -1,0 +1,18 @@
+EXEC : CMake warning :  [/Users/denisrazuvaev/CUE4Parse/CUE4Parse/CUE4Parse.csproj]
+EXEC : CMake warning :  [/Users/denisrazuvaev/CUE4Parse/CUE4Parse/CUE4Parse.csproj]
+ld : warning : ignoring duplicate libraries: '-lm' [/Users/denisrazuvaev/CUE4Parse/CUE4Parse/CUE4Parse.csproj]
+SAFE_PUZZLE_BATCH_RECON_COMPLETE=True
+SAFE_IDS_TOTAL=38
+SAFE_IDS_FOUND=37
+SAFE_IDS_NOT_FOUND=1
+PACKAGE_MATCHES=39
+EXPORTS=37
+CONTROL_COORDINATE_CHECK=PASS
+UNLOADED_VFS_BEFORE_DEEP_AUDIT=70
+DEEP_AUDIT_MANUAL_MOUNTS=0
+DEEP_AUDIT_EXACT_GUID_AES_KEY_TESTS=0
+DEEP_AUDIT_READERS_WITHOUT_AES_MAPPING=69
+DEEP_AUDIT_UNIQUE_MISSING_AES_GUIDS=61
+REPORT=/Users/denisrazuvaev/neznay/automap-transfer/SafePuzzleAssetDeepAuditV2_After109AES_20261227_133644.txt
+CSV=/Users/denisrazuvaev/neznay/automap-transfer/SafePuzzleAssetDeepAuditV2_After109AES_20261227_133644.csv
+JSON=/Users/denisrazuvaev/neznay/automap-transfer/SafePuzzleAssetDeepAuditV2_After109AES_20261227_133644.exports.json

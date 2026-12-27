@@ -1,0 +1,1262 @@
+SILVER PALACE BATCH PUZZLE ASSET DEEP AUDIT V2
+==============================================
+Generated: 2026-12-27 13:36:51 +01:00
+Purpose: extract DA_Puzzle_<SafeID> exports for all 38 IDs in the validated C_SafeTable.
+C_SafeTable rows: 38
+C_SafeTable file SHA256: 18101747EC7D24CF3F9575BABE061117386F39961D22D7932571AAD354664B94
+C_SafeTable source: automap-transfer/safe_marker_table_export_20261226_223101/Tables/c_safetable.data
+Control SafeID: 11264504
+Control expected Location: X=63651.574 Y=98103.805 Z=36336.355
+AES mapping file: /Users/denisrazuvaev/neznay/archive/data/AES_Key.txt
+AES records: 452 | named=451 | zero-GUID Default=1
+Persistent Paks root: /Users/denisrazuvaev/Library/Containers/com.elementagames.silverpalace.apple/Data/Documents/SilverPalace/PersistentDownloadDir/Paks
+PlayCover Paks root: /Users/denisrazuvaev/Library/Containers/io.playcover.PlayCover/Applications/com.elementagames.silverpalace.apple.app/cookeddata/silverpalace/content/paks
+Excluded container version token: 1.0.0.33-001
+Containers discovered: 1365
+Containers registered: 1365
+Container registration errors: 0
+Initial mounts: 105
+Mounted by named keys: 880
+Named key submission errors: 0
+Extern zero-GUID Default validation: PASS
+Mounted by zero-GUID Default: 310
+Mounted VFS: 1295
+Unloaded VFS still tracked by provider after deep audit: 70
+Note: manual reader indexes are merged into provider.Files directly and remain listed in provider.UnloadedVfs because this audit uses the public reader MountTo API.
+Unloaded VFS before deep audit: 70
+Deep audit manual reader mounts: 0
+Deep audit exact-GUID AES key tests: 0
+Deep audit readers without directory index: 1
+Deep audit encrypted readers with no matching AES mapping: 69
+Deep audit encrypted readers whose mapped AES key failed validation: 0
+Deep audit unique unloaded GUIDs present in AES mapping: 0
+Deep audit unique unloaded GUIDs absent from AES mapping: 61
+UNLOADED_AES_GUIDS_ABSENT_FROM_MAPPING: 073246CC4A0529A55F23B1955AC4212A, 0C6602314155E169FDE2E0A0AE167160, 1748B7F54F9E2FFDC7ADFCBBD5E8F31D, 1984BA864C369A3478AC91AC57A28155, 1A3111344D7025DC98CD2AB0AC0D0659, 1FBE6CD343195DB3404991B78EB787CC, 22243D6C49CA3438B4209CAB7DA4B0D9, 249E5F67436643C05A04C79FE0DD996C, 2BA3F1B5432056A10F3192B9448824E5, 3455B7BA4BBC2BC46365C39BE37765EB, 345DE0C84ED1826E65CAD5964633BE6A, 37866CFC47150995B7423487A04AF9E9, 392B9B7349DD734AC373D6B00AB7CF3D, 3C01CCEC424626FEF69CE9970EBC391A, 3C27CA024903E037D7FB6F95FDC6BFB9, 3EE58EA94A41806D7FD75FB70D082C46, 3F73F05C41C7307A1F32DD8339521446, 4145F54943DA94FA4B48B9BF60478EA1, 496FC8B84C54D3D480758C9CFFCB0F42, 4D2AA72D4AE416E4E759D49C26A703A0, 58877BE44E3F81FE1B01F28F7B39B827, 62E12D474430C9977EA9D69D22E38903, 648FD06D41CDBCE92E81A39B21BA3AD6, 6559FFF24170770A64D149A8DF768F87, 6BC6E9F24383B7E2A045949CAB777B98, 6F8B3F8747B3CD96808BC9AD30890879, 717D10B8432B4F4BCC39FEB72F03353B, 758614EC48749819C090AE926A8AA196, 77114DAE412955E6DA5AF9B5B00AA464, 796E12504B25C6F626FB45B159DCFBE4, 7BBCC6494489233B2B385C8C2FE071BF, 8CA513D6447401FAA9001084723C71A9, 8D15611D4716FC1E17AB4D92BD413292, 8D9F4C3441F29AE1ACD77B97525BF046, 8FFC4A7E4C96D2AD96D66EB66815409B, 9042C0504B303BC8A3551190B5F4EC10, 912FD95E47FE9D56B4193B900423AF60, 94E0FBB248EAAC1B94A226B753798A3B, 956132EC4B18CD070F1C03A91CC99674, 9774BA0B45DF02CCC75492A6DEFAB9D3, 9B8E5209433F5AC8F2CD2E96CDB56A46, 9E3B6B0A446165447957938D4C10023B, 9F584C394DD06329A4105D8452926A18, 9F8C280F42FF6C3FF2D23BB0B64DE745, A07916C74AFF0AA572EB17BE94CACC28, A0A4E5344D05C3A591E7ED89FC1D0590, A0B5AFEC434E52FBA8E91FAB2C55CB69, A2F5203D4C50E0CD2AB2D7AC8B9F3C2D, A35ACA98414E6F7A3417F9B3B5285F23, A5F3F6F04B2BF11AFA3540A2BD7EB9FC, B3387F394DED5DD772753AA59080AE04, B934BF2B4C30A41E095252B64651C38E, BA86EFC44278C0D062A58A976E0297A2, C5ECB38C448F39DEE6370D824AECF888, D54DB99447D1B3777AD2BB911454202E, D599F4A3459550C16B833F8AD3B0CC53, DEFB59F043A827634CC80685AB7E469B, E70A124D404662827DD7C3A17E8232A2, EDBD122E4BA2A78B404964A47C7B8AAA, F27847CC400CD95A644140B9101A8ECC, F937230C4B47BA0D9BD7F991385BC8CA
+Indexed files after deep audit: 730368
+Indexed UE package files after deep audit: 492368
+Unloaded VFS audit entries: 70
+
+UNLOADED_VFS_AUDIT: /Users/denisrazuvaev/Library/Containers/com.elementagames.silverpalace.apple/Data/Documents/SilverPalace/PersistentDownloadDir/Paks/Audio-1.0.0.20-japanese-001/pakchunk62-japaneseaudio-iosclient.pak | Type=PakFileReader | Encrypted=True | HasDirectoryIndex=True | FileCount=0 | KeyGuid=6BC6E9F24383B7E2A045949CAB777B98 | Status=NO_AES_MAPPING_FOR_CONTAINER_KEY_GUID
+UNLOADED_VFS_AUDIT: /Users/denisrazuvaev/Library/Containers/com.elementagames.silverpalace.apple/Data/Documents/SilverPalace/PersistentDownloadDir/Paks/DLC-1.0.0.20-Japanese-001/pakchunk22000-japanesechapter000audio-iosclient.pak | Type=PakFileReader | Encrypted=True | HasDirectoryIndex=True | FileCount=0 | KeyGuid=BA86EFC44278C0D062A58A976E0297A2 | Status=NO_AES_MAPPING_FOR_CONTAINER_KEY_GUID
+UNLOADED_VFS_AUDIT: /Users/denisrazuvaev/Library/Containers/com.elementagames.silverpalace.apple/Data/Documents/SilverPalace/PersistentDownloadDir/Paks/DLC-1.0.0.20-Japanese-001/pakchunk22001-japanesechapter001audio-iosclient.pak | Type=PakFileReader | Encrypted=True | HasDirectoryIndex=True | FileCount=0 | KeyGuid=1748B7F54F9E2FFDC7ADFCBBD5E8F31D | Status=NO_AES_MAPPING_FOR_CONTAINER_KEY_GUID
+UNLOADED_VFS_AUDIT: /Users/denisrazuvaev/Library/Containers/com.elementagames.silverpalace.apple/Data/Documents/SilverPalace/PersistentDownloadDir/Paks/DLC-1.0.0.20-Japanese-001/pakchunk22400-japanesechapter400audio-iosclient.pak | Type=PakFileReader | Encrypted=True | HasDirectoryIndex=True | FileCount=0 | KeyGuid=496FC8B84C54D3D480758C9CFFCB0F42 | Status=NO_AES_MAPPING_FOR_CONTAINER_KEY_GUID
+UNLOADED_VFS_AUDIT: /Users/denisrazuvaev/Library/Containers/com.elementagames.silverpalace.apple/Data/Documents/SilverPalace/PersistentDownloadDir/Paks/DLC-1.0.0.20-Japanese-001/pakchunk22500-japanesechapter500audio-iosclient.pak | Type=PakFileReader | Encrypted=True | HasDirectoryIndex=True | FileCount=0 | KeyGuid=912FD95E47FE9D56B4193B900423AF60 | Status=NO_AES_MAPPING_FOR_CONTAINER_KEY_GUID
+UNLOADED_VFS_AUDIT: /Users/denisrazuvaev/Library/Containers/com.elementagames.silverpalace.apple/Data/Documents/SilverPalace/PersistentDownloadDir/Paks/DLC-1.0.0.20-Japanese-001/pakchunk22700-japanesechapter700audio-iosclient.pak | Type=PakFileReader | Encrypted=True | HasDirectoryIndex=True | FileCount=0 | KeyGuid=A0A4E5344D05C3A591E7ED89FC1D0590 | Status=NO_AES_MAPPING_FOR_CONTAINER_KEY_GUID
+UNLOADED_VFS_AUDIT: /Users/denisrazuvaev/Library/Containers/com.elementagames.silverpalace.apple/Data/Documents/SilverPalace/PersistentDownloadDir/Paks/DLC-1.0.0.20-Japanese-001/pakchunk22800-japanesechapter800audio-iosclient.pak | Type=PakFileReader | Encrypted=True | HasDirectoryIndex=True | FileCount=0 | KeyGuid=62E12D474430C9977EA9D69D22E38903 | Status=NO_AES_MAPPING_FOR_CONTAINER_KEY_GUID
+UNLOADED_VFS_AUDIT: /Users/denisrazuvaev/Library/Containers/com.elementagames.silverpalace.apple/Data/Documents/SilverPalace/PersistentDownloadDir/Paks/DLC-1.0.0.20-Japanese-001/pakchunk22900-japanesechapter900audio-iosclient.pak | Type=PakFileReader | Encrypted=True | HasDirectoryIndex=True | FileCount=0 | KeyGuid=F937230C4B47BA0D9BD7F991385BC8CA | Status=NO_AES_MAPPING_FOR_CONTAINER_KEY_GUID
+UNLOADED_VFS_AUDIT: /Users/denisrazuvaev/Library/Containers/com.elementagames.silverpalace.apple/Data/Documents/SilverPalace/PersistentDownloadDir/Paks/Normal-1.0.0.1-001/pakchunk74-moviechapter001split02-iosclient.pak | Type=PakFileReader | Encrypted=True | HasDirectoryIndex=True | FileCount=0 | KeyGuid=9042C0504B303BC8A3551190B5F4EC10 | Status=NO_AES_MAPPING_FOR_CONTAINER_KEY_GUID
+UNLOADED_VFS_AUDIT: /Users/denisrazuvaev/Library/Containers/com.elementagames.silverpalace.apple/Data/Documents/SilverPalace/PersistentDownloadDir/Paks/Normal-1.0.0.1-004/pakchunk72-moviesplit01-iosclient.pak | Type=PakFileReader | Encrypted=True | HasDirectoryIndex=True | FileCount=0 | KeyGuid=A2F5203D4C50E0CD2AB2D7AC8B9F3C2D | Status=NO_AES_MAPPING_FOR_CONTAINER_KEY_GUID
+UNLOADED_VFS_AUDIT: /Users/denisrazuvaev/Library/Containers/com.elementagames.silverpalace.apple/Data/Documents/SilverPalace/PersistentDownloadDir/Paks/Normal-1.0.0.1-004/pakchunk73-moviechapter000-iosclient.pak | Type=PakFileReader | Encrypted=True | HasDirectoryIndex=True | FileCount=0 | KeyGuid=9E3B6B0A446165447957938D4C10023B | Status=NO_AES_MAPPING_FOR_CONTAINER_KEY_GUID
+UNLOADED_VFS_AUDIT: /Users/denisrazuvaev/Library/Containers/com.elementagames.silverpalace.apple/Data/Documents/SilverPalace/PersistentDownloadDir/Paks/Normal-1.0.0.1-004/pakchunk74-moviechapter001split01-iosclient.pak | Type=PakFileReader | Encrypted=True | HasDirectoryIndex=True | FileCount=0 | KeyGuid=C5ECB38C448F39DEE6370D824AECF888 | Status=NO_AES_MAPPING_FOR_CONTAINER_KEY_GUID
+UNLOADED_VFS_AUDIT: /Users/denisrazuvaev/Library/Containers/com.elementagames.silverpalace.apple/Data/Documents/SilverPalace/PersistentDownloadDir/Paks/Normal-1.0.0.1-006/pakchunk72-moviesplit03-iosclient.pak | Type=PakFileReader | Encrypted=True | HasDirectoryIndex=True | FileCount=0 | KeyGuid=D54DB99447D1B3777AD2BB911454202E | Status=NO_AES_MAPPING_FOR_CONTAINER_KEY_GUID
+UNLOADED_VFS_AUDIT: /Users/denisrazuvaev/Library/Containers/com.elementagames.silverpalace.apple/Data/Documents/SilverPalace/PersistentDownloadDir/Paks/Normal-1.0.0.1-006/pakchunk74-moviechapter001-iosclient.pak | Type=PakFileReader | Encrypted=True | HasDirectoryIndex=True | FileCount=0 | KeyGuid=717D10B8432B4F4BCC39FEB72F03353B | Status=NO_AES_MAPPING_FOR_CONTAINER_KEY_GUID
+UNLOADED_VFS_AUDIT: /Users/denisrazuvaev/Library/Containers/com.elementagames.silverpalace.apple/Data/Documents/SilverPalace/PersistentDownloadDir/Paks/Normal-1.0.0.1-006/pakchunk74-moviechapter001split04-iosclient.pak | Type=PakFileReader | Encrypted=True | HasDirectoryIndex=True | FileCount=0 | KeyGuid=249E5F67436643C05A04C79FE0DD996C | Status=NO_AES_MAPPING_FOR_CONTAINER_KEY_GUID
+UNLOADED_VFS_AUDIT: /Users/denisrazuvaev/Library/Containers/com.elementagames.silverpalace.apple/Data/Documents/SilverPalace/PersistentDownloadDir/Paks/Normal-1.0.0.1-007/pakchunk70-audiosplit02-iosclient.pak | Type=PakFileReader | Encrypted=True | HasDirectoryIndex=True | FileCount=0 | KeyGuid=4145F54943DA94FA4B48B9BF60478EA1 | Status=NO_AES_MAPPING_FOR_CONTAINER_KEY_GUID
+UNLOADED_VFS_AUDIT: /Users/denisrazuvaev/Library/Containers/com.elementagames.silverpalace.apple/Data/Documents/SilverPalace/PersistentDownloadDir/Paks/Normal-1.0.0.1-007/pakchunk74-moviechapter001split03-iosclient.pak | Type=PakFileReader | Encrypted=True | HasDirectoryIndex=True | FileCount=0 | KeyGuid=8D9F4C3441F29AE1ACD77B97525BF046 | Status=NO_AES_MAPPING_FOR_CONTAINER_KEY_GUID
+UNLOADED_VFS_AUDIT: /Users/denisrazuvaev/Library/Containers/com.elementagames.silverpalace.apple/Data/Documents/SilverPalace/PersistentDownloadDir/Paks/Normal-1.0.0.1-007/pakchunk74-moviechapter001split05-iosclient.pak | Type=PakFileReader | Encrypted=True | HasDirectoryIndex=True | FileCount=0 | KeyGuid=0C6602314155E169FDE2E0A0AE167160 | Status=NO_AES_MAPPING_FOR_CONTAINER_KEY_GUID
+UNLOADED_VFS_AUDIT: /Users/denisrazuvaev/Library/Containers/com.elementagames.silverpalace.apple/Data/Documents/SilverPalace/PersistentDownloadDir/Paks/Normal-1.0.0.1-007/pakchunk76-moviechapter500-iosclient.pak | Type=PakFileReader | Encrypted=True | HasDirectoryIndex=True | FileCount=0 | KeyGuid=A07916C74AFF0AA572EB17BE94CACC28 | Status=NO_AES_MAPPING_FOR_CONTAINER_KEY_GUID
+UNLOADED_VFS_AUDIT: /Users/denisrazuvaev/Library/Containers/com.elementagames.silverpalace.apple/Data/Documents/SilverPalace/PersistentDownloadDir/Paks/Normal-1.0.0.1-008/pakchunk72-movie-iosclient.pak | Type=PakFileReader | Encrypted=True | HasDirectoryIndex=True | FileCount=0 | KeyGuid=392B9B7349DD734AC373D6B00AB7CF3D | Status=NO_AES_MAPPING_FOR_CONTAINER_KEY_GUID
+UNLOADED_VFS_AUDIT: /Users/denisrazuvaev/Library/Containers/com.elementagames.silverpalace.apple/Data/Documents/SilverPalace/PersistentDownloadDir/Paks/Normal-1.0.0.1-008/pakchunk72-moviesplit02-iosclient.pak | Type=PakFileReader | Encrypted=True | HasDirectoryIndex=True | FileCount=0 | KeyGuid=3C01CCEC424626FEF69CE9970EBC391A | Status=NO_AES_MAPPING_FOR_CONTAINER_KEY_GUID
+UNLOADED_VFS_AUDIT: /Users/denisrazuvaev/Library/Containers/com.elementagames.silverpalace.apple/Data/Documents/SilverPalace/PersistentDownloadDir/Paks/Normal-1.0.0.1-009/pakchunk72-moviesplit05-iosclient.pak | Type=PakFileReader | Encrypted=True | HasDirectoryIndex=True | FileCount=0 | KeyGuid=A35ACA98414E6F7A3417F9B3B5285F23 | Status=NO_AES_MAPPING_FOR_CONTAINER_KEY_GUID
+UNLOADED_VFS_AUDIT: /Users/denisrazuvaev/Library/Containers/com.elementagames.silverpalace.apple/Data/Documents/SilverPalace/PersistentDownloadDir/Paks/Normal-1.0.0.1-010/pakchunk70-audiosplit01-iosclient.pak | Type=PakFileReader | Encrypted=True | HasDirectoryIndex=True | FileCount=0 | KeyGuid=D599F4A3459550C16B833F8AD3B0CC53 | Status=NO_AES_MAPPING_FOR_CONTAINER_KEY_GUID
+UNLOADED_VFS_AUDIT: /Users/denisrazuvaev/Library/Containers/com.elementagames.silverpalace.apple/Data/Documents/SilverPalace/PersistentDownloadDir/Paks/Normal-1.0.0.1-012/pakchunk72-moviesplit06-iosclient.pak | Type=PakFileReader | Encrypted=True | HasDirectoryIndex=True | FileCount=0 | KeyGuid=4D2AA72D4AE416E4E759D49C26A703A0 | Status=NO_AES_MAPPING_FOR_CONTAINER_KEY_GUID
+UNLOADED_VFS_AUDIT: /Users/denisrazuvaev/Library/Containers/com.elementagames.silverpalace.apple/Data/Documents/SilverPalace/PersistentDownloadDir/Paks/Normal-1.0.0.1-013/pakchunk72-moviesplit04-iosclient.pak | Type=PakFileReader | Encrypted=True | HasDirectoryIndex=True | FileCount=0 | KeyGuid=3EE58EA94A41806D7FD75FB70D082C46 | Status=NO_AES_MAPPING_FOR_CONTAINER_KEY_GUID
+UNLOADED_VFS_AUDIT: /Users/denisrazuvaev/Library/Containers/com.elementagames.silverpalace.apple/Data/Documents/SilverPalace/PersistentDownloadDir/Paks/Normal-1.0.0.1-013/pakchunk75-moviechapter300-iosclient.pak | Type=PakFileReader | Encrypted=True | HasDirectoryIndex=True | FileCount=0 | KeyGuid=1FBE6CD343195DB3404991B78EB787CC | Status=NO_AES_MAPPING_FOR_CONTAINER_KEY_GUID
+UNLOADED_VFS_AUDIT: /Users/denisrazuvaev/Library/Containers/com.elementagames.silverpalace.apple/Data/Documents/SilverPalace/PersistentDownloadDir/Paks/Normal-1.0.0.1-015/pakchunk70-audio-iosclient.pak | Type=PakFileReader | Encrypted=True | HasDirectoryIndex=True | FileCount=0 | KeyGuid=9B8E5209433F5AC8F2CD2E96CDB56A46 | Status=NO_AES_MAPPING_FOR_CONTAINER_KEY_GUID
+UNLOADED_VFS_AUDIT: /Users/denisrazuvaev/Library/Containers/com.elementagames.silverpalace.apple/Data/Documents/SilverPalace/PersistentDownloadDir/Paks/Normal-1.0.0.1-015/pakchunk72-moviesplit07-iosclient.pak | Type=PakFileReader | Encrypted=True | HasDirectoryIndex=True | FileCount=0 | KeyGuid=B934BF2B4C30A41E095252B64651C38E | Status=NO_AES_MAPPING_FOR_CONTAINER_KEY_GUID
+UNLOADED_VFS_AUDIT: /Users/denisrazuvaev/Library/Containers/com.elementagames.silverpalace.apple/Data/Documents/SilverPalace/PersistentDownloadDir/Paks/Normal-1.0.0.10-001/pakchunk27ab-artresenvopenworldstaticmeshpoiitoq-iosclient_1_p.pak | Type=PakFileReader | Encrypted=True | HasDirectoryIndex=True | FileCount=0 | KeyGuid=37866CFC47150995B7423487A04AF9E9 | Status=NO_AES_MAPPING_FOR_CONTAINER_KEY_GUID
+UNLOADED_VFS_AUDIT: /Users/denisrazuvaev/Library/Containers/com.elementagames.silverpalace.apple/Data/Documents/SilverPalace/PersistentDownloadDir/Paks/Normal-1.0.0.10-001/pakchunk27ab-artresenvopenworldstaticmeshpoiitoq-iosclient_1_p.utoc | Type=IoStoreReader | Encrypted=True | HasDirectoryIndex=True | FileCount=0 | KeyGuid=37866CFC47150995B7423487A04AF9E9 | Status=NO_AES_MAPPING_FOR_CONTAINER_KEY_GUID
+UNLOADED_VFS_AUDIT: /Users/denisrazuvaev/Library/Containers/com.elementagames.silverpalace.apple/Data/Documents/SilverPalace/PersistentDownloadDir/Paks/Normal-1.0.0.10-001/pakchunk70-audiosplit02-iosclient_1_p.pak | Type=PakFileReader | Encrypted=True | HasDirectoryIndex=True | FileCount=0 | KeyGuid=3C27CA024903E037D7FB6F95FDC6BFB9 | Status=NO_AES_MAPPING_FOR_CONTAINER_KEY_GUID
+UNLOADED_VFS_AUDIT: /Users/denisrazuvaev/Library/Containers/com.elementagames.silverpalace.apple/Data/Documents/SilverPalace/PersistentDownloadDir/Paks/Normal-1.0.0.10-001/pakchunk72-moviesplit05-iosclient_1_p.pak | Type=PakFileReader | Encrypted=True | HasDirectoryIndex=True | FileCount=0 | KeyGuid=9F584C394DD06329A4105D8452926A18 | Status=NO_AES_MAPPING_FOR_CONTAINER_KEY_GUID
+UNLOADED_VFS_AUDIT: /Users/denisrazuvaev/Library/Containers/com.elementagames.silverpalace.apple/Data/Documents/SilverPalace/PersistentDownloadDir/Paks/Normal-1.0.0.10-002/pakchunk70-audio-iosclient_1_p.pak | Type=PakFileReader | Encrypted=True | HasDirectoryIndex=True | FileCount=0 | KeyGuid=A0B5AFEC434E52FBA8E91FAB2C55CB69 | Status=NO_AES_MAPPING_FOR_CONTAINER_KEY_GUID
+UNLOADED_VFS_AUDIT: /Users/denisrazuvaev/Library/Containers/com.elementagames.silverpalace.apple/Data/Documents/SilverPalace/PersistentDownloadDir/Paks/Normal-1.0.0.10-002/pakchunk70-audiosplit01-iosclient_1_p.pak | Type=PakFileReader | Encrypted=True | HasDirectoryIndex=True | FileCount=0 | KeyGuid=6559FFF24170770A64D149A8DF768F87 | Status=NO_AES_MAPPING_FOR_CONTAINER_KEY_GUID
+UNLOADED_VFS_AUDIT: /Users/denisrazuvaev/Library/Containers/com.elementagames.silverpalace.apple/Data/Documents/SilverPalace/PersistentDownloadDir/Paks/Normal-1.0.0.11-001/pakchunk70-audio-iosclient_2_p.pak | Type=PakFileReader | Encrypted=True | HasDirectoryIndex=True | FileCount=0 | KeyGuid=F27847CC400CD95A644140B9101A8ECC | Status=NO_AES_MAPPING_FOR_CONTAINER_KEY_GUID
+UNLOADED_VFS_AUDIT: /Users/denisrazuvaev/Library/Containers/com.elementagames.silverpalace.apple/Data/Documents/SilverPalace/PersistentDownloadDir/Paks/Normal-1.0.0.11-001/pakchunk70-audiosplit01-iosclient_2_p.pak | Type=PakFileReader | Encrypted=True | HasDirectoryIndex=True | FileCount=0 | KeyGuid=758614EC48749819C090AE926A8AA196 | Status=NO_AES_MAPPING_FOR_CONTAINER_KEY_GUID
+UNLOADED_VFS_AUDIT: /Users/denisrazuvaev/Library/Containers/com.elementagames.silverpalace.apple/Data/Documents/SilverPalace/PersistentDownloadDir/Paks/Normal-1.0.0.11-001/pakchunk70-audiosplit02-iosclient_2_p.pak | Type=PakFileReader | Encrypted=True | HasDirectoryIndex=True | FileCount=0 | KeyGuid=94E0FBB248EAAC1B94A226B753798A3B | Status=NO_AES_MAPPING_FOR_CONTAINER_KEY_GUID
+UNLOADED_VFS_AUDIT: /Users/denisrazuvaev/Library/Containers/com.elementagames.silverpalace.apple/Data/Documents/SilverPalace/PersistentDownloadDir/Paks/Normal-1.0.0.12-001/pakchunk70-audio-iosclient_3_p.pak | Type=PakFileReader | Encrypted=True | HasDirectoryIndex=True | FileCount=0 | KeyGuid=345DE0C84ED1826E65CAD5964633BE6A | Status=NO_AES_MAPPING_FOR_CONTAINER_KEY_GUID
+UNLOADED_VFS_AUDIT: /Users/denisrazuvaev/Library/Containers/com.elementagames.silverpalace.apple/Data/Documents/SilverPalace/PersistentDownloadDir/Paks/Normal-1.0.0.12-001/pakchunk70-audiosplit01-iosclient_3_p.pak | Type=PakFileReader | Encrypted=True | HasDirectoryIndex=True | FileCount=0 | KeyGuid=1984BA864C369A3478AC91AC57A28155 | Status=NO_AES_MAPPING_FOR_CONTAINER_KEY_GUID
+UNLOADED_VFS_AUDIT: /Users/denisrazuvaev/Library/Containers/com.elementagames.silverpalace.apple/Data/Documents/SilverPalace/PersistentDownloadDir/Paks/Normal-1.0.0.12-001/pakchunk70-audiosplit02-iosclient_3_p.pak | Type=PakFileReader | Encrypted=True | HasDirectoryIndex=True | FileCount=0 | KeyGuid=8FFC4A7E4C96D2AD96D66EB66815409B | Status=NO_AES_MAPPING_FOR_CONTAINER_KEY_GUID
+UNLOADED_VFS_AUDIT: /Users/denisrazuvaev/Library/Containers/com.elementagames.silverpalace.apple/Data/Documents/SilverPalace/PersistentDownloadDir/Paks/Normal-1.0.0.14-001/pakchunk70-audio-iosclient_5_p.pak | Type=PakFileReader | Encrypted=True | HasDirectoryIndex=True | FileCount=0 | KeyGuid=3F73F05C41C7307A1F32DD8339521446 | Status=NO_AES_MAPPING_FOR_CONTAINER_KEY_GUID
+UNLOADED_VFS_AUDIT: /Users/denisrazuvaev/Library/Containers/com.elementagames.silverpalace.apple/Data/Documents/SilverPalace/PersistentDownloadDir/Paks/Normal-1.0.0.14-001/pakchunk70-audiosplit01-iosclient_5_p.pak | Type=PakFileReader | Encrypted=True | HasDirectoryIndex=True | FileCount=0 | KeyGuid=E70A124D404662827DD7C3A17E8232A2 | Status=NO_AES_MAPPING_FOR_CONTAINER_KEY_GUID
+UNLOADED_VFS_AUDIT: /Users/denisrazuvaev/Library/Containers/com.elementagames.silverpalace.apple/Data/Documents/SilverPalace/PersistentDownloadDir/Paks/Normal-1.0.0.14-001/pakchunk70-audiosplit02-iosclient_5_p.pak | Type=PakFileReader | Encrypted=True | HasDirectoryIndex=True | FileCount=0 | KeyGuid=9774BA0B45DF02CCC75492A6DEFAB9D3 | Status=NO_AES_MAPPING_FOR_CONTAINER_KEY_GUID
+UNLOADED_VFS_AUDIT: /Users/denisrazuvaev/Library/Containers/com.elementagames.silverpalace.apple/Data/Documents/SilverPalace/PersistentDownloadDir/Paks/Normal-1.0.0.17-001/pakchunk27bb-artresenvopenworldstaticmesh-iosclient_7_p.pak | Type=PakFileReader | Encrypted=True | HasDirectoryIndex=True | FileCount=0 | KeyGuid=3455B7BA4BBC2BC46365C39BE37765EB | Status=NO_AES_MAPPING_FOR_CONTAINER_KEY_GUID
+UNLOADED_VFS_AUDIT: /Users/denisrazuvaev/Library/Containers/com.elementagames.silverpalace.apple/Data/Documents/SilverPalace/PersistentDownloadDir/Paks/Normal-1.0.0.17-001/pakchunk27bb-artresenvopenworldstaticmesh-iosclient_7_p.utoc | Type=IoStoreReader | Encrypted=True | HasDirectoryIndex=True | FileCount=0 | KeyGuid=3455B7BA4BBC2BC46365C39BE37765EB | Status=NO_AES_MAPPING_FOR_CONTAINER_KEY_GUID
+UNLOADED_VFS_AUDIT: /Users/denisrazuvaev/Library/Containers/com.elementagames.silverpalace.apple/Data/Documents/SilverPalace/PersistentDownloadDir/Paks/Normal-1.0.0.17-001/pakchunk70-audio-iosclient_7_p.pak | Type=PakFileReader | Encrypted=True | HasDirectoryIndex=True | FileCount=0 | KeyGuid=6F8B3F8747B3CD96808BC9AD30890879 | Status=NO_AES_MAPPING_FOR_CONTAINER_KEY_GUID
+UNLOADED_VFS_AUDIT: /Users/denisrazuvaev/Library/Containers/com.elementagames.silverpalace.apple/Data/Documents/SilverPalace/PersistentDownloadDir/Paks/Normal-1.0.0.17-001/pakchunk70-audiosplit01-iosclient_7_p.pak | Type=PakFileReader | Encrypted=True | HasDirectoryIndex=True | FileCount=0 | KeyGuid=58877BE44E3F81FE1B01F28F7B39B827 | Status=NO_AES_MAPPING_FOR_CONTAINER_KEY_GUID
+UNLOADED_VFS_AUDIT: /Users/denisrazuvaev/Library/Containers/com.elementagames.silverpalace.apple/Data/Documents/SilverPalace/PersistentDownloadDir/Paks/Normal-1.0.0.17-001/pakchunk70-audiosplit02-iosclient_7_p.pak | Type=PakFileReader | Encrypted=True | HasDirectoryIndex=True | FileCount=0 | KeyGuid=DEFB59F043A827634CC80685AB7E469B | Status=NO_AES_MAPPING_FOR_CONTAINER_KEY_GUID
+UNLOADED_VFS_AUDIT: /Users/denisrazuvaev/Library/Containers/com.elementagames.silverpalace.apple/Data/Documents/SilverPalace/PersistentDownloadDir/Paks/Normal-1.0.0.17-001/pakchunk72-movie-iosclient_7_p.pak | Type=PakFileReader | Encrypted=True | HasDirectoryIndex=True | FileCount=0 | KeyGuid=1A3111344D7025DC98CD2AB0AC0D0659 | Status=NO_AES_MAPPING_FOR_CONTAINER_KEY_GUID
+UNLOADED_VFS_AUDIT: /Users/denisrazuvaev/Library/Containers/com.elementagames.silverpalace.apple/Data/Documents/SilverPalace/PersistentDownloadDir/Paks/Normal-1.0.0.20-001/pakchunk70-audio-iosclient_8_p.pak | Type=PakFileReader | Encrypted=True | HasDirectoryIndex=True | FileCount=0 | KeyGuid=9F8C280F42FF6C3FF2D23BB0B64DE745 | Status=NO_AES_MAPPING_FOR_CONTAINER_KEY_GUID
+UNLOADED_VFS_AUDIT: /Users/denisrazuvaev/Library/Containers/com.elementagames.silverpalace.apple/Data/Documents/SilverPalace/PersistentDownloadDir/Paks/Normal-1.0.0.20-001/pakchunk70-audiosplit01-iosclient_8_p.pak | Type=PakFileReader | Encrypted=True | HasDirectoryIndex=True | FileCount=0 | KeyGuid=77114DAE412955E6DA5AF9B5B00AA464 | Status=NO_AES_MAPPING_FOR_CONTAINER_KEY_GUID
+UNLOADED_VFS_AUDIT: /Users/denisrazuvaev/Library/Containers/com.elementagames.silverpalace.apple/Data/Documents/SilverPalace/PersistentDownloadDir/Paks/Normal-1.0.0.20-001/pakchunk70-audiosplit02-iosclient_8_p.pak | Type=PakFileReader | Encrypted=True | HasDirectoryIndex=True | FileCount=0 | KeyGuid=7BBCC6494489233B2B385C8C2FE071BF | Status=NO_AES_MAPPING_FOR_CONTAINER_KEY_GUID
+UNLOADED_VFS_AUDIT: /Users/denisrazuvaev/Library/Containers/com.elementagames.silverpalace.apple/Data/Documents/SilverPalace/PersistentDownloadDir/Paks/Normal-1.0.0.21-001/pakchunk70-audio-iosclient_9_p.pak | Type=PakFileReader | Encrypted=True | HasDirectoryIndex=True | FileCount=0 | KeyGuid=8D15611D4716FC1E17AB4D92BD413292 | Status=NO_AES_MAPPING_FOR_CONTAINER_KEY_GUID
+UNLOADED_VFS_AUDIT: /Users/denisrazuvaev/Library/Containers/com.elementagames.silverpalace.apple/Data/Documents/SilverPalace/PersistentDownloadDir/Paks/Normal-1.0.0.36-001/pakchunk30-artresanimresftohsplit04-iosclient_23_p.pak | Type=PakFileReader | Encrypted=True | HasDirectoryIndex=True | FileCount=0 | KeyGuid=796E12504B25C6F626FB45B159DCFBE4 | Status=NO_AES_MAPPING_FOR_CONTAINER_KEY_GUID
+UNLOADED_VFS_AUDIT: /Users/denisrazuvaev/Library/Containers/com.elementagames.silverpalace.apple/Data/Documents/SilverPalace/PersistentDownloadDir/Paks/Normal-1.0.0.36-001/pakchunk30-artresanimresftohsplit04-iosclient_23_p.utoc | Type=IoStoreReader | Encrypted=True | HasDirectoryIndex=True | FileCount=0 | KeyGuid=796E12504B25C6F626FB45B159DCFBE4 | Status=NO_AES_MAPPING_FOR_CONTAINER_KEY_GUID
+UNLOADED_VFS_AUDIT: /Users/denisrazuvaev/Library/Containers/com.elementagames.silverpalace.apple/Data/Documents/SilverPalace/PersistentDownloadDir/Paks/Normal-1.0.0.37-001/pakchunk30-artresanimresftohsplit04-iosclient_24_p.pak | Type=PakFileReader | Encrypted=True | HasDirectoryIndex=True | FileCount=0 | KeyGuid=956132EC4B18CD070F1C03A91CC99674 | Status=NO_AES_MAPPING_FOR_CONTAINER_KEY_GUID
+UNLOADED_VFS_AUDIT: /Users/denisrazuvaev/Library/Containers/com.elementagames.silverpalace.apple/Data/Documents/SilverPalace/PersistentDownloadDir/Paks/Normal-1.0.0.37-001/pakchunk30-artresanimresftohsplit04-iosclient_24_p.utoc | Type=IoStoreReader | Encrypted=True | HasDirectoryIndex=True | FileCount=0 | KeyGuid=956132EC4B18CD070F1C03A91CC99674 | Status=NO_AES_MAPPING_FOR_CONTAINER_KEY_GUID
+UNLOADED_VFS_AUDIT: /Users/denisrazuvaev/Library/Containers/com.elementagames.silverpalace.apple/Data/Documents/SilverPalace/PersistentDownloadDir/Paks/Normal-1.0.0.37-001/pakchunk72-moviesplit06-iosclient_24_p.pak | Type=PakFileReader | Encrypted=True | HasDirectoryIndex=True | FileCount=0 | KeyGuid=073246CC4A0529A55F23B1955AC4212A | Status=NO_AES_MAPPING_FOR_CONTAINER_KEY_GUID
+UNLOADED_VFS_AUDIT: /Users/denisrazuvaev/Library/Containers/com.elementagames.silverpalace.apple/Data/Documents/SilverPalace/PersistentDownloadDir/Paks/Normal-1.0.0.38-001/pakchunk30-artresanimresftohsplit04-iosclient_25_p.pak | Type=PakFileReader | Encrypted=True | HasDirectoryIndex=True | FileCount=0 | KeyGuid=EDBD122E4BA2A78B404964A47C7B8AAA | Status=NO_AES_MAPPING_FOR_CONTAINER_KEY_GUID
+UNLOADED_VFS_AUDIT: /Users/denisrazuvaev/Library/Containers/com.elementagames.silverpalace.apple/Data/Documents/SilverPalace/PersistentDownloadDir/Paks/Normal-1.0.0.38-001/pakchunk30-artresanimresftohsplit04-iosclient_25_p.utoc | Type=IoStoreReader | Encrypted=True | HasDirectoryIndex=True | FileCount=0 | KeyGuid=EDBD122E4BA2A78B404964A47C7B8AAA | Status=NO_AES_MAPPING_FOR_CONTAINER_KEY_GUID
+UNLOADED_VFS_AUDIT: /Users/denisrazuvaev/Library/Containers/com.elementagames.silverpalace.apple/Data/Documents/SilverPalace/PersistentDownloadDir/Paks/Normal-1.0.0.38-001/pakchunk70-audio-iosclient_25_p.pak | Type=PakFileReader | Encrypted=True | HasDirectoryIndex=True | FileCount=0 | KeyGuid=22243D6C49CA3438B4209CAB7DA4B0D9 | Status=NO_AES_MAPPING_FOR_CONTAINER_KEY_GUID
+UNLOADED_VFS_AUDIT: /Users/denisrazuvaev/Library/Containers/com.elementagames.silverpalace.apple/Data/Documents/SilverPalace/PersistentDownloadDir/Paks/Normal-1.0.0.38-001/pakchunk70-audiosplit01-iosclient_25_p.pak | Type=PakFileReader | Encrypted=True | HasDirectoryIndex=True | FileCount=0 | KeyGuid=2BA3F1B5432056A10F3192B9448824E5 | Status=NO_AES_MAPPING_FOR_CONTAINER_KEY_GUID
+UNLOADED_VFS_AUDIT: /Users/denisrazuvaev/Library/Containers/com.elementagames.silverpalace.apple/Data/Documents/SilverPalace/PersistentDownloadDir/Paks/Normal-1.0.0.38-001/pakchunk70-audiosplit02-iosclient_25_p.pak | Type=PakFileReader | Encrypted=True | HasDirectoryIndex=True | FileCount=0 | KeyGuid=B3387F394DED5DD772753AA59080AE04 | Status=NO_AES_MAPPING_FOR_CONTAINER_KEY_GUID
+UNLOADED_VFS_AUDIT: /Users/denisrazuvaev/Library/Containers/com.elementagames.silverpalace.apple/Data/Documents/SilverPalace/PersistentDownloadDir/Paks/Normal-1.0.0.39-001/pakchunk30-artresanimresftohsplit04-iosclient_26_p.pak | Type=PakFileReader | Encrypted=True | HasDirectoryIndex=True | FileCount=0 | KeyGuid=A5F3F6F04B2BF11AFA3540A2BD7EB9FC | Status=NO_AES_MAPPING_FOR_CONTAINER_KEY_GUID
+UNLOADED_VFS_AUDIT: /Users/denisrazuvaev/Library/Containers/com.elementagames.silverpalace.apple/Data/Documents/SilverPalace/PersistentDownloadDir/Paks/Normal-1.0.0.39-001/pakchunk30-artresanimresftohsplit04-iosclient_26_p.utoc | Type=IoStoreReader | Encrypted=True | HasDirectoryIndex=True | FileCount=0 | KeyGuid=A5F3F6F04B2BF11AFA3540A2BD7EB9FC | Status=NO_AES_MAPPING_FOR_CONTAINER_KEY_GUID
+UNLOADED_VFS_AUDIT: /Users/denisrazuvaev/Library/Containers/com.elementagames.silverpalace.apple/Data/Documents/SilverPalace/PersistentDownloadDir/Paks/Normal-1.0.0.40-001/pakchunk30-artresanimresftohsplit04-iosclient_27_p.pak | Type=PakFileReader | Encrypted=True | HasDirectoryIndex=True | FileCount=0 | KeyGuid=8CA513D6447401FAA9001084723C71A9 | Status=NO_AES_MAPPING_FOR_CONTAINER_KEY_GUID
+UNLOADED_VFS_AUDIT: /Users/denisrazuvaev/Library/Containers/com.elementagames.silverpalace.apple/Data/Documents/SilverPalace/PersistentDownloadDir/Paks/Normal-1.0.0.40-001/pakchunk30-artresanimresftohsplit04-iosclient_27_p.utoc | Type=IoStoreReader | Encrypted=True | HasDirectoryIndex=True | FileCount=0 | KeyGuid=8CA513D6447401FAA9001084723C71A9 | Status=NO_AES_MAPPING_FOR_CONTAINER_KEY_GUID
+UNLOADED_VFS_AUDIT: /Users/denisrazuvaev/Library/Containers/com.elementagames.silverpalace.apple/Data/Documents/SilverPalace/PersistentDownloadDir/Paks/Normal-1.0.0.41-001/pakchunk30-artresanimresftohsplit04-iosclient_28_p.pak | Type=PakFileReader | Encrypted=True | HasDirectoryIndex=True | FileCount=0 | KeyGuid=648FD06D41CDBCE92E81A39B21BA3AD6 | Status=NO_AES_MAPPING_FOR_CONTAINER_KEY_GUID
+UNLOADED_VFS_AUDIT: /Users/denisrazuvaev/Library/Containers/com.elementagames.silverpalace.apple/Data/Documents/SilverPalace/PersistentDownloadDir/Paks/Normal-1.0.0.41-001/pakchunk30-artresanimresftohsplit04-iosclient_28_p.utoc | Type=IoStoreReader | Encrypted=True | HasDirectoryIndex=True | FileCount=0 | KeyGuid=648FD06D41CDBCE92E81A39B21BA3AD6 | Status=NO_AES_MAPPING_FOR_CONTAINER_KEY_GUID
+UNLOADED_VFS_AUDIT: /Users/denisrazuvaev/Library/Containers/io.playcover.PlayCover/Applications/com.elementagames.silverpalace.apple.app/cookeddata/silverpalace/content/paks/global.utoc | Type=IoStoreReader | Encrypted=False | HasDirectoryIndex=False | FileCount=0 | KeyGuid=00000000000000000000000000000000 | Status=NO_DIRECTORY_INDEX
+SAFE_ID: 10004501
+ASSET_NAME: DA_Puzzle_10004501
+FILE_STATUS: FOUND_IN_PROVIDER_INDEX
+PACKAGE_MATCHES: 1
+PACKAGE_FILE: SilverPalace/Content/LogicRes/DevelopGame/Puzzles/DA_Puzzle_10004501.uasset
+PACKAGE_SIZE_INDEXED: 6037
+PACKAGE_ENCRYPTED: True
+PACKAGE_SIZE_READ: 6037
+PACKAGE_SHA256: DAD0BB92A00D4371ED2D037A1144FF10ECCE3DB6069BC9AE9F7F37B41C312F7D
+PACKAGE: /Game/LogicRes/DevelopGame/Puzzles/DA_Puzzle_10004501
+EXPORT_COUNT: 1
+IMPORT_COUNT: 8
+EXPORT: "DA_Puzzle_10004501" | class=SPPuzzleContainer
+INSTANCE_ID: 10004501
+LOCATION: (-160.93971, 5.428433E-06, -74.59279)
+ROTATION: MISSING
+ROOT_ROTATION_SOURCE: NOT_SERIALIZED
+CLASS_RUNTIME_TYPE: UScriptClass
+CLASS_DEFAULT_OBJECT_STATUS: SYNTHETIC_CLASS_HAS_NO_CDO_INDEX
+PUZZLE_OBJECTS_COUNT: 1
+PUZZLE_OBJECT_1_ID: 1
+INTERACTING_OBJECT_ID: 1205010
+OBJECT_RELATIVE_LOCATION: (0.0, 0.0, 0.0)
+OBJECT_RELATIVE_ROTATION: (Pitch 0.0, Yaw 0.0, Roll -0.0)
+FINISH_STATE_CONFIG_VALID: true
+FINISH_STATE: 9
+OBJECT_FINISH_RELATIVE_LOCATION: (0.0, 0.0, 0.0)
+OBJECT_FINISH_RELATIVE_ROTATION: (Pitch 0.0, Yaw 0.0, Roll -0.0)
+MAP_ID: ABSENT_IN_DA_PUZZLE_ASSET
+
+SAFE_ID: 10004502
+ASSET_NAME: DA_Puzzle_10004502
+FILE_STATUS: FOUND_IN_PROVIDER_INDEX
+PACKAGE_MATCHES: 1
+PACKAGE_FILE: SilverPalace/Content/LogicRes/DevelopGame/Puzzles/DA_Puzzle_10004502.uasset
+PACKAGE_SIZE_INDEXED: 6517
+PACKAGE_ENCRYPTED: True
+PACKAGE_SIZE_READ: 6517
+PACKAGE_SHA256: F674FE2F13E4470C065C5B4A91720A20FD2E0C1DD8DD2D363B8079357FE4C324
+PACKAGE: /Game/LogicRes/DevelopGame/Puzzles/DA_Puzzle_10004502
+EXPORT_COUNT: 1
+IMPORT_COUNT: 8
+EXPORT: "DA_Puzzle_10004502" | class=SPPuzzleContainer
+INSTANCE_ID: 10004502
+LOCATION: (126384.48, 97310.5, 33165.098)
+ROTATION: MISSING
+ROOT_ROTATION_SOURCE: NOT_SERIALIZED
+CLASS_RUNTIME_TYPE: UScriptClass
+CLASS_DEFAULT_OBJECT_STATUS: SYNTHETIC_CLASS_HAS_NO_CDO_INDEX
+PUZZLE_OBJECTS_COUNT: 1
+PUZZLE_OBJECT_1_ID: 1
+INTERACTING_OBJECT_ID: 1205021
+OBJECT_RELATIVE_LOCATION: (0.0, 0.0, 0.0)
+OBJECT_RELATIVE_ROTATION: (Pitch 0.0, Yaw 0.0, Roll -0.0)
+FINISH_STATE_CONFIG_VALID: true
+FINISH_STATE: 9
+OBJECT_FINISH_RELATIVE_LOCATION: (0.0, 0.0, 0.0)
+OBJECT_FINISH_RELATIVE_ROTATION: (Pitch 0.0, Yaw 0.0, Roll -0.0)
+MAP_ID: ABSENT_IN_DA_PUZZLE_ASSET
+
+SAFE_ID: 11144501
+ASSET_NAME: DA_Puzzle_11144501
+FILE_STATUS: FOUND_IN_PROVIDER_INDEX
+PACKAGE_MATCHES: 1
+PACKAGE_FILE: SilverPalace/Content/LogicRes/DevelopGame/Puzzles/DA_Puzzle_11144501.uasset
+PACKAGE_SIZE_INDEXED: 6077
+PACKAGE_ENCRYPTED: True
+PACKAGE_SIZE_READ: 6077
+PACKAGE_SHA256: 8B62ACBFF658EBCCC839341FDA55A583947F559C206677AE5DA5B13D540A730A
+PACKAGE: /Game/LogicRes/DevelopGame/Puzzles/DA_Puzzle_11144501
+EXPORT_COUNT: 1
+IMPORT_COUNT: 8
+EXPORT: "DA_Puzzle_11144501" | class=SPPuzzleContainer
+INSTANCE_ID: 11144501
+LOCATION: (53711.24, 35713.523, 38016.83)
+ROTATION: (Pitch 0.0, Yaw 166.7578, Roll 0.0)
+ROOT_ROTATION_SOURCE: ASSET_PROPERTY
+CLASS_RUNTIME_TYPE: UScriptClass
+CLASS_DEFAULT_OBJECT_STATUS: SYNTHETIC_CLASS_HAS_NO_CDO_INDEX
+PUZZLE_OBJECTS_COUNT: 1
+PUZZLE_OBJECT_1_ID: 1
+INTERACTING_OBJECT_ID: 1205022
+OBJECT_RELATIVE_LOCATION: (0.0, 0.0, 0.0)
+OBJECT_RELATIVE_ROTATION: (Pitch 0.0, Yaw 0.0, Roll -0.0)
+FINISH_STATE_CONFIG_VALID: true
+FINISH_STATE: 9
+OBJECT_FINISH_RELATIVE_LOCATION: (0.0, 0.0, 0.0)
+OBJECT_FINISH_RELATIVE_ROTATION: (Pitch 0.0, Yaw 0.0, Roll -0.0)
+MAP_ID: ABSENT_IN_DA_PUZZLE_ASSET
+
+SAFE_ID: 11214501
+ASSET_NAME: DA_Puzzle_11214501
+FILE_STATUS: FOUND_IN_PROVIDER_INDEX
+PACKAGE_MATCHES: 1
+PACKAGE_FILE: SilverPalace/Content/LogicRes/DevelopGame/Puzzles/DA_Puzzle_11214501.uasset
+PACKAGE_SIZE_INDEXED: 6037
+PACKAGE_ENCRYPTED: True
+PACKAGE_SIZE_READ: 6037
+PACKAGE_SHA256: 4BBCE1443DD73668BAB1D7836FA3DBAEDB5E47A1AB129090C802DEA04F4923BD
+PACKAGE: /Game/LogicRes/DevelopGame/Puzzles/DA_Puzzle_11214501
+EXPORT_COUNT: 1
+IMPORT_COUNT: 8
+EXPORT: "DA_Puzzle_11214501" | class=SPPuzzleContainer
+INSTANCE_ID: 11214501
+LOCATION: (114195.86, 86830.37, 35113.152)
+ROTATION: MISSING
+ROOT_ROTATION_SOURCE: NOT_SERIALIZED
+CLASS_RUNTIME_TYPE: UScriptClass
+CLASS_DEFAULT_OBJECT_STATUS: SYNTHETIC_CLASS_HAS_NO_CDO_INDEX
+PUZZLE_OBJECTS_COUNT: 1
+PUZZLE_OBJECT_1_ID: 1
+INTERACTING_OBJECT_ID: 1205010
+OBJECT_RELATIVE_LOCATION: (26.22462, 41.294907, -6.0)
+OBJECT_RELATIVE_ROTATION: (Pitch -0.0, Yaw -171.5625, Roll 0.0)
+FINISH_STATE_CONFIG_VALID: true
+FINISH_STATE: 9
+OBJECT_FINISH_RELATIVE_LOCATION: (26.22462, 41.294907, -6.0)
+OBJECT_FINISH_RELATIVE_ROTATION: (Pitch 0.0, Yaw -171.5625, Roll -0.0)
+MAP_ID: ABSENT_IN_DA_PUZZLE_ASSET
+
+SAFE_ID: 11214502
+ASSET_NAME: DA_Puzzle_11214502
+FILE_STATUS: FOUND_IN_PROVIDER_INDEX
+PACKAGE_MATCHES: 1
+PACKAGE_FILE: SilverPalace/Content/LogicRes/DevelopGame/Puzzles/DA_Puzzle_11214502.uasset
+PACKAGE_SIZE_INDEXED: 6126
+PACKAGE_ENCRYPTED: True
+PACKAGE_SIZE_READ: 6126
+PACKAGE_SHA256: 1DE95481E6C5CC68B1D0021147D034364A5CFC87E5161545CF24F4CE07DA7BA1
+PACKAGE: /Game/LogicRes/DevelopGame/Puzzles/DA_Puzzle_11214502
+EXPORT_COUNT: 1
+IMPORT_COUNT: 8
+EXPORT: "DA_Puzzle_11214502" | class=SPPuzzleContainer
+INSTANCE_ID: 11214502
+LOCATION: (127313.57, 89980.836, 33835.703)
+ROTATION: (Pitch 0.0, Yaw 91.71665, Roll 0.0)
+ROOT_ROTATION_SOURCE: ASSET_PROPERTY
+CLASS_RUNTIME_TYPE: UScriptClass
+CLASS_DEFAULT_OBJECT_STATUS: SYNTHETIC_CLASS_HAS_NO_CDO_INDEX
+PUZZLE_OBJECTS_COUNT: 1
+PUZZLE_OBJECT_1_ID: 1
+INTERACTING_OBJECT_ID: 1205010
+OBJECT_RELATIVE_LOCATION: (3.0, -37.0, -8.0)
+OBJECT_RELATIVE_ROTATION: (Pitch 0.0, Yaw 0.0, Roll -0.0)
+FINISH_STATE_CONFIG_VALID: true
+FINISH_STATE: 9
+OBJECT_FINISH_RELATIVE_LOCATION: (0.0, 0.0, 0.0)
+OBJECT_FINISH_RELATIVE_ROTATION: (Pitch 0.0, Yaw 0.0, Roll -0.0)
+MAP_ID: ABSENT_IN_DA_PUZZLE_ASSET
+
+SAFE_ID: 11224501
+ASSET_NAME: DA_Puzzle_11224501
+FILE_STATUS: FOUND_IN_PROVIDER_INDEX
+PACKAGE_MATCHES: 1
+PACKAGE_FILE: SilverPalace/Content/LogicRes/DevelopGame/Puzzles/DA_Puzzle_11224501.uasset
+PACKAGE_SIZE_INDEXED: 6037
+PACKAGE_ENCRYPTED: True
+PACKAGE_SIZE_READ: 6037
+PACKAGE_SHA256: BAA70B7714A1EF6FFC05A64DEA39331F205D44A5C02FCB21303D5347310D4655
+PACKAGE: /Game/LogicRes/DevelopGame/Puzzles/DA_Puzzle_11224501
+EXPORT_COUNT: 1
+IMPORT_COUNT: 8
+EXPORT: "DA_Puzzle_11224501" | class=SPPuzzleContainer
+INSTANCE_ID: 11224501
+LOCATION: (130952.43, 119479.5, 33450.0)
+ROTATION: MISSING
+ROOT_ROTATION_SOURCE: NOT_SERIALIZED
+CLASS_RUNTIME_TYPE: UScriptClass
+CLASS_DEFAULT_OBJECT_STATUS: SYNTHETIC_CLASS_HAS_NO_CDO_INDEX
+PUZZLE_OBJECTS_COUNT: 1
+PUZZLE_OBJECT_1_ID: 1
+INTERACTING_OBJECT_ID: 1205010
+OBJECT_RELATIVE_LOCATION: (-14.118344, -255.7428, 75.0)
+OBJECT_RELATIVE_ROTATION: (Pitch 0.0, Yaw 67.5, Roll -0.0)
+FINISH_STATE_CONFIG_VALID: true
+FINISH_STATE: 9
+OBJECT_FINISH_RELATIVE_LOCATION: (-14.118344, -255.7428, 75.0)
+OBJECT_FINISH_RELATIVE_ROTATION: (Pitch 0.0, Yaw 67.5, Roll -0.0)
+MAP_ID: ABSENT_IN_DA_PUZZLE_ASSET
+
+SAFE_ID: 11234501
+ASSET_NAME: DA_Puzzle_11234501
+FILE_STATUS: FOUND_IN_PROVIDER_INDEX
+PACKAGE_MATCHES: 1
+PACKAGE_FILE: SilverPalace/Content/LogicRes/DevelopGame/Puzzles/DA_Puzzle_11234501.uasset
+PACKAGE_SIZE_INDEXED: 6126
+PACKAGE_ENCRYPTED: True
+PACKAGE_SIZE_READ: 6126
+PACKAGE_SHA256: 4BD375A7043BE6D03301BC79DB361338D2A2ED5FCBF9BA0F58A916F767D54830
+PACKAGE: /Game/LogicRes/DevelopGame/Puzzles/DA_Puzzle_11234501
+EXPORT_COUNT: 1
+IMPORT_COUNT: 8
+EXPORT: "DA_Puzzle_11234501" | class=SPPuzzleContainer
+INSTANCE_ID: 11234501
+LOCATION: (86651.06, 119810.945, 33455.66)
+ROTATION: (Pitch 0.0, Yaw -5.4018145, Roll 0.0)
+ROOT_ROTATION_SOURCE: ASSET_PROPERTY
+CLASS_RUNTIME_TYPE: UScriptClass
+CLASS_DEFAULT_OBJECT_STATUS: SYNTHETIC_CLASS_HAS_NO_CDO_INDEX
+PUZZLE_OBJECTS_COUNT: 1
+PUZZLE_OBJECT_1_ID: 1
+INTERACTING_OBJECT_ID: 1205010
+OBJECT_RELATIVE_LOCATION: (0.0, 0.0, 0.0)
+OBJECT_RELATIVE_ROTATION: (Pitch 0.0, Yaw 0.0, Roll -0.0)
+FINISH_STATE_CONFIG_VALID: true
+FINISH_STATE: 9
+OBJECT_FINISH_RELATIVE_LOCATION: (0.0, 0.0, 0.0)
+OBJECT_FINISH_RELATIVE_ROTATION: (Pitch 0.0, Yaw 0.0, Roll -0.0)
+MAP_ID: ABSENT_IN_DA_PUZZLE_ASSET
+
+SAFE_ID: 11244501
+ASSET_NAME: DA_Puzzle_11244501
+FILE_STATUS: FOUND_IN_PROVIDER_INDEX
+PACKAGE_MATCHES: 1
+PACKAGE_FILE: SilverPalace/Content/LogicRes/DevelopGame/Puzzles/DA_Puzzle_11244501.uasset
+PACKAGE_SIZE_INDEXED: 6126
+PACKAGE_ENCRYPTED: True
+PACKAGE_SIZE_READ: 6126
+PACKAGE_SHA256: ADEA35ABEABBBD9BBA31DF2581F4769D2AFBDE24D0AD568BD7D73F0F4953A0BB
+PACKAGE: /Game/LogicRes/DevelopGame/Puzzles/DA_Puzzle_11244501
+EXPORT_COUNT: 1
+IMPORT_COUNT: 8
+EXPORT: "DA_Puzzle_11244501" | class=SPPuzzleContainer
+INSTANCE_ID: 11244501
+LOCATION: (45046.027, 104018.12, 34038.902)
+ROTATION: (Pitch 0.0, Yaw 152.81183, Roll 0.0)
+ROOT_ROTATION_SOURCE: ASSET_PROPERTY
+CLASS_RUNTIME_TYPE: UScriptClass
+CLASS_DEFAULT_OBJECT_STATUS: SYNTHETIC_CLASS_HAS_NO_CDO_INDEX
+PUZZLE_OBJECTS_COUNT: 1
+PUZZLE_OBJECT_1_ID: 1
+INTERACTING_OBJECT_ID: 1205010
+OBJECT_RELATIVE_LOCATION: (0.0, 0.0, 0.0)
+OBJECT_RELATIVE_ROTATION: (Pitch 0.0, Yaw 90.0, Roll -0.0)
+FINISH_STATE_CONFIG_VALID: true
+FINISH_STATE: 9
+OBJECT_FINISH_RELATIVE_LOCATION: (0.0, 0.0, 0.0)
+OBJECT_FINISH_RELATIVE_ROTATION: (Pitch 0.0, Yaw 90.0, Roll -0.0)
+MAP_ID: ABSENT_IN_DA_PUZZLE_ASSET
+
+SAFE_ID: 11244502
+ASSET_NAME: DA_Puzzle_11244502
+FILE_STATUS: FOUND_IN_PROVIDER_INDEX
+PACKAGE_MATCHES: 1
+PACKAGE_FILE: SilverPalace/Content/LogicRes/DevelopGame/Puzzles/DA_Puzzle_11244502.uasset
+PACKAGE_SIZE_INDEXED: 6037
+PACKAGE_ENCRYPTED: True
+PACKAGE_SIZE_READ: 6037
+PACKAGE_SHA256: A6ACC66492BD42604B6A1115E6B0CA52FA0E15932D9F6014892021EB5743DE4B
+PACKAGE: /Game/LogicRes/DevelopGame/Puzzles/DA_Puzzle_11244502
+EXPORT_COUNT: 1
+IMPORT_COUNT: 8
+EXPORT: "DA_Puzzle_11244502" | class=SPPuzzleContainer
+INSTANCE_ID: 11244502
+LOCATION: (39566.457, 109801.08, 35382.695)
+ROTATION: MISSING
+ROOT_ROTATION_SOURCE: NOT_SERIALIZED
+CLASS_RUNTIME_TYPE: UScriptClass
+CLASS_DEFAULT_OBJECT_STATUS: SYNTHETIC_CLASS_HAS_NO_CDO_INDEX
+PUZZLE_OBJECTS_COUNT: 1
+PUZZLE_OBJECT_1_ID: 1
+INTERACTING_OBJECT_ID: 1205010
+OBJECT_RELATIVE_LOCATION: (-36.868046, 8.587624, -1.0)
+OBJECT_RELATIVE_ROTATION: (Pitch -0.0, Yaw -115.3125, Roll 0.0)
+FINISH_STATE_CONFIG_VALID: true
+FINISH_STATE: 9
+OBJECT_FINISH_RELATIVE_LOCATION: (-36.868046, 8.587624, -1.0)
+OBJECT_FINISH_RELATIVE_ROTATION: (Pitch 0.0, Yaw -115.3125, Roll -0.0)
+MAP_ID: ABSENT_IN_DA_PUZZLE_ASSET
+
+SAFE_ID: 11254501
+ASSET_NAME: DA_Puzzle_11254501
+FILE_STATUS: FOUND_IN_PROVIDER_INDEX
+PACKAGE_MATCHES: 2
+PACKAGE_FILE: SilverPalace/Content/LogicRes/DevelopGame/Puzzles/DA_Puzzle_11254501.uasset
+PACKAGE_SIZE_INDEXED: 6126
+PACKAGE_ENCRYPTED: True
+PACKAGE_SIZE_READ: 6126
+PACKAGE_SHA256: 92A6F921289DF528C64E06B14F68DE2C13862C2F2BE8A5E81B348D9A01D75F35
+PACKAGE_LOAD_ERROR: ParserException: Invalid bool value (112146200)
+FByteArchive Info: ContainerHeader | Pos:1426184 Length:1426208 (100,0% done)
+PACKAGE_LOAD_STACKTRACE:    at CUE4Parse.UE4.IO.Objects.FIoContainerHeaderSoftPackageReferences..ctor(FArchive Ar) in /Users/denisrazuvaev/CUE4Parse/CUE4Parse/UE4/IO/Objects/FIoContainerHeader.cs:line 33 |    at CUE4Parse.UE4.IO.Objects.FIoContainerHeader..ctor(FArchive Ar) in /Users/denisrazuvaev/CUE4Parse/CUE4Parse/UE4/IO/Objects/FIoContainerHeader.cs:line 144 |    at CUE4Parse.UE4.IO.IoStoreReader.ReadContainerHeader() in /Users/denisrazuvaev/CUE4Parse/CUE4Parse/UE4/IO/IoStoreReader.cs:line 636 |    at System.Lazy`1.ViaFactory(LazyThreadSafetyMode mode) |    at System.Lazy`1.ExecutionAndPublication(LazyHelper executionAndPublication, Boolean useDefaultConstructor) |    at System.Lazy`1.CreateValue() |    at CUE4Parse.UE4.IO.IoStoreReader.get_ContainerHeader() in /Users/denisrazuvaev/CUE4Parse/CUE4Parse/UE4/IO/IoStoreReader.cs:line 33 |    at CUE4Parse.FileProvider.AbstractFileProvider.LoadPackage(GameFile file) in /Users/denisrazuvaev/CUE4Parse/CUE4Parse/FileProvider/AbstractFileProvider.cs:line 620 |    at Program.<Main>$(String[] args) in /Users/denisrazuvaev/neznay/archive/source/tools/map_asset_inventory/chest_probe/SafePuzzleAssetDeepAudit_V2.cs:line 372
+PACKAGE_FILE: SilverPalace/Content/LogicRes/DevelopGame/Puzzles/DA_Puzzle_11254501.uasset
+PACKAGE_SIZE_INDEXED: 6037
+PACKAGE_ENCRYPTED: True
+PACKAGE_SIZE_READ: 6037
+PACKAGE_SHA256: 1D7068C4AFE87D759074D7C777D2DBFDF4EE6F4360153AA4674B94EBC088F7E2
+PACKAGE: /Game/LogicRes/DevelopGame/Puzzles/DA_Puzzle_11254501
+EXPORT_COUNT: 1
+IMPORT_COUNT: 8
+EXPORT: "DA_Puzzle_11254501" | class=SPPuzzleContainer
+INSTANCE_ID: 11254501
+LOCATION: (87449.83, 69635.57, 33022.805)
+ROTATION: MISSING
+ROOT_ROTATION_SOURCE: NOT_SERIALIZED
+CLASS_RUNTIME_TYPE: UScriptClass
+CLASS_DEFAULT_OBJECT_STATUS: SYNTHETIC_CLASS_HAS_NO_CDO_INDEX
+PUZZLE_OBJECTS_COUNT: 1
+PUZZLE_OBJECT_1_ID: 1
+INTERACTING_OBJECT_ID: 1205010
+OBJECT_RELATIVE_LOCATION: (52.630333, -43.070267, 0.0)
+OBJECT_RELATIVE_ROTATION: (Pitch 0.0, Yaw 30.9375, Roll -0.0)
+FINISH_STATE_CONFIG_VALID: true
+FINISH_STATE: 9
+OBJECT_FINISH_RELATIVE_LOCATION: (52.630333, -43.070267, 0.0)
+OBJECT_FINISH_RELATIVE_ROTATION: (Pitch 0.0, Yaw 30.9375, Roll -0.0)
+MAP_ID: ABSENT_IN_DA_PUZZLE_ASSET
+
+SAFE_ID: 11264501
+ASSET_NAME: DA_Puzzle_11264501
+FILE_STATUS: FOUND_IN_PROVIDER_INDEX
+PACKAGE_MATCHES: 1
+PACKAGE_FILE: SilverPalace/Content/LogicRes/DevelopGame/Puzzles/DA_Puzzle_11264501.uasset
+PACKAGE_SIZE_INDEXED: 6037
+PACKAGE_ENCRYPTED: True
+PACKAGE_SIZE_READ: 6037
+PACKAGE_SHA256: 38EEB806CF207FAD2DC3B16C513C92D4A4FF648E0D881F25A30DC1511611F9F3
+PACKAGE: /Game/LogicRes/DevelopGame/Puzzles/DA_Puzzle_11264501
+EXPORT_COUNT: 1
+IMPORT_COUNT: 8
+EXPORT: "DA_Puzzle_11264501" | class=SPPuzzleContainer
+INSTANCE_ID: 11264501
+LOCATION: (88367.42, 81765.76, 33695.03)
+ROTATION: MISSING
+ROOT_ROTATION_SOURCE: NOT_SERIALIZED
+CLASS_RUNTIME_TYPE: UScriptClass
+CLASS_DEFAULT_OBJECT_STATUS: SYNTHETIC_CLASS_HAS_NO_CDO_INDEX
+PUZZLE_OBJECTS_COUNT: 1
+PUZZLE_OBJECT_1_ID: 1
+INTERACTING_OBJECT_ID: 1205010
+OBJECT_RELATIVE_LOCATION: (56.942383, -26.728645, -16.52537)
+OBJECT_RELATIVE_ROTATION: (Pitch -0.0, Yaw -64.6875, Roll 0.0)
+FINISH_STATE_CONFIG_VALID: true
+FINISH_STATE: 9
+OBJECT_FINISH_RELATIVE_LOCATION: (56.942383, -26.728645, -16.52537)
+OBJECT_FINISH_RELATIVE_ROTATION: (Pitch 0.0, Yaw -64.6875, Roll -0.0)
+MAP_ID: ABSENT_IN_DA_PUZZLE_ASSET
+
+SAFE_ID: 11264502
+ASSET_NAME: DA_Puzzle_11264502
+FILE_STATUS: FOUND_IN_PROVIDER_INDEX
+PACKAGE_MATCHES: 1
+PACKAGE_FILE: SilverPalace/Content/LogicRes/DevelopGame/Puzzles/DA_Puzzle_11264502.uasset
+PACKAGE_SIZE_INDEXED: 6037
+PACKAGE_ENCRYPTED: True
+PACKAGE_SIZE_READ: 6037
+PACKAGE_SHA256: AB242583E974A81578042F2674EA2313F725388BA5188E4E6C9D310A99F89F6E
+PACKAGE: /Game/LogicRes/DevelopGame/Puzzles/DA_Puzzle_11264502
+EXPORT_COUNT: 1
+IMPORT_COUNT: 8
+EXPORT: "DA_Puzzle_11264502" | class=SPPuzzleContainer
+INSTANCE_ID: 11264502
+LOCATION: (95331.77, 106692.125, 34304.44)
+ROTATION: MISSING
+ROOT_ROTATION_SOURCE: NOT_SERIALIZED
+CLASS_RUNTIME_TYPE: UScriptClass
+CLASS_DEFAULT_OBJECT_STATUS: SYNTHETIC_CLASS_HAS_NO_CDO_INDEX
+PUZZLE_OBJECTS_COUNT: 1
+PUZZLE_OBJECT_1_ID: 1
+INTERACTING_OBJECT_ID: 1205010
+OBJECT_RELATIVE_LOCATION: (-32.436523, 42.350807, 0.0)
+OBJECT_RELATIVE_ROTATION: (Pitch -0.0, Yaw -151.875, Roll 0.0)
+FINISH_STATE_CONFIG_VALID: true
+FINISH_STATE: 9
+OBJECT_FINISH_RELATIVE_LOCATION: (-32.436523, 42.350807, 0.0)
+OBJECT_FINISH_RELATIVE_ROTATION: (Pitch 0.0, Yaw -151.875, Roll -0.0)
+MAP_ID: ABSENT_IN_DA_PUZZLE_ASSET
+
+SAFE_ID: 11424502
+ASSET_NAME: DA_Puzzle_11424502
+FILE_STATUS: FOUND_IN_PROVIDER_INDEX
+PACKAGE_MATCHES: 1
+PACKAGE_FILE: SilverPalace/Content/LogicRes/DevelopGame/Puzzles/DA_Puzzle_11424502.uasset
+PACKAGE_SIZE_INDEXED: 6126
+PACKAGE_ENCRYPTED: True
+PACKAGE_SIZE_READ: 6126
+PACKAGE_SHA256: 31B15EB785B50D4AB4631B7856032DF214A2842F39FB4D59CA53C832B02E92E4
+PACKAGE: /Game/LogicRes/DevelopGame/Puzzles/DA_Puzzle_11424502
+EXPORT_COUNT: 1
+IMPORT_COUNT: 8
+EXPORT: "DA_Puzzle_11424502" | class=SPPuzzleContainer
+INSTANCE_ID: 11424502
+LOCATION: (160431.48, 94927.75, 34739.457)
+ROTATION: (Pitch 0.0, Yaw 104.72561, Roll 0.0)
+ROOT_ROTATION_SOURCE: ASSET_PROPERTY
+CLASS_RUNTIME_TYPE: UScriptClass
+CLASS_DEFAULT_OBJECT_STATUS: SYNTHETIC_CLASS_HAS_NO_CDO_INDEX
+PUZZLE_OBJECTS_COUNT: 1
+PUZZLE_OBJECT_1_ID: 1
+INTERACTING_OBJECT_ID: 1205010
+OBJECT_RELATIVE_LOCATION: (0.0, 0.0, 0.0)
+OBJECT_RELATIVE_ROTATION: (Pitch 0.0, Yaw 0.0, Roll -0.0)
+FINISH_STATE_CONFIG_VALID: true
+FINISH_STATE: 9
+OBJECT_FINISH_RELATIVE_LOCATION: (0.0, 0.0, 0.0)
+OBJECT_FINISH_RELATIVE_ROTATION: (Pitch 0.0, Yaw 0.0, Roll -0.0)
+MAP_ID: ABSENT_IN_DA_PUZZLE_ASSET
+
+SAFE_ID: 11414501
+ASSET_NAME: DA_Puzzle_11414501
+FILE_STATUS: FOUND_IN_PROVIDER_INDEX
+PACKAGE_MATCHES: 1
+PACKAGE_FILE: SilverPalace/Content/LogicRes/DevelopGame/Puzzles/DA_Puzzle_11414501.uasset
+PACKAGE_SIZE_INDEXED: 6126
+PACKAGE_ENCRYPTED: True
+PACKAGE_SIZE_READ: 6126
+PACKAGE_SHA256: 22605A6089FF585D982EAF0037C7881A097C55AF181F6015406A79D87DDA2460
+PACKAGE: /Game/LogicRes/DevelopGame/Puzzles/DA_Puzzle_11414501
+EXPORT_COUNT: 1
+IMPORT_COUNT: 8
+EXPORT: "DA_Puzzle_11414501" | class=SPPuzzleContainer
+INSTANCE_ID: 11414501
+LOCATION: (187043.4, 31403.38, 32033.037)
+ROTATION: (Pitch 0.0, Yaw -171.45868, Roll 0.0)
+ROOT_ROTATION_SOURCE: ASSET_PROPERTY
+CLASS_RUNTIME_TYPE: UScriptClass
+CLASS_DEFAULT_OBJECT_STATUS: SYNTHETIC_CLASS_HAS_NO_CDO_INDEX
+PUZZLE_OBJECTS_COUNT: 1
+PUZZLE_OBJECT_1_ID: 1
+INTERACTING_OBJECT_ID: 1205010
+OBJECT_RELATIVE_LOCATION: (0.0, 0.0, 0.0)
+OBJECT_RELATIVE_ROTATION: (Pitch 0.0, Yaw 0.0, Roll -0.0)
+FINISH_STATE_CONFIG_VALID: true
+FINISH_STATE: 9
+OBJECT_FINISH_RELATIVE_LOCATION: (0.0, 0.0, 0.0)
+OBJECT_FINISH_RELATIVE_ROTATION: (Pitch 0.0, Yaw 0.0, Roll -0.0)
+MAP_ID: ABSENT_IN_DA_PUZZLE_ASSET
+
+SAFE_ID: 11414502
+ASSET_NAME: DA_Puzzle_11414502
+FILE_STATUS: FOUND_IN_PROVIDER_INDEX
+PACKAGE_MATCHES: 1
+PACKAGE_FILE: SilverPalace/Content/LogicRes/DevelopGame/Puzzles/DA_Puzzle_11414502.uasset
+PACKAGE_SIZE_INDEXED: 6126
+PACKAGE_ENCRYPTED: True
+PACKAGE_SIZE_READ: 6126
+PACKAGE_SHA256: 9CDF3C977CDEBD62355D318F9364813815EAC035D067D75CBF48574CDE254DD0
+PACKAGE: /Game/LogicRes/DevelopGame/Puzzles/DA_Puzzle_11414502
+EXPORT_COUNT: 1
+IMPORT_COUNT: 8
+EXPORT: "DA_Puzzle_11414502" | class=SPPuzzleContainer
+INSTANCE_ID: 11414502
+LOCATION: (193940.3, 23983.947, 33275.465)
+ROTATION: (Pitch 0.0, Yaw -134.60535, Roll 0.0)
+ROOT_ROTATION_SOURCE: ASSET_PROPERTY
+CLASS_RUNTIME_TYPE: UScriptClass
+CLASS_DEFAULT_OBJECT_STATUS: SYNTHETIC_CLASS_HAS_NO_CDO_INDEX
+PUZZLE_OBJECTS_COUNT: 1
+PUZZLE_OBJECT_1_ID: 1
+INTERACTING_OBJECT_ID: 1205010
+OBJECT_RELATIVE_LOCATION: (0.0, 0.0, 0.0)
+OBJECT_RELATIVE_ROTATION: (Pitch 0.0, Yaw 0.0, Roll -0.0)
+FINISH_STATE_CONFIG_VALID: true
+FINISH_STATE: 9
+OBJECT_FINISH_RELATIVE_LOCATION: (0.0, 0.0, 0.0)
+OBJECT_FINISH_RELATIVE_ROTATION: (Pitch 0.0, Yaw 0.0, Roll -0.0)
+MAP_ID: ABSENT_IN_DA_PUZZLE_ASSET
+
+SAFE_ID: 11124501
+ASSET_NAME: DA_Puzzle_11124501
+FILE_STATUS: FOUND_IN_PROVIDER_INDEX
+PACKAGE_MATCHES: 1
+PACKAGE_FILE: SilverPalace/Content/LogicRes/DevelopGame/Puzzles/DA_Puzzle_11124501.uasset
+PACKAGE_SIZE_INDEXED: 6126
+PACKAGE_ENCRYPTED: True
+PACKAGE_SIZE_READ: 6126
+PACKAGE_SHA256: 6F0B61962F7C9DE8E2D50F25925C3B68DE1CF7B1D18CFDCE1944BF8D134807B9
+PACKAGE: /Game/LogicRes/DevelopGame/Puzzles/DA_Puzzle_11124501
+EXPORT_COUNT: 1
+IMPORT_COUNT: 8
+EXPORT: "DA_Puzzle_11124501" | class=SPPuzzleContainer
+INSTANCE_ID: 11124501
+LOCATION: (120611.836, 36875.277, 32765.72)
+ROTATION: (Pitch 0.0, Yaw 5.624997, Roll 0.0)
+ROOT_ROTATION_SOURCE: ASSET_PROPERTY
+CLASS_RUNTIME_TYPE: UScriptClass
+CLASS_DEFAULT_OBJECT_STATUS: SYNTHETIC_CLASS_HAS_NO_CDO_INDEX
+PUZZLE_OBJECTS_COUNT: 1
+PUZZLE_OBJECT_1_ID: 1
+INTERACTING_OBJECT_ID: 1205010
+OBJECT_RELATIVE_LOCATION: (0.7251244, 2.1983504E-12, 1.6734703E-10)
+OBJECT_RELATIVE_ROTATION: (Pitch 0.0, Yaw 0.0, Roll -0.0)
+FINISH_STATE_CONFIG_VALID: true
+FINISH_STATE: 9
+OBJECT_FINISH_RELATIVE_LOCATION: (0.0, 0.0, 0.0)
+OBJECT_FINISH_RELATIVE_ROTATION: (Pitch 0.0, Yaw 0.0, Roll -0.0)
+MAP_ID: ABSENT_IN_DA_PUZZLE_ASSET
+
+SAFE_ID: 11144502
+ASSET_NAME: DA_Puzzle_11144502
+FILE_STATUS: NOT_FOUND_IN_PROVIDER_INDEX
+PACKAGE_MATCHES: 0
+MAP_ID: NOT_AVAILABLE_NO_ASSET
+
+SAFE_ID: 11144503
+ASSET_NAME: DA_Puzzle_11144503
+FILE_STATUS: FOUND_IN_PROVIDER_INDEX
+PACKAGE_MATCHES: 1
+PACKAGE_FILE: SilverPalace/Content/LogicRes/DevelopGame/Puzzles/DA_Puzzle_11144503.uasset
+PACKAGE_SIZE_INDEXED: 6126
+PACKAGE_ENCRYPTED: True
+PACKAGE_SIZE_READ: 6126
+PACKAGE_SHA256: A1140E762E9F3205C12E67E1B44938B9BB669088FCD82D1D2DDDA0972FB0B85C
+PACKAGE: /Game/LogicRes/DevelopGame/Puzzles/DA_Puzzle_11144503
+EXPORT_COUNT: 1
+IMPORT_COUNT: 8
+EXPORT: "DA_Puzzle_11144503" | class=SPPuzzleContainer
+INSTANCE_ID: 11144503
+LOCATION: (66081.34, 18129.238, 36096.0)
+ROTATION: (Pitch 0.0, Yaw 75.0, Roll 0.0)
+ROOT_ROTATION_SOURCE: ASSET_PROPERTY
+CLASS_RUNTIME_TYPE: UScriptClass
+CLASS_DEFAULT_OBJECT_STATUS: SYNTHETIC_CLASS_HAS_NO_CDO_INDEX
+PUZZLE_OBJECTS_COUNT: 1
+PUZZLE_OBJECT_1_ID: 1
+INTERACTING_OBJECT_ID: 1205010
+OBJECT_RELATIVE_LOCATION: (0.0, 0.0, 0.0)
+OBJECT_RELATIVE_ROTATION: (Pitch 0.0, Yaw 0.0, Roll -0.0)
+FINISH_STATE_CONFIG_VALID: true
+FINISH_STATE: 9
+OBJECT_FINISH_RELATIVE_LOCATION: (0.0, 0.0, 0.0)
+OBJECT_FINISH_RELATIVE_ROTATION: (Pitch 0.0, Yaw 0.0, Roll -0.0)
+MAP_ID: ABSENT_IN_DA_PUZZLE_ASSET
+
+SAFE_ID: 11114501
+ASSET_NAME: DA_Puzzle_11114501
+FILE_STATUS: FOUND_IN_PROVIDER_INDEX
+PACKAGE_MATCHES: 1
+PACKAGE_FILE: SilverPalace/Content/LogicRes/DevelopGame/Puzzles/DA_Puzzle_11114501.uasset
+PACKAGE_SIZE_INDEXED: 6126
+PACKAGE_ENCRYPTED: True
+PACKAGE_SIZE_READ: 6126
+PACKAGE_SHA256: 2C5AC5FDFCA8F46D5FFB50EC8E4B09D2F895438CAB7DF8B434A1027B44A3DE3B
+PACKAGE: /Game/LogicRes/DevelopGame/Puzzles/DA_Puzzle_11114501
+EXPORT_COUNT: 1
+IMPORT_COUNT: 8
+EXPORT: "DA_Puzzle_11114501" | class=SPPuzzleContainer
+INSTANCE_ID: 11114501
+LOCATION: (119799.11, 16178.053, 32441.996)
+ROTATION: (Pitch 0.0, Yaw -175.0, Roll 0.0)
+ROOT_ROTATION_SOURCE: ASSET_PROPERTY
+CLASS_RUNTIME_TYPE: UScriptClass
+CLASS_DEFAULT_OBJECT_STATUS: SYNTHETIC_CLASS_HAS_NO_CDO_INDEX
+PUZZLE_OBJECTS_COUNT: 1
+PUZZLE_OBJECT_1_ID: 1
+INTERACTING_OBJECT_ID: 1205010
+OBJECT_RELATIVE_LOCATION: (0.0, 0.0, 0.0)
+OBJECT_RELATIVE_ROTATION: (Pitch 0.0, Yaw 0.0, Roll -0.0)
+FINISH_STATE_CONFIG_VALID: true
+FINISH_STATE: 9
+OBJECT_FINISH_RELATIVE_LOCATION: (0.0, 0.0, 0.0)
+OBJECT_FINISH_RELATIVE_ROTATION: (Pitch 0.0, Yaw 0.0, Roll -0.0)
+MAP_ID: ABSENT_IN_DA_PUZZLE_ASSET
+
+SAFE_ID: 11134501
+ASSET_NAME: DA_Puzzle_11134501
+FILE_STATUS: FOUND_IN_PROVIDER_INDEX
+PACKAGE_MATCHES: 1
+PACKAGE_FILE: SilverPalace/Content/LogicRes/DevelopGame/Puzzles/DA_Puzzle_11134501.uasset
+PACKAGE_SIZE_INDEXED: 6126
+PACKAGE_ENCRYPTED: True
+PACKAGE_SIZE_READ: 6126
+PACKAGE_SHA256: 18C3D78437C931593BA8826349D85F886749CDDB7A68F88E37A5BD4EB3859896
+PACKAGE: /Game/LogicRes/DevelopGame/Puzzles/DA_Puzzle_11134501
+EXPORT_COUNT: 1
+IMPORT_COUNT: 8
+EXPORT: "DA_Puzzle_11134501" | class=SPPuzzleContainer
+INSTANCE_ID: 11134501
+LOCATION: (87584.414, 38947.086, 33798.656)
+ROTATION: (Pitch 0.0, Yaw 83.075485, Roll 0.0)
+ROOT_ROTATION_SOURCE: ASSET_PROPERTY
+CLASS_RUNTIME_TYPE: UScriptClass
+CLASS_DEFAULT_OBJECT_STATUS: SYNTHETIC_CLASS_HAS_NO_CDO_INDEX
+PUZZLE_OBJECTS_COUNT: 1
+PUZZLE_OBJECT_1_ID: 1
+INTERACTING_OBJECT_ID: 1205010
+OBJECT_RELATIVE_LOCATION: (0.0, 0.0, 0.0)
+OBJECT_RELATIVE_ROTATION: (Pitch 0.0, Yaw 0.0, Roll -0.0)
+FINISH_STATE_CONFIG_VALID: true
+FINISH_STATE: 9
+OBJECT_FINISH_RELATIVE_LOCATION: (0.0, 0.0, 0.0)
+OBJECT_FINISH_RELATIVE_ROTATION: (Pitch 0.0, Yaw 0.0, Roll -0.0)
+MAP_ID: ABSENT_IN_DA_PUZZLE_ASSET
+
+SAFE_ID: 11134502
+ASSET_NAME: DA_Puzzle_11134502
+FILE_STATUS: FOUND_IN_PROVIDER_INDEX
+PACKAGE_MATCHES: 1
+PACKAGE_FILE: SilverPalace/Content/LogicRes/DevelopGame/Puzzles/DA_Puzzle_11134502.uasset
+PACKAGE_SIZE_INDEXED: 6126
+PACKAGE_ENCRYPTED: True
+PACKAGE_SIZE_READ: 6126
+PACKAGE_SHA256: 5708FA575E51FF80295770FAABBA3B10F0F691350450AC9C6A15B3620597B91B
+PACKAGE: /Game/LogicRes/DevelopGame/Puzzles/DA_Puzzle_11134502
+EXPORT_COUNT: 1
+IMPORT_COUNT: 8
+EXPORT: "DA_Puzzle_11134502" | class=SPPuzzleContainer
+INSTANCE_ID: 11134502
+LOCATION: (100064.13, 47664.594, 33813.656)
+ROTATION: (Pitch 0.0, Yaw 177.39616, Roll 0.0)
+ROOT_ROTATION_SOURCE: ASSET_PROPERTY
+CLASS_RUNTIME_TYPE: UScriptClass
+CLASS_DEFAULT_OBJECT_STATUS: SYNTHETIC_CLASS_HAS_NO_CDO_INDEX
+PUZZLE_OBJECTS_COUNT: 1
+PUZZLE_OBJECT_1_ID: 1
+INTERACTING_OBJECT_ID: 1205010
+OBJECT_RELATIVE_LOCATION: (580.0, 2.3163693E-12, 0.0)
+OBJECT_RELATIVE_ROTATION: (Pitch 0.0, Yaw 0.0, Roll -0.0)
+FINISH_STATE_CONFIG_VALID: true
+FINISH_STATE: 9
+OBJECT_FINISH_RELATIVE_LOCATION: (0.0, 0.0, 0.0)
+OBJECT_FINISH_RELATIVE_ROTATION: (Pitch 0.0, Yaw 0.0, Roll -0.0)
+MAP_ID: ABSENT_IN_DA_PUZZLE_ASSET
+
+SAFE_ID: 11144504
+ASSET_NAME: DA_Puzzle_11144504
+FILE_STATUS: FOUND_IN_PROVIDER_INDEX
+PACKAGE_MATCHES: 1
+PACKAGE_FILE: SilverPalace/Content/LogicRes/DevelopGame/Puzzles/DA_Puzzle_11144504.uasset
+PACKAGE_SIZE_INDEXED: 6126
+PACKAGE_ENCRYPTED: True
+PACKAGE_SIZE_READ: 6126
+PACKAGE_SHA256: 26425B5A4A65FC583C6FEEDAA97371CB6A5A146FF5E2B7456260FB723EDCEC66
+PACKAGE: /Game/LogicRes/DevelopGame/Puzzles/DA_Puzzle_11144504
+EXPORT_COUNT: 1
+IMPORT_COUNT: 8
+EXPORT: "DA_Puzzle_11144504" | class=SPPuzzleContainer
+INSTANCE_ID: 11144504
+LOCATION: (65933.195, 20603.111, 37377.414)
+ROTATION: (Pitch 0.0, Yaw -13.87081, Roll 0.0)
+ROOT_ROTATION_SOURCE: ASSET_PROPERTY
+CLASS_RUNTIME_TYPE: UScriptClass
+CLASS_DEFAULT_OBJECT_STATUS: SYNTHETIC_CLASS_HAS_NO_CDO_INDEX
+PUZZLE_OBJECTS_COUNT: 1
+PUZZLE_OBJECT_1_ID: 1
+INTERACTING_OBJECT_ID: 1205010
+OBJECT_RELATIVE_LOCATION: (0.0, 0.0, 0.0)
+OBJECT_RELATIVE_ROTATION: (Pitch 0.0, Yaw 0.0, Roll -0.0)
+FINISH_STATE_CONFIG_VALID: true
+FINISH_STATE: 9
+OBJECT_FINISH_RELATIVE_LOCATION: (0.0, 0.0, 0.0)
+OBJECT_FINISH_RELATIVE_ROTATION: (Pitch 0.0, Yaw 0.0, Roll -0.0)
+MAP_ID: ABSENT_IN_DA_PUZZLE_ASSET
+
+SAFE_ID: 11424503
+ASSET_NAME: DA_Puzzle_11424503
+FILE_STATUS: FOUND_IN_PROVIDER_INDEX
+PACKAGE_MATCHES: 1
+PACKAGE_FILE: SilverPalace/Content/LogicRes/DevelopGame/Puzzles/DA_Puzzle_11424503.uasset
+PACKAGE_SIZE_INDEXED: 6126
+PACKAGE_ENCRYPTED: True
+PACKAGE_SIZE_READ: 6126
+PACKAGE_SHA256: 65DE07FB143A3039D3A54DF783C4CD654C7FAC99B391D50A5F720EAA4B843468
+PACKAGE: /Game/LogicRes/DevelopGame/Puzzles/DA_Puzzle_11424503
+EXPORT_COUNT: 1
+IMPORT_COUNT: 8
+EXPORT: "DA_Puzzle_11424503" | class=SPPuzzleContainer
+INSTANCE_ID: 11424503
+LOCATION: (139327.34, 83372.05, 33594.16)
+ROTATION: (Pitch 0.0, Yaw -111.395966, Roll 0.0)
+ROOT_ROTATION_SOURCE: ASSET_PROPERTY
+CLASS_RUNTIME_TYPE: UScriptClass
+CLASS_DEFAULT_OBJECT_STATUS: SYNTHETIC_CLASS_HAS_NO_CDO_INDEX
+PUZZLE_OBJECTS_COUNT: 1
+PUZZLE_OBJECT_1_ID: 1
+INTERACTING_OBJECT_ID: 1205010
+OBJECT_RELATIVE_LOCATION: (0.0, 0.0, 0.0)
+OBJECT_RELATIVE_ROTATION: (Pitch 0.0, Yaw 0.0, Roll -0.0)
+FINISH_STATE_CONFIG_VALID: true
+FINISH_STATE: 9
+OBJECT_FINISH_RELATIVE_LOCATION: (0.0, 0.0, 0.0)
+OBJECT_FINISH_RELATIVE_ROTATION: (Pitch 0.0, Yaw 0.0, Roll -0.0)
+MAP_ID: ABSENT_IN_DA_PUZZLE_ASSET
+
+SAFE_ID: 11224502
+ASSET_NAME: DA_Puzzle_11224502
+FILE_STATUS: FOUND_IN_PROVIDER_INDEX
+PACKAGE_MATCHES: 1
+PACKAGE_FILE: SilverPalace/Content/LogicRes/DevelopGame/Puzzles/DA_Puzzle_11224502.uasset
+PACKAGE_SIZE_INDEXED: 6037
+PACKAGE_ENCRYPTED: True
+PACKAGE_SIZE_READ: 6037
+PACKAGE_SHA256: A9EB4703C375C565B91EB6BD63C4333E2F609C67A7E5F1DCC186A7E766793500
+PACKAGE: /Game/LogicRes/DevelopGame/Puzzles/DA_Puzzle_11224502
+EXPORT_COUNT: 1
+IMPORT_COUNT: 8
+EXPORT: "DA_Puzzle_11224502" | class=SPPuzzleContainer
+INSTANCE_ID: 11224502
+LOCATION: (120782.66, 118999.85, 34150.395)
+ROTATION: MISSING
+ROOT_ROTATION_SOURCE: NOT_SERIALIZED
+CLASS_RUNTIME_TYPE: UScriptClass
+CLASS_DEFAULT_OBJECT_STATUS: SYNTHETIC_CLASS_HAS_NO_CDO_INDEX
+PUZZLE_OBJECTS_COUNT: 1
+PUZZLE_OBJECT_1_ID: 1
+INTERACTING_OBJECT_ID: 1205010
+OBJECT_RELATIVE_LOCATION: (487.75467, -774.6507, -60.0)
+OBJECT_RELATIVE_ROTATION: (Pitch 0.0, Yaw 95.625, Roll 0.0)
+FINISH_STATE_CONFIG_VALID: true
+FINISH_STATE: 9
+OBJECT_FINISH_RELATIVE_LOCATION: (487.75467, -774.6507, -60.0)
+OBJECT_FINISH_RELATIVE_ROTATION: (Pitch 0.0, Yaw 95.625, Roll 0.0)
+MAP_ID: ABSENT_IN_DA_PUZZLE_ASSET
+
+SAFE_ID: 11414503
+ASSET_NAME: DA_Puzzle_11414503
+FILE_STATUS: FOUND_IN_PROVIDER_INDEX
+PACKAGE_MATCHES: 1
+PACKAGE_FILE: SilverPalace/Content/LogicRes/DevelopGame/Puzzles/DA_Puzzle_11414503.uasset
+PACKAGE_SIZE_INDEXED: 6126
+PACKAGE_ENCRYPTED: True
+PACKAGE_SIZE_READ: 6126
+PACKAGE_SHA256: B74305BE822ACDD703CA5BC0F431AEDE7817777DD9307FCC7C50C1F246995038
+PACKAGE: /Game/LogicRes/DevelopGame/Puzzles/DA_Puzzle_11414503
+EXPORT_COUNT: 1
+IMPORT_COUNT: 8
+EXPORT: "DA_Puzzle_11414503" | class=SPPuzzleContainer
+INSTANCE_ID: 11414503
+LOCATION: (177944.11, 65837.47, 34322.82)
+ROTATION: (Pitch 0.0, Yaw 180.0, Roll 0.0)
+ROOT_ROTATION_SOURCE: ASSET_PROPERTY
+CLASS_RUNTIME_TYPE: UScriptClass
+CLASS_DEFAULT_OBJECT_STATUS: SYNTHETIC_CLASS_HAS_NO_CDO_INDEX
+PUZZLE_OBJECTS_COUNT: 1
+PUZZLE_OBJECT_1_ID: 1
+INTERACTING_OBJECT_ID: 1205010
+OBJECT_RELATIVE_LOCATION: (0.0, 0.0, 0.0)
+OBJECT_RELATIVE_ROTATION: (Pitch 0.0, Yaw 0.0, Roll -0.0)
+FINISH_STATE_CONFIG_VALID: false
+FINISH_STATE: 0
+OBJECT_FINISH_RELATIVE_LOCATION: (0.0, 0.0, 0.0)
+OBJECT_FINISH_RELATIVE_ROTATION: (Pitch 0.0, Yaw 0.0, Roll 0.0)
+MAP_ID: ABSENT_IN_DA_PUZZLE_ASSET
+
+SAFE_ID: 11414504
+ASSET_NAME: DA_Puzzle_11414504
+FILE_STATUS: FOUND_IN_PROVIDER_INDEX
+PACKAGE_MATCHES: 1
+PACKAGE_FILE: SilverPalace/Content/LogicRes/DevelopGame/Puzzles/DA_Puzzle_11414504.uasset
+PACKAGE_SIZE_INDEXED: 6126
+PACKAGE_ENCRYPTED: True
+PACKAGE_SIZE_READ: 6126
+PACKAGE_SHA256: 15F83B36135F17C29347746488E8F4A62C4E7FF5EE4A4855C56616C1037A8230
+PACKAGE: /Game/LogicRes/DevelopGame/Puzzles/DA_Puzzle_11414504
+EXPORT_COUNT: 1
+IMPORT_COUNT: 8
+EXPORT: "DA_Puzzle_11414504" | class=SPPuzzleContainer
+INSTANCE_ID: 11414504
+LOCATION: (189607.6, 60485.023, 33609.316)
+ROTATION: (Pitch 0.0, Yaw 120.18876, Roll 0.0)
+ROOT_ROTATION_SOURCE: ASSET_PROPERTY
+CLASS_RUNTIME_TYPE: UScriptClass
+CLASS_DEFAULT_OBJECT_STATUS: SYNTHETIC_CLASS_HAS_NO_CDO_INDEX
+PUZZLE_OBJECTS_COUNT: 1
+PUZZLE_OBJECT_1_ID: 1
+INTERACTING_OBJECT_ID: 1205010
+OBJECT_RELATIVE_LOCATION: (0.0, 0.0, 0.0)
+OBJECT_RELATIVE_ROTATION: (Pitch 0.0, Yaw 0.0, Roll -0.0)
+FINISH_STATE_CONFIG_VALID: true
+FINISH_STATE: 9
+OBJECT_FINISH_RELATIVE_LOCATION: (0.0, 0.0, 0.0)
+OBJECT_FINISH_RELATIVE_ROTATION: (Pitch 0.0, Yaw 0.0, Roll -0.0)
+MAP_ID: ABSENT_IN_DA_PUZZLE_ASSET
+
+SAFE_ID: 11424501
+ASSET_NAME: DA_Puzzle_11424501
+FILE_STATUS: FOUND_IN_PROVIDER_INDEX
+PACKAGE_MATCHES: 1
+PACKAGE_FILE: SilverPalace/Content/LogicRes/DevelopGame/Puzzles/DA_Puzzle_11424501.uasset
+PACKAGE_SIZE_INDEXED: 6126
+PACKAGE_ENCRYPTED: True
+PACKAGE_SIZE_READ: 6126
+PACKAGE_SHA256: FB39BAAEF4F673339CF04A0F2FAB8991477A8403068A8AF1249394772492D705
+PACKAGE: /Game/LogicRes/DevelopGame/Puzzles/DA_Puzzle_11424501
+EXPORT_COUNT: 1
+IMPORT_COUNT: 8
+EXPORT: "DA_Puzzle_11424501" | class=SPPuzzleContainer
+INSTANCE_ID: 11424501
+LOCATION: (144571.55, 110420.8, 35336.65)
+ROTATION: (Pitch 0.0, Yaw -40.035297, Roll 0.0)
+ROOT_ROTATION_SOURCE: ASSET_PROPERTY
+CLASS_RUNTIME_TYPE: UScriptClass
+CLASS_DEFAULT_OBJECT_STATUS: SYNTHETIC_CLASS_HAS_NO_CDO_INDEX
+PUZZLE_OBJECTS_COUNT: 1
+PUZZLE_OBJECT_1_ID: 1
+INTERACTING_OBJECT_ID: 1205010
+OBJECT_RELATIVE_LOCATION: (0.0, 0.0, 0.0)
+OBJECT_RELATIVE_ROTATION: (Pitch 0.0, Yaw 0.0, Roll -0.0)
+FINISH_STATE_CONFIG_VALID: true
+FINISH_STATE: 9
+OBJECT_FINISH_RELATIVE_LOCATION: (0.0, 0.0, 0.0)
+OBJECT_FINISH_RELATIVE_ROTATION: (Pitch 0.0, Yaw 0.0, Roll -0.0)
+MAP_ID: ABSENT_IN_DA_PUZZLE_ASSET
+
+SAFE_ID: 11144505
+ASSET_NAME: DA_Puzzle_11144505
+FILE_STATUS: FOUND_IN_PROVIDER_INDEX
+PACKAGE_MATCHES: 1
+PACKAGE_FILE: SilverPalace/Content/LogicRes/DevelopGame/Puzzles/DA_Puzzle_11144505.uasset
+PACKAGE_SIZE_INDEXED: 6126
+PACKAGE_ENCRYPTED: True
+PACKAGE_SIZE_READ: 6126
+PACKAGE_SHA256: B02EB0E2A8751646FDCF45BAACEB352171EFF13E31DB91082C80916E081B0EA6
+PACKAGE: /Game/LogicRes/DevelopGame/Puzzles/DA_Puzzle_11144505
+EXPORT_COUNT: 1
+IMPORT_COUNT: 8
+EXPORT: "DA_Puzzle_11144505" | class=SPPuzzleContainer
+INSTANCE_ID: 11144505
+LOCATION: (58298.742, 45820.336, 38075.016)
+ROTATION: (Pitch 0.0, Yaw -20.0, Roll 0.0)
+ROOT_ROTATION_SOURCE: ASSET_PROPERTY
+CLASS_RUNTIME_TYPE: UScriptClass
+CLASS_DEFAULT_OBJECT_STATUS: SYNTHETIC_CLASS_HAS_NO_CDO_INDEX
+PUZZLE_OBJECTS_COUNT: 1
+PUZZLE_OBJECT_1_ID: 1
+INTERACTING_OBJECT_ID: 1205010
+OBJECT_RELATIVE_LOCATION: (452.71622, 172.71936, 0.0)
+OBJECT_RELATIVE_ROTATION: (Pitch 0.0, Yaw 70.0, Roll -0.0)
+FINISH_STATE_CONFIG_VALID: true
+FINISH_STATE: 9
+OBJECT_FINISH_RELATIVE_LOCATION: (452.71622, 172.71936, 0.0)
+OBJECT_FINISH_RELATIVE_ROTATION: (Pitch 0.0, Yaw 70.0, Roll -0.0)
+MAP_ID: ABSENT_IN_DA_PUZZLE_ASSET
+
+SAFE_ID: 11264503
+ASSET_NAME: DA_Puzzle_11264503
+FILE_STATUS: FOUND_IN_PROVIDER_INDEX
+PACKAGE_MATCHES: 1
+PACKAGE_FILE: SilverPalace/Content/LogicRes/DevelopGame/Puzzles/DA_Puzzle_11264503.uasset
+PACKAGE_SIZE_INDEXED: 6126
+PACKAGE_ENCRYPTED: True
+PACKAGE_SIZE_READ: 6126
+PACKAGE_SHA256: 131B04E893052D9A49280CDB05EC53FFAA44EA2B636F05ACB0BF64BE18A4E54B
+PACKAGE: /Game/LogicRes/DevelopGame/Puzzles/DA_Puzzle_11264503
+EXPORT_COUNT: 1
+IMPORT_COUNT: 8
+EXPORT: "DA_Puzzle_11264503" | class=SPPuzzleContainer
+INSTANCE_ID: 11264503
+LOCATION: (72790.8, 113865.89, 34144.16)
+ROTATION: (Pitch 0.0, Yaw 180.0, Roll 0.0)
+ROOT_ROTATION_SOURCE: ASSET_PROPERTY
+CLASS_RUNTIME_TYPE: UScriptClass
+CLASS_DEFAULT_OBJECT_STATUS: SYNTHETIC_CLASS_HAS_NO_CDO_INDEX
+PUZZLE_OBJECTS_COUNT: 1
+PUZZLE_OBJECT_1_ID: 1
+INTERACTING_OBJECT_ID: 1205010
+OBJECT_RELATIVE_LOCATION: (0.0, 0.0, 0.0)
+OBJECT_RELATIVE_ROTATION: (Pitch 0.0, Yaw 0.0, Roll -0.0)
+FINISH_STATE_CONFIG_VALID: true
+FINISH_STATE: 9
+OBJECT_FINISH_RELATIVE_LOCATION: (0.0, 0.0, 0.0)
+OBJECT_FINISH_RELATIVE_ROTATION: (Pitch 0.0, Yaw 0.0, Roll -0.0)
+MAP_ID: ABSENT_IN_DA_PUZZLE_ASSET
+
+SAFE_ID: 11264504
+ASSET_NAME: DA_Puzzle_11264504
+FILE_STATUS: FOUND_IN_PROVIDER_INDEX
+PACKAGE_MATCHES: 1
+PACKAGE_FILE: SilverPalace/Content/LogicRes/DevelopGame/Puzzles/DA_Puzzle_11264504.uasset
+PACKAGE_SIZE_INDEXED: 6126
+PACKAGE_ENCRYPTED: True
+PACKAGE_SIZE_READ: 6126
+PACKAGE_SHA256: 66BA552607EA98978FACDD451B5044BC845C787CAEF105CAB3A117CFAE7A7F08
+PACKAGE: /Game/LogicRes/DevelopGame/Puzzles/DA_Puzzle_11264504
+EXPORT_COUNT: 1
+IMPORT_COUNT: 8
+EXPORT: "DA_Puzzle_11264504" | class=SPPuzzleContainer
+INSTANCE_ID: 11264504
+LOCATION: (63651.574, 98103.805, 36336.355)
+ROTATION: (Pitch 0.0, Yaw 165.0576, Roll 0.0)
+ROOT_ROTATION_SOURCE: ASSET_PROPERTY
+CLASS_RUNTIME_TYPE: UScriptClass
+CLASS_DEFAULT_OBJECT_STATUS: SYNTHETIC_CLASS_HAS_NO_CDO_INDEX
+PUZZLE_OBJECTS_COUNT: 1
+PUZZLE_OBJECT_1_ID: 1
+INTERACTING_OBJECT_ID: 1205010
+OBJECT_RELATIVE_LOCATION: (0.0, 0.0, 0.0)
+OBJECT_RELATIVE_ROTATION: (Pitch 0.0, Yaw 0.0, Roll -0.0)
+FINISH_STATE_CONFIG_VALID: true
+FINISH_STATE: 9
+OBJECT_FINISH_RELATIVE_LOCATION: (0.0, 0.0, 0.0)
+OBJECT_FINISH_RELATIVE_ROTATION: (Pitch 0.0, Yaw 0.0, Roll -0.0)
+MAP_ID: ABSENT_IN_DA_PUZZLE_ASSET
+CONTROL_COORDINATE_CHECK: PASS
+
+SAFE_ID: 61234501
+ASSET_NAME: DA_Puzzle_61234501
+FILE_STATUS: FOUND_IN_PROVIDER_INDEX
+PACKAGE_MATCHES: 1
+PACKAGE_FILE: SilverPalace/Content/LogicRes/DevelopGame/Puzzles/DA_Puzzle_61234501.uasset
+PACKAGE_SIZE_INDEXED: 6126
+PACKAGE_ENCRYPTED: True
+PACKAGE_SIZE_READ: 6126
+PACKAGE_SHA256: 5B777615C4DE93D3EFAC3BB4BB4E678506E7C378D4B2BC97E06653A105B6DA46
+PACKAGE: /Game/LogicRes/DevelopGame/Puzzles/DA_Puzzle_61234501
+EXPORT_COUNT: 1
+IMPORT_COUNT: 8
+EXPORT: "DA_Puzzle_61234501" | class=SPPuzzleContainer
+INSTANCE_ID: 61234501
+LOCATION: (80305.98, 121806.625, 30029.936)
+ROTATION: (Pitch 0.0, Yaw -180.0, Roll 0.0)
+ROOT_ROTATION_SOURCE: ASSET_PROPERTY
+CLASS_RUNTIME_TYPE: UScriptClass
+CLASS_DEFAULT_OBJECT_STATUS: SYNTHETIC_CLASS_HAS_NO_CDO_INDEX
+PUZZLE_OBJECTS_COUNT: 1
+PUZZLE_OBJECT_1_ID: 1
+INTERACTING_OBJECT_ID: 1205010
+OBJECT_RELATIVE_LOCATION: (73.69657, 10.673774, 0.0)
+OBJECT_RELATIVE_ROTATION: (Pitch 0.0, Yaw 90.0, Roll -0.0)
+FINISH_STATE_CONFIG_VALID: true
+FINISH_STATE: 9
+OBJECT_FINISH_RELATIVE_LOCATION: (73.69657, 10.673774, 0.0)
+OBJECT_FINISH_RELATIVE_ROTATION: (Pitch 0.0, Yaw 90.0, Roll -0.0)
+MAP_ID: ABSENT_IN_DA_PUZZLE_ASSET
+
+SAFE_ID: 61134501
+ASSET_NAME: DA_Puzzle_61134501
+FILE_STATUS: FOUND_IN_PROVIDER_INDEX
+PACKAGE_MATCHES: 1
+PACKAGE_FILE: SilverPalace/Content/LogicRes/DevelopGame/Puzzles/DA_Puzzle_61134501.uasset
+PACKAGE_SIZE_INDEXED: 6037
+PACKAGE_ENCRYPTED: True
+PACKAGE_SIZE_READ: 6037
+PACKAGE_SHA256: 99156F12BC5E6B017FB96C97D66534E620C16026CED4E50E4F12ABF5BBD86D4F
+PACKAGE: /Game/LogicRes/DevelopGame/Puzzles/DA_Puzzle_61134501
+EXPORT_COUNT: 1
+IMPORT_COUNT: 8
+EXPORT: "DA_Puzzle_61134501" | class=SPPuzzleContainer
+INSTANCE_ID: 61134501
+LOCATION: (102793.29, 94988.74, 26876.56)
+ROTATION: MISSING
+ROOT_ROTATION_SOURCE: NOT_SERIALIZED
+CLASS_RUNTIME_TYPE: UScriptClass
+CLASS_DEFAULT_OBJECT_STATUS: SYNTHETIC_CLASS_HAS_NO_CDO_INDEX
+PUZZLE_OBJECTS_COUNT: 1
+PUZZLE_OBJECT_1_ID: 1
+INTERACTING_OBJECT_ID: 1205010
+OBJECT_RELATIVE_LOCATION: (-17.607418, -89.781006, -426.3889)
+OBJECT_RELATIVE_ROTATION: (Pitch 0.0, Yaw 70.3125, Roll -0.0)
+FINISH_STATE_CONFIG_VALID: true
+FINISH_STATE: 9
+OBJECT_FINISH_RELATIVE_LOCATION: (-17.607418, -89.781, 0.0)
+OBJECT_FINISH_RELATIVE_ROTATION: (Pitch 0.0, Yaw 70.3125, Roll -0.0)
+MAP_ID: ABSENT_IN_DA_PUZZLE_ASSET
+
+SAFE_ID: 61134502
+ASSET_NAME: DA_Puzzle_61134502
+FILE_STATUS: FOUND_IN_PROVIDER_INDEX
+PACKAGE_MATCHES: 1
+PACKAGE_FILE: SilverPalace/Content/LogicRes/DevelopGame/Puzzles/DA_Puzzle_61134502.uasset
+PACKAGE_SIZE_INDEXED: 6037
+PACKAGE_ENCRYPTED: True
+PACKAGE_SIZE_READ: 6037
+PACKAGE_SHA256: 200F24D84598D8CC181483D47A1A0786A9C96887E1BDD0F0A2A7AFDD2A8FDA56
+PACKAGE: /Game/LogicRes/DevelopGame/Puzzles/DA_Puzzle_61134502
+EXPORT_COUNT: 1
+IMPORT_COUNT: 8
+EXPORT: "DA_Puzzle_61134502" | class=SPPuzzleContainer
+INSTANCE_ID: 61134502
+LOCATION: (90142.1, 97253.6, 26894.031)
+ROTATION: MISSING
+ROOT_ROTATION_SOURCE: NOT_SERIALIZED
+CLASS_RUNTIME_TYPE: UScriptClass
+CLASS_DEFAULT_OBJECT_STATUS: SYNTHETIC_CLASS_HAS_NO_CDO_INDEX
+PUZZLE_OBJECTS_COUNT: 1
+PUZZLE_OBJECT_1_ID: 1
+INTERACTING_OBJECT_ID: 1205010
+OBJECT_RELATIVE_LOCATION: (103.986145, 100.21236, -22.694454)
+OBJECT_RELATIVE_ROTATION: (Pitch -0.0, Yaw -90.0, Roll 0.0)
+FINISH_STATE_CONFIG_VALID: true
+FINISH_STATE: 9
+OBJECT_FINISH_RELATIVE_LOCATION: (103.986145, 100.21236, -22.694454)
+OBJECT_FINISH_RELATIVE_ROTATION: (Pitch -0.0, Yaw -90.0, Roll 0.0)
+MAP_ID: ABSENT_IN_DA_PUZZLE_ASSET
+
+SAFE_ID: 61134503
+ASSET_NAME: DA_Puzzle_61134503
+FILE_STATUS: FOUND_IN_PROVIDER_INDEX
+PACKAGE_MATCHES: 1
+PACKAGE_FILE: SilverPalace/Content/LogicRes/DevelopGame/Puzzles/DA_Puzzle_61134503.uasset
+PACKAGE_SIZE_INDEXED: 6037
+PACKAGE_ENCRYPTED: True
+PACKAGE_SIZE_READ: 6037
+PACKAGE_SHA256: 858F785F293F229EE65CB6981487DD0F9759B3BE02A67E1C1E1B328DDEDCDF58
+PACKAGE: /Game/LogicRes/DevelopGame/Puzzles/DA_Puzzle_61134503
+EXPORT_COUNT: 1
+IMPORT_COUNT: 8
+EXPORT: "DA_Puzzle_61134503" | class=SPPuzzleContainer
+INSTANCE_ID: 61134503
+LOCATION: (97927.65, 100319.73, 25493.795)
+ROTATION: MISSING
+ROOT_ROTATION_SOURCE: NOT_SERIALIZED
+CLASS_RUNTIME_TYPE: UScriptClass
+CLASS_DEFAULT_OBJECT_STATUS: SYNTHETIC_CLASS_HAS_NO_CDO_INDEX
+PUZZLE_OBJECTS_COUNT: 1
+PUZZLE_OBJECT_1_ID: 1
+INTERACTING_OBJECT_ID: 1205010
+OBJECT_RELATIVE_LOCATION: (-45.027153, 33.951027, -15.609092)
+OBJECT_RELATIVE_ROTATION: (Pitch 0.0, Yaw 0.0, Roll -0.0)
+FINISH_STATE_CONFIG_VALID: true
+FINISH_STATE: 9
+OBJECT_FINISH_RELATIVE_LOCATION: (-45.027153, 33.951027, -15.609092)
+OBJECT_FINISH_RELATIVE_ROTATION: (Pitch 0.0, Yaw 0.0, Roll -0.0)
+MAP_ID: ABSENT_IN_DA_PUZZLE_ASSET
+
+SAFE_ID: 11424504
+ASSET_NAME: DA_Puzzle_11424504
+FILE_STATUS: FOUND_IN_PROVIDER_INDEX
+PACKAGE_MATCHES: 1
+PACKAGE_FILE: SilverPalace/Content/LogicRes/DevelopGame/Puzzles/DA_Puzzle_11424504.uasset
+PACKAGE_SIZE_INDEXED: 5988
+PACKAGE_ENCRYPTED: True
+PACKAGE_SIZE_READ: 5988
+PACKAGE_SHA256: 89D4DEBA8D8434EA78DDFA08FD8FD70A7F6CBC77421D067B0CEB7102C43F48B6
+PACKAGE: /Game/LogicRes/DevelopGame/Puzzles/DA_Puzzle_11424504
+EXPORT_COUNT: 1
+IMPORT_COUNT: 8
+EXPORT: "DA_Puzzle_11424504" | class=SPPuzzleContainer
+INSTANCE_ID: 11424504
+LOCATION: (139022.1, 85339.17, 28898.52)
+ROTATION: MISSING
+ROOT_ROTATION_SOURCE: NOT_SERIALIZED
+CLASS_RUNTIME_TYPE: UScriptClass
+CLASS_DEFAULT_OBJECT_STATUS: SYNTHETIC_CLASS_HAS_NO_CDO_INDEX
+PUZZLE_OBJECTS_COUNT: 1
+PUZZLE_OBJECT_1_ID: 1
+INTERACTING_OBJECT_ID: 1205010
+OBJECT_RELATIVE_LOCATION: (0.0, 0.0, 0.0)
+OBJECT_RELATIVE_ROTATION: (Pitch 0.0, Yaw 0.0, Roll -0.0)
+FINISH_STATE_CONFIG_VALID: true
+FINISH_STATE: 9
+OBJECT_FINISH_RELATIVE_LOCATION: (0.0, 0.0, 0.0)
+OBJECT_FINISH_RELATIVE_ROTATION: (Pitch 0.0, Yaw 0.0, Roll -0.0)
+MAP_ID: ABSENT_IN_DA_PUZZLE_ASSET
+
+SAFE_ID: 11140455
+ASSET_NAME: DA_Puzzle_11140455
+FILE_STATUS: FOUND_IN_PROVIDER_INDEX
+PACKAGE_MATCHES: 1
+PACKAGE_FILE: SilverPalace/Content/LogicRes/DevelopGame/Puzzles/DA_Puzzle_11140455.uasset
+PACKAGE_SIZE_INDEXED: 6126
+PACKAGE_ENCRYPTED: True
+PACKAGE_SIZE_READ: 6126
+PACKAGE_SHA256: 8C7A3B5A6C22CB3FE34792803D707850E398B70D883461C5D22EF07942BB4615
+PACKAGE: /Game/LogicRes/DevelopGame/Puzzles/DA_Puzzle_11140455
+EXPORT_COUNT: 1
+IMPORT_COUNT: 8
+EXPORT: "DA_Puzzle_11140455" | class=SPPuzzleContainer
+INSTANCE_ID: 11140455
+LOCATION: (58511.57, 50530.586, 36867.31)
+ROTATION: (Pitch 0.0, Yaw 50.0, Roll 0.0)
+ROOT_ROTATION_SOURCE: ASSET_PROPERTY
+CLASS_RUNTIME_TYPE: UScriptClass
+CLASS_DEFAULT_OBJECT_STATUS: SYNTHETIC_CLASS_HAS_NO_CDO_INDEX
+PUZZLE_OBJECTS_COUNT: 1
+PUZZLE_OBJECT_1_ID: 1
+INTERACTING_OBJECT_ID: 1205010
+OBJECT_RELATIVE_LOCATION: (0.0, 0.0, 0.0)
+OBJECT_RELATIVE_ROTATION: (Pitch 0.0, Yaw 0.0, Roll -0.0)
+FINISH_STATE_CONFIG_VALID: true
+FINISH_STATE: 9
+OBJECT_FINISH_RELATIVE_LOCATION: (0.0, 0.0, 0.0)
+OBJECT_FINISH_RELATIVE_ROTATION: (Pitch 0.0, Yaw 0.0, Roll -0.0)
+MAP_ID: ABSENT_IN_DA_PUZZLE_ASSET
+
+SAFE_ID: 11234508
+ASSET_NAME: DA_Puzzle_11234508
+FILE_STATUS: FOUND_IN_PROVIDER_INDEX
+PACKAGE_MATCHES: 1
+PACKAGE_FILE: SilverPalace/Content/LogicRes/DevelopGame/Puzzles/DA_Puzzle_11234508.uasset
+PACKAGE_SIZE_INDEXED: 6126
+PACKAGE_ENCRYPTED: True
+PACKAGE_SIZE_READ: 6126
+PACKAGE_SHA256: 26A8E4BAE2F2F40B332D05D43B5632F0F3CD1D8ACD160204F80C7555BB7BAA8F
+PACKAGE: /Game/LogicRes/DevelopGame/Puzzles/DA_Puzzle_11234508
+EXPORT_COUNT: 1
+IMPORT_COUNT: 8
+EXPORT: "DA_Puzzle_11234508" | class=SPPuzzleContainer
+INSTANCE_ID: 11234508
+LOCATION: (76490.67, 119427.4, 34940.094)
+ROTATION: (Pitch 0.0, Yaw -172.11603, Roll 0.0)
+ROOT_ROTATION_SOURCE: ASSET_PROPERTY
+CLASS_RUNTIME_TYPE: UScriptClass
+CLASS_DEFAULT_OBJECT_STATUS: SYNTHETIC_CLASS_HAS_NO_CDO_INDEX
+PUZZLE_OBJECTS_COUNT: 1
+PUZZLE_OBJECT_1_ID: 1
+INTERACTING_OBJECT_ID: 1205010
+OBJECT_RELATIVE_LOCATION: (26.22462, 41.294907, -6.0)
+OBJECT_RELATIVE_ROTATION: (Pitch -0.0, Yaw -171.5625, Roll 0.0)
+FINISH_STATE_CONFIG_VALID: true
+FINISH_STATE: 9
+OBJECT_FINISH_RELATIVE_LOCATION: (26.22462, 41.294907, -6.0)
+OBJECT_FINISH_RELATIVE_ROTATION: (Pitch 0.0, Yaw -171.5625, Roll -0.0)
+MAP_ID: ABSENT_IN_DA_PUZZLE_ASSET
+
+SAFE_ID: 40112598
+ASSET_NAME: DA_Puzzle_40112598
+FILE_STATUS: FOUND_IN_PROVIDER_INDEX
+PACKAGE_MATCHES: 2
+PACKAGE_FILE: SilverPalace/Content/LogicRes/DevelopGame/Puzzles/DA_Puzzle_40112598.uasset
+PACKAGE_SIZE_INDEXED: 6077
+PACKAGE_ENCRYPTED: True
+PACKAGE_SIZE_READ: 6077
+PACKAGE_SHA256: 01D9451A287956602AE80A830C201CACA84B64AB40A9FA30DC6759BE70024446
+PACKAGE_LOAD_ERROR: ParserException: Invalid bool value (112146200)
+FByteArchive Info: ContainerHeader | Pos:1426072 Length:1426120 (100,0% done)
+PACKAGE_LOAD_STACKTRACE:    at CUE4Parse.UE4.IO.Objects.FIoContainerHeaderSoftPackageReferences..ctor(FArchive Ar) in /Users/denisrazuvaev/CUE4Parse/CUE4Parse/UE4/IO/Objects/FIoContainerHeader.cs:line 33 |    at CUE4Parse.UE4.IO.Objects.FIoContainerHeader..ctor(FArchive Ar) in /Users/denisrazuvaev/CUE4Parse/CUE4Parse/UE4/IO/Objects/FIoContainerHeader.cs:line 144 |    at CUE4Parse.UE4.IO.IoStoreReader.ReadContainerHeader() in /Users/denisrazuvaev/CUE4Parse/CUE4Parse/UE4/IO/IoStoreReader.cs:line 636 |    at System.Lazy`1.ViaFactory(LazyThreadSafetyMode mode) |    at System.Lazy`1.ExecutionAndPublication(LazyHelper executionAndPublication, Boolean useDefaultConstructor) |    at System.Lazy`1.CreateValue() |    at CUE4Parse.UE4.IO.IoStoreReader.get_ContainerHeader() in /Users/denisrazuvaev/CUE4Parse/CUE4Parse/UE4/IO/IoStoreReader.cs:line 33 |    at CUE4Parse.FileProvider.AbstractFileProvider.LoadPackage(GameFile file) in /Users/denisrazuvaev/CUE4Parse/CUE4Parse/FileProvider/AbstractFileProvider.cs:line 620 |    at Program.<Main>$(String[] args) in /Users/denisrazuvaev/neznay/archive/source/tools/map_asset_inventory/chest_probe/SafePuzzleAssetDeepAudit_V2.cs:line 372
+PACKAGE_FILE: SilverPalace/Content/LogicRes/DevelopGame/Puzzles/DA_Puzzle_40112598.uasset
+PACKAGE_SIZE_INDEXED: 6077
+PACKAGE_ENCRYPTED: True
+PACKAGE_SIZE_READ: 6077
+PACKAGE_SHA256: 29B17DFAC9A4BDD02A5829740EADD62715D4626DC58DC16D0889CF87C8222D9A
+PACKAGE: /Game/LogicRes/DevelopGame/Puzzles/DA_Puzzle_40112598
+EXPORT_COUNT: 1
+IMPORT_COUNT: 8
+EXPORT: "DA_Puzzle_40112598" | class=SPPuzzleContainer
+INSTANCE_ID: 40112598
+LOCATION: (89636.97, 70380.28, 33831.0)
+ROTATION: (Pitch 0.0, Yaw -60.0, Roll 0.0)
+ROOT_ROTATION_SOURCE: ASSET_PROPERTY
+CLASS_RUNTIME_TYPE: UScriptClass
+CLASS_DEFAULT_OBJECT_STATUS: SYNTHETIC_CLASS_HAS_NO_CDO_INDEX
+PUZZLE_OBJECTS_COUNT: 1
+PUZZLE_OBJECT_1_ID: 1
+INTERACTING_OBJECT_ID: 1205010
+OBJECT_RELATIVE_LOCATION: (0.0, 0.0, 0.0)
+OBJECT_RELATIVE_ROTATION: (Pitch 0.0, Yaw 0.0, Roll -0.0)
+FINISH_STATE_CONFIG_VALID: true
+FINISH_STATE: 9
+OBJECT_FINISH_RELATIVE_LOCATION: (0.0, 0.0, 0.0)
+OBJECT_FINISH_RELATIVE_ROTATION: (Pitch 0.0, Yaw 0.0, Roll -0.0)
+MAP_ID: ABSENT_IN_DA_PUZZLE_ASSET
+
+SUMMARY
+-------
+SAFE_IDS_TOTAL: 38
+SAFE_IDS_FOUND_IN_PROVIDER_INDEX: 37
+SAFE_IDS_NOT_FOUND_IN_PROVIDER_INDEX: 1
+PACKAGE_MATCHES_TOTAL: 39
+EXPORTS_SERIALIZED: 37
+ASSETS_WITH_MAPID_FIELD: 0
+ASSETS_WITHOUT_MAPID_FIELD: 37
+ROOT_ROTATIONS_FROM_ASSET: 24
+ROOT_ROTATIONS_FROM_CLASS_CDO: 0
+ROOT_ROTATIONS_UNRESOLVED: 13
+CONTROL_COORDINATE_CHECK: PASS
+NOT_FOUND_IDS: 11144502
+NOT_FOUND_SCOPE: provider.Files after normal mounting plus manual probe of Unloaded VFS readers with directory indexes only when the exact container EncryptionKeyGuid exists in AES_Key.txt and passes TestAesKey; readers with missing mappings or without directory indexes cannot be searched by package path.
+ROTATION_SCOPE: asset property was used when serialized; otherwise the class default object was inspected when CUE4Parse exposed a CDO reference. Missing rotation remains unresolved when no CDO reference is available.
+MAPID_SCOPE: recursively searched every serialized export property for a MapID field; absence is reported per asset.
+COMPANION_CSV: /Users/denisrazuvaev/neznay/automap-transfer/SafePuzzleAssetDeepAuditV2_After109AES_20261227_133644.csv
+COMPANION_JSON: /Users/denisrazuvaev/neznay/automap-transfer/SafePuzzleAssetDeepAuditV2_After109AES_20261227_133644.exports.json
+REPORT: /Users/denisrazuvaev/neznay/automap-transfer/SafePuzzleAssetDeepAuditV2_After109AES_20261227_133644.txt
+END OF BATCH RECON
