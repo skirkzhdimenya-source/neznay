@@ -300,7 +300,8 @@ Add("Named key submission errors: " + keyErrors.Count);
 Add("Extern zero-GUID Default validation: PASS");
 Add("Mounted by zero-GUID Default: " + mountedByDefaultKey);
 Add("Mounted VFS: " + mountedReaders.Length);
-Add("Unloaded VFS after provider mounts: " + unloadedReaders.Length);
+Add("Unloaded VFS still tracked by provider after deep audit: " + unloadedReaders.Length);
+Add("Note: manual reader indexes are merged into provider.Files directly and remain listed in provider.UnloadedVfs because this audit uses the public reader MountTo API.");
 Add("Unloaded VFS before deep audit: " + unloadedReadersBeforeDeepAudit.Length);
 Add("Deep audit manual reader mounts: " + manualReaderMounts);
 Add("Deep audit AES key-pair tests: " + testedAesKeyPairs);
@@ -337,7 +338,7 @@ foreach (var safeId in safeIds)
         CsvRow(
             safeId.ToString(CultureInfo.InvariantCulture), assetName, "NOT_FOUND_IN_PROVIDER_INDEX",
             "0", "", "", "", "", "", "", "", "", "", "", "", "", "", "",
-            "NOT_AVAILABLE_NO_ASSET", "", "", "");
+            "NOT_AVAILABLE_NO_ASSET", "", "", "", "");
         Add("MAP_ID: NOT_AVAILABLE_NO_ASSET");
         Add("");
         continue;
@@ -522,7 +523,7 @@ foreach (var safeId in safeIds)
                 CsvRow(
                     safeId.ToString(CultureInfo.InvariantCulture), assetName, "FOUND_NO_EXPORT",
                     matches.Length.ToString(CultureInfo.InvariantCulture), file.Path, "", "", "", "", "",
-                    "", "", "", "", "", "", "", "", "NOT_AVAILABLE_NO_EXPORT", "", "", "");
+                    "", "", "", "", "", "", "", "", "NOT_AVAILABLE_NO_EXPORT", "", "", "", "");
                 Add("PACKAGE_RESULT: FOUND_BUT_NO_EXPORTS");
             }
         }
@@ -532,7 +533,7 @@ foreach (var safeId in safeIds)
             CsvRow(
                 safeId.ToString(CultureInfo.InvariantCulture), assetName, "FOUND_LOAD_ERROR",
                 matches.Length.ToString(CultureInfo.InvariantCulture), file.Path, "", "", "", "", "",
-                "", "", "", "", "", "", "", "", "NOT_AVAILABLE_LOAD_ERROR", "", "", "");
+                "", "", "", "", "", "", "", "", "NOT_AVAILABLE_LOAD_ERROR", "", "", "", "");
         }
     }
 
