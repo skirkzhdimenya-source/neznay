@@ -7,18 +7,18 @@ using CUE4Parse.Encryption.Aes;
 using CUE4Parse.UE4.IO;
 using CUE4Parse.UE4.IO.Objects;
 using CUE4Parse.UE4.Versions;
-using CUE4Parse.UE4.VirtualFileSystem;
 
-if (args.Length < 3 || args.Length > 4)
+if (args.Length < 4 || args.Length > 5)
 {
-    Console.Error.WriteLine("Usage: Current41CandidateForensics <core> <cue-validation-report> <output-report> [max-rows]");
+    Console.Error.WriteLine("Usage: Current41CandidateForensics <core> <cue-validation-report> <output-report> <verified-manifest> [max-rows]");
     return 2;
 }
 
 var corePath = Path.GetFullPath(args[0]);
 var validationPath = Path.GetFullPath(args[1]);
 var outputPath = Path.GetFullPath(args[2]);
-var maxRows = args.Length == 4 ? int.Parse(args[3], CultureInfo.InvariantCulture) : 3;
+var verifiedPath = Path.GetFullPath(args[3]);
+var maxRows = args.Length == 5 ? int.Parse(args[4], CultureInfo.InvariantCulture) : 117;
 
 if (!File.Exists(corePath)) throw new FileNotFoundException("Core not found.", corePath);
 if (!File.Exists(validationPath)) throw new FileNotFoundException("CUE4Parse validation report not found.", validationPath);
@@ -37,14 +37,16 @@ var pakRoots = new[]
 
 var lines = new List<string>
 {
-    "SILVER PALACE 1.0.0.41 — CANDIDATE FORENSICS",
-    "===========================================",
+    "SILVER PALACE 1.0.0.41 — DIRECT CUE4PARSE FULL KEY VALIDATION",
+    "=============================================================",
     $"Core: {corePath}",
     $"Core bytes: {coreInfo.Length}",
-    "Core access: read-only; random 32-byte reads only",
+    "Core access: read-only; only candidate key and adjacent GUID ranges are read",
     "Full core rescan: NO",
     $"Source validation report: {validationPath}",
     $"Rows requested: {maxRows}",
+    "Confirmation requires GUID adjacency, TestAesKey PASS, and successful exact IoStoreReader.Mount().",
+    "AES key bytes are never included in this report.",
     ""
 };
 
@@ -52,15 +54,15 @@ var matches = new List<Candidate>();
 foreach (var line in File.ReadLines(validationPath))
 {
     var fields = line.Split('|').Select(value => value.Trim()).ToArray();
-    if (fields.Length < 8 || !fields[0].Contains('/') ||
+    if (fields.Length < 7 ||
+        !fields[0].Contains('/') ||
         !Regex.IsMatch(fields[1], "^[0-9A-Fa-f]{32}$") ||
         !fields[3].Equals("TEST_AES_KEY_FAILED", StringComparison.Ordinal))
         continue;
 
-    var offsetField = fields[5];
-    if (!offsetField.StartsWith("offset=", StringComparison.Ordinal))
+    if (!fields[5].StartsWith("offset=", StringComparison.Ordinal))
         continue;
-    if (!long.TryParse(offsetField[7..], NumberStyles.None, CultureInfo.InvariantCulture, out var keyOffset))
+    if (!long.TryParse(fields[5][7..], NumberStyles.None, CultureInfo.InvariantCulture, out var keyOffset))
         continue;
 
     matches.Add(new Candidate(
@@ -87,6 +89,8 @@ foreach (var root in pakRoots)
             Span<byte> header = stackalloc byte[80];
             var read = stream.Read(header);
             if (read != header.Length) continue;
+            if (!header[..16].SequenceEqual(FIoStoreTocHeader.TOC_MAGIC)) continue;
+
             var guid = string.Concat(
                 BinaryPrimitives.ReadUInt32LittleEndian(header.Slice(64, 4)).ToString("X8", CultureInfo.InvariantCulture),
                 BinaryPrimitives.ReadUInt32LittleEndian(header.Slice(68, 4)).ToString("X8", CultureInfo.InvariantCulture),
@@ -103,176 +107,176 @@ foreach (var root in pakRoots)
 }
 
 using var core = new FileStream(corePath, FileMode.Open, FileAccess.Read, FileShare.Read, 4096, FileOptions.RandomAccess);
+var verifiedLines = new List<string> { "GUID\tKEY_HEX\tSOURCE\tOFFSET\tFINGERPRINT\tUTOC_PATH" };
+var passed = 0;
+var failed = 0;
+var rowIndex = 0;
+
 foreach (var candidate in matches)
 {
-    lines.Add($"CANDIDATE {candidate.Guid}");
-    lines.Add($"  Fingerprint in old report: {candidate.Fingerprint}");
-    lines.Add($"  Core key offset: {candidate.KeyOffset}");
-    lines.Add($"  Report UTOC basename: {candidate.UtocBasename}");
+    rowIndex++;
+    lines.Add($"CANDIDATE {rowIndex}/{matches.Count} {candidate.Guid}");
+    lines.Add($"  Fingerprint_in_original_report={candidate.Fingerprint}");
+    lines.Add($"  Core_key_offset={candidate.KeyOffset}");
+    lines.Add($"  UTOC_basename={candidate.UtocBasename}");
 
     if (candidate.KeyOffset < 16 || candidate.KeyOffset + 32 > core.Length)
     {
         lines.Add("  RESULT=INVALID_CORE_OFFSET");
+        failed++;
         lines.Add("");
         continue;
     }
 
     var keyBytes = new byte[32];
+    var adjacentGuidBytes = new byte[16];
     core.Position = candidate.KeyOffset;
     core.ReadExactly(keyBytes);
-    var fingerprint = Convert.ToHexString(SHA256.HashData(keyBytes).AsSpan(0, 8)).ToLowerInvariant();
-    lines.Add($"  Recovered_key_fingerprint: {fingerprint}");
-    lines.Add($"  Fingerprint_matches_report: {fingerprint.Equals(candidate.Fingerprint, StringComparison.OrdinalIgnoreCase)}");
-
-    var adjacentGuidBytes = new byte[16];
     core.Position = candidate.KeyOffset - 16;
     core.ReadExactly(adjacentGuidBytes);
+
+    var fingerprint = Convert.ToHexString(SHA256.HashData(keyBytes).AsSpan(0, 8)).ToLowerInvariant();
+    var fingerprintMatches = fingerprint.Equals(candidate.Fingerprint, StringComparison.OrdinalIgnoreCase);
     var adjacentGuid = Convert.ToHexString(adjacentGuidBytes);
     var guidMatchesMemory = adjacentGuid.Equals(UtocGuidToRawHex(candidate.Guid), StringComparison.OrdinalIgnoreCase);
-    lines.Add($"  GUID_immediately_before_key_matches_UTOC: {guidMatchesMemory}");
 
-    if (!utocByGuid.TryGetValue(candidate.Guid, out var paths))
+    lines.Add($"  Fingerprint_matches_report={fingerprintMatches}");
+    lines.Add($"  GUID_immediately_before_key_matches_UTOC={guidMatchesMemory}");
+
+    if (!fingerprintMatches || !guidMatchesMemory)
+    {
+        lines.Add("  RESULT=MEMORY_IDENTITY_CHECK_FAILED");
+        failed++;
+        CryptographicOperations.ZeroMemory(keyBytes);
+        CryptographicOperations.ZeroMemory(adjacentGuidBytes);
+        lines.Add("");
+        continue;
+    }
+
+    if (!utocByGuid.TryGetValue(candidate.Guid, out var allPaths))
     {
         lines.Add("  RESULT=UTOC_GUID_NOT_FOUND_IN_LOCAL_PAKS");
-        lines.Add("");
+        failed++;
         CryptographicOperations.ZeroMemory(keyBytes);
+        CryptographicOperations.ZeroMemory(adjacentGuidBytes);
+        lines.Add("");
         continue;
     }
 
-    var matchingNames = paths
+    var matchingPaths = allPaths
         .Where(path => Path.GetFileName(path).Equals(candidate.UtocBasename, StringComparison.OrdinalIgnoreCase))
+        .OrderBy(path => path, StringComparer.OrdinalIgnoreCase)
         .ToArray();
-    if (matchingNames.Length != 1)
+
+    lines.Add($"  UTOC_PATH_MATCH_COUNT={matchingPaths.Length}");
+    if (matchingPaths.Length == 0)
     {
-        lines.Add($"  UTOC_PATH_MATCH_COUNT={matchingNames.Length}");
-        lines.Add("  RESULT=UTOC_PATH_AMBIGUOUS_OR_MISSING");
-        lines.Add("");
+        lines.Add("  RESULT=UTOC_PATH_MISSING");
+        failed++;
         CryptographicOperations.ZeroMemory(keyBytes);
+        CryptographicOperations.ZeroMemory(adjacentGuidBytes);
+        lines.Add("");
         continue;
     }
 
-    var utocPath = matchingNames[0];
-    lines.Add($"  Exact_UTOC_path: {utocPath}");
-
-    try
+    var exactMountSucceeded = false;
+    var key = new FAesKey(keyBytes);
+    foreach (var utocPath in matchingPaths)
     {
-        using var reader = new IoStoreReader(
-            utocPath,
-            EIoStoreTocReadOptions.ReadDirectoryIndex,
-            new VersionContainer(EGame.GAME_SilverPalace));
-
-        var h = reader.TocResource.Header;
-        var manualOffset = (long)h.TocHeaderSize;
-        manualOffset = checked(manualOffset + (long)h.TocEntryCount * 12);
-        manualOffset = checked(manualOffset + (long)h.TocEntryCount * 10);
-        if ((int)h.Version >= (int)EIoStoreTocVersion.PerfectHash)
-            manualOffset = checked(manualOffset + (long)h.TocChunkPerfectHashSeedsCount * 4);
-        if ((int)h.Version >= (int)EIoStoreTocVersion.PerfectHashWithOverflow)
-            manualOffset = checked(manualOffset + (long)h.TocChunksWithoutPerfectHashCount * 4);
-        manualOffset = checked(manualOffset + (long)h.TocCompressedBlockEntryCount * h.TocCompressedBlockEntrySize);
-        manualOffset = checked(manualOffset + (long)h.CompressionMethodNameCount * h.CompressionMethodNameLength);
-
-        lines.Add($"  CUE_Version={(int)h.Version}");
-        lines.Add($"  CUE_TocHeaderSize={h.TocHeaderSize}");
-        lines.Add($"  CUE_TocEntryCount={h.TocEntryCount}");
-        lines.Add($"  CUE_CompressedBlockCount={h.TocCompressedBlockEntryCount}");
-        lines.Add($"  CUE_CompressedBlockEntrySize={h.TocCompressedBlockEntrySize}");
-        lines.Add($"  CUE_PerfectHashSeeds={h.TocChunkPerfectHashSeedsCount}");
-        lines.Add($"  CUE_ChunksWithoutPerfectHash={h.TocChunksWithoutPerfectHashCount}");
-        lines.Add($"  CUE_CompressionMethodNameCount={h.CompressionMethodNameCount}");
-        lines.Add($"  CUE_CompressionMethodNameLength={h.CompressionMethodNameLength}");
-        lines.Add($"  CUE_ContainerFlags={h.ContainerFlags}");
-        lines.Add($"  CUE_EncryptionMethod={reader.TocResource.EncryptionMethod}");
-        lines.Add($"  CUE_DirectoryIndexSize={h.DirectoryIndexSize}");
-        lines.Add($"  MANUAL_DirectoryIndexOffset={manualOffset}");
-        lines.Add($"  CUE_DirectoryIndexOffset={reader.TocResource.DirectoryIndexBufferOffset}");
-        lines.Add($"  MANUAL_OFFSET_MATCHES_CUE={(manualOffset == reader.TocResource.DirectoryIndexBufferOffset)}");
-
-        var indexBytes = reader.TocResource.GetDirectoryIndexBuffer();
-        if (indexBytes is null || indexBytes.Length < 16 || indexBytes.Length % 16 != 0)
+        try
         {
-            lines.Add("  RESULT=CUE_DIRECTORY_INDEX_BUFFER_INVALID");
-        }
-        else
-        {
-            var probeLength = Math.Min(indexBytes.Length, 272);
-            probeLength -= probeLength % 16;
-            var validWindowCount = 0;
-            var confirmedWindowCount = 0;
-            var firstWindowPrefixLogged = false;
+            using var reader = new IoStoreReader(
+                utocPath,
+                EIoStoreTocReadOptions.ReadDirectoryIndex,
+                new VersionContainer(EGame.GAME_SilverPalace));
 
-            for (var delta = 0; delta <= 112; delta += 8)
+            var readerGuid = reader.EncryptionKeyGuid.ToString().Replace("-", "").ToUpperInvariant();
+            if (!readerGuid.Equals(candidate.Guid, StringComparison.OrdinalIgnoreCase))
             {
-                var windowOffset = checked(candidate.KeyOffset + delta);
-                if (windowOffset + 32 > core.Length)
-                    continue;
-
-                var windowKeyBytes = new byte[32];
-                core.Position = windowOffset;
-                core.ReadExactly(windowKeyBytes);
-                var windowFingerprint = Convert.ToHexString(SHA256.HashData(windowKeyBytes).AsSpan(0, 8)).ToLowerInvariant();
-
-                using var aes = System.Security.Cryptography.Aes.Create();
-                aes.Mode = CipherMode.ECB;
-                aes.Padding = PaddingMode.None;
-                aes.Key = windowKeyBytes;
-                using var decryptor = aes.CreateDecryptor();
-                var decryptedPrefix = decryptor.TransformFinalBlock(indexBytes, 0, probeLength);
-                var fstringLength = BinaryPrimitives.ReadInt32LittleEndian(decryptedPrefix.AsSpan(0, 4));
-                var isValidIndexPrefix = false;
-                try
-                {
-                    isValidIndexPrefix = AbstractVfsReader.IsValidIndex(decryptedPrefix);
-                }
-                catch
-                {
-                }
-
-                var fullCueTest = false;
-                if (isValidIndexPrefix)
-                {
-                    validWindowCount++;
-                    fullCueTest = reader.TestAesKey(new FAesKey(windowKeyBytes));
-                    if (fullCueTest) confirmedWindowCount++;
-                }
-
-                lines.Add(
-                    $"  KEY_WINDOW=+{16 + delta} | core_offset={windowOffset} | fingerprint={windowFingerprint} | " +
-                    $"FStringLength={fstringLength} | CUE_IsValidIndex={isValidIndexPrefix} | TestAesKey={fullCueTest}");
-
-                if (delta == 0)
-                {
-                    lines.Add($"  FIRST_WINDOW_FINGERPRINT_MATCHES_OLD_REPORT={windowFingerprint.Equals(candidate.Fingerprint, StringComparison.OrdinalIgnoreCase)}");
-                    lines.Add($"  FIRST_WINDOW_DECRYPTED_PREFIX={Convert.ToHexString(decryptedPrefix.AsSpan(0, 32))}");
-                    firstWindowPrefixLogged = true;
-                }
-
-                CryptographicOperations.ZeroMemory(decryptedPrefix);
-                CryptographicOperations.ZeroMemory(windowKeyBytes);
+                lines.Add($"  PATH_GUID_MISMATCH={Path.GetDirectoryName(utocPath)}");
+                continue;
             }
 
-            lines.Add($"  STRICT_VALID_WINDOWS={validWindowCount}");
-            lines.Add($"  CUE_CONFIRMED_WINDOWS={confirmedWindowCount}");
-            lines.Add($"  FIRST_WINDOW_PREFIX_LOGGED={firstWindowPrefixLogged}");
-            lines.Add($"  RESULT={(confirmedWindowCount > 0 ? "A_CANDIDATE_WINDOW_PASSED_CUE" : "NO_NEIGHBORING_WINDOW_PASSED_CUE")}");
+            var testPassed = reader.TestAesKey(key);
+            if (!testPassed)
+            {
+                lines.Add($"  TEST_AES_KEY_FAILED_PATH={Path.GetDirectoryName(utocPath)}");
+                continue;
+            }
+
+            reader.AesKey = key;
+            reader.Mount(StringComparer.OrdinalIgnoreCase);
+            if (string.IsNullOrEmpty(reader.MountPoint))
+            {
+                lines.Add($"  MOUNT_RETURNED_EMPTY_MOUNTPOINT={Path.GetDirectoryName(utocPath)}");
+                continue;
+            }
+
+            lines.Add($"  EXACT_UTOC_MOUNTED={utocPath}");
+            lines.Add($"  MOUNT_POINT={reader.MountPoint}");
+            lines.Add($"  FILE_COUNT={reader.Files.Count}");
+            verifiedLines.Add(string.Join("\t", new[]
+            {
+                candidate.Guid,
+                Convert.ToHexString(keyBytes),
+                candidate.Source,
+                candidate.KeyOffset.ToString(CultureInfo.InvariantCulture),
+                fingerprint,
+                utocPath
+            }));
+            exactMountSucceeded = true;
+            passed++;
+            break;
+        }
+        catch (Exception ex)
+        {
+            lines.Add($"  MOUNT_ERROR={ex.GetType().Name} | PATH={Path.GetDirectoryName(utocPath)}");
         }
     }
-    catch (Exception ex)
+
+    if (exactMountSucceeded)
+        lines.Add("  RESULT=EXACT_UTOC_MOUNTED");
+    else
     {
-        lines.Add($"  RESULT=DIAGNOSTIC_EXCEPTION_{ex.GetType().Name}");
-        lines.Add($"  Exception_message={ex.Message}");
+        lines.Add("  RESULT=NO_EXACT_UTOC_MOUNT");
+        failed++;
     }
 
-    lines.Add("");
     CryptographicOperations.ZeroMemory(keyBytes);
+    CryptographicOperations.ZeroMemory(adjacentGuidBytes);
+    lines.Add("");
+    if (rowIndex % 10 == 0 || rowIndex == matches.Count)
+        Console.WriteLine($"DIRECT_VALIDATION_PROGRESS={rowIndex}/{matches.Count} | EXACT_UTOC_MOUNTED={passed}");
 }
 
+lines.Add("SUMMARY");
+lines.Add("-------");
+lines.Add($"CANDIDATE_ROWS={matches.Count}");
+lines.Add($"EXACT_UTOC_MOUNTED={passed}");
+lines.Add($"NOT_CONFIRMED={failed}");
+lines.Add("VERIFIED_MANIFEST_CONTAINS_FULL_KEYS=YES");
+lines.Add("VERIFIED_MANIFEST_MUST_REMAIN_LOCAL_UNTIL_MERGED_INTO_AES_Key.txt=YES");
+lines.Add("REPORT_CONTAINS_NO_AES_KEY_BYTES=YES");
+lines.Add("Full core rescan: NO");
 lines.Add("END");
+
 Directory.CreateDirectory(Path.GetDirectoryName(outputPath)!);
+Directory.CreateDirectory(Path.GetDirectoryName(verifiedPath)!);
 File.WriteAllText(outputPath, string.Join(Environment.NewLine, lines) + Environment.NewLine, new UTF8Encoding(false));
+File.WriteAllText(verifiedPath, string.Join(Environment.NewLine, verifiedLines) + Environment.NewLine, new UTF8Encoding(false));
+
+try
+{
+    File.SetUnixFileMode(verifiedPath, UnixFileMode.UserRead | UnixFileMode.UserWrite);
+}
+catch
+{
+}
+
 Console.WriteLine(string.Join(Environment.NewLine, lines));
-Console.WriteLine("FORENSICS_REPORT=" + outputPath);
-return 0;
+Console.WriteLine("VERIFIED_MANIFEST=" + verifiedPath);
+Console.WriteLine("VALIDATION_REPORT=" + outputPath);
+return failed == 0 ? 0 : 1;
 
 static string UtocGuidToRawHex(string guid)
 {
