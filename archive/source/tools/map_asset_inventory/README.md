@@ -46,7 +46,7 @@ dotnet build WorldPartitionSafeCellProbe.csproj -v:q -p:CUE4PARSE_SKIP_NATIVE=tr
 dotnet run --no-build --project WorldPartitionSafeCellProbe.csproj -- "$KEY_FILE" "$REPORT"
 printf 'REPORT=%s\n' "$REPORT"
 ```
-The project is intentionally built with \`CUE4PARSE_SKIP_NATIVE=true\`: CUE4Parse defines this switch to skip its optional CMake native build. The scanner does not decompress ACL animation tracks. The current source was checked against the pinned CUE4Parse API; the first revision did build and run on the user's Mac, while this expanded actor-index revision still requires a local build and run. The report is saved to the path shown in terminal output; the helper does not use \`pbcopy\` or the clipboard. Transfer completed reports through \`skirkzhdimenya-source/SpMap\` under \`transfer/world_partition_safe_probe/\`, preserving both raw and filtered reports.
+The report is written directly into the already existing `~/neznay/automap-transfer/` directory, which is the correct repository for this game-side result. Do not copy it into SpMap. Preserve the raw report; further analysis may produce a separate derived report in the same existing directory.
 
 ## Review the existing World Partition actor inventory
 
