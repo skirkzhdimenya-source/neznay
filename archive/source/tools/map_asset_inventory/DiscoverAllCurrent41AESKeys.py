@@ -91,7 +91,7 @@ def valid_directory_plaintext(plain):
             return False
         if plain[4:7] not in (b"../", b"..\\") and plain[4:5] != b"/":
             return False
-        sample = plain[4:16].split(b"\\0", 1)[0]
+        sample = plain[4:16].split(b"\0", 1)[0]
         return len(sample) >= 3 and all(32 <= value < 127 for value in sample)
     except Exception:
         return False
