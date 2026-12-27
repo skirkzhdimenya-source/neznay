@@ -24,7 +24,7 @@ MERGE_REPORT = OUT_DIR / "merge_report.txt"
 CHUNK = 64 * 1024 * 1024
 CONTEXT = 512
 BASE64_RE = re.compile(rb"(?<![A-Za-z0-9+/])[A-Za-z0-9+/]{43}=(?![A-Za-z0-9+/=])")
-BASE64_UTF16_RE = re.compile(rb"(?<!\\x00)(?:[A-Za-z0-9+/]\\x00){43}=\\x00")
+BASE64_UTF16_RE = re.compile(rb"(?<!\x00)(?:[A-Za-z0-9+/]\x00){43}=\x00")
 
 PAK_ROOTS = [
     Path.home() / "Library/Containers/com.elementagames.silverpalace.apple/Data/Documents/SilverPalace/PersistentDownloadDir/Paks",
