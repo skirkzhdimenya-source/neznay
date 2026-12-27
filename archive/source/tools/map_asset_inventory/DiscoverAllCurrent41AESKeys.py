@@ -23,6 +23,8 @@ VERIFIED = OUT_DIR / "verified.tsv"
 MERGE_REPORT = OUT_DIR / "merge_report.txt"
 CHUNK = 64 * 1024 * 1024
 CONTEXT = 512
+RAW_KEY_OFFSETS = tuple(range(16, 129, 8))
+ASCII_KEY_OFFSETS = tuple(range(32, 145, 8))
 BASE64_RE = re.compile(rb"(?<![A-Za-z0-9+/])[A-Za-z0-9+/]{43}=(?![A-Za-z0-9+/=])")
 BASE64_UTF16_RE = re.compile(rb"(?<!\x00)(?:[A-Za-z0-9+/]\x00){43}=\x00")
 
@@ -156,6 +158,7 @@ def main_scan():
     )
 
     candidates = {}
+    seen_base64_keys = set()
     raw_guid_hits = 0
     ascii_guid_hits = 0
     base64_tokens_seen = 0
@@ -197,7 +200,7 @@ def main_scan():
     print(f"ENCRYPTED_NONZERO_UTOC_FILES={encrypted_utocs}")
     print(f"UNIQUE_MISSING_GUIDS={len(guids)}")
     print(f"CANONICAL_KEYS_ALREADY_PRESENT={len(known)}")
-    print("SCAN_METHODS=raw GUID plus adjacent 32-byte key; base64 32-byte tokens near binary/text GUIDs")
+    print("SCAN_METHODS=all encrypted local UTOC GUIDs; raw-key windows at 8-byte offsets; global Base64/UTF-16LE key tokens tested against every missing UTOC GUID")
     print("KEY_BYTES_ARE_NOT_PRINTED")
     print("", flush=True)
 
@@ -225,20 +228,15 @@ def main_scan():
                 if guid is None:
                     continue
                 raw_guid_hits += 1
-                if pos + 48 <= len(data):
-                    offer(guid, data[pos + 16:pos + 48], "aligned-memory", read_start + pos + 16)
-                lo = max(0, pos - CONTEXT)
-                hi = min(len(data), pos + 16 + CONTEXT)
-                for token_match in BASE64_RE.finditer(data, lo, hi):
-                    base64_tokens_seen += 1
-                    decoded = decode_base64_token(token_match.group(0))
-                    if decoded is not None:
-                        offer(guid, decoded, "base64-near-binary-guid", read_start + token_match.start())
-                for token_match in BASE64_UTF16_RE.finditer(data, lo, hi):
-                    base64_tokens_seen += 1
-                    decoded = decode_base64_utf16_token(token_match.group(0))
-                    if decoded is not None:
-                        offer(guid, decoded, "base64-utf16-near-binary-guid", read_start + token_match.start())
+                for key_offset in RAW_KEY_OFFSETS:
+                    key_start = pos + key_offset
+                    if key_start + 32 <= len(data):
+                        offer(
+                            guid,
+                            data[key_start:key_start + 32],
+                            f"aligned-memory+{key_offset}",
+                            read_start + key_start,
+                        )
 
             for match in ascii_guid_pattern.finditer(data):
                 pos = match.start()
@@ -250,20 +248,46 @@ def main_scan():
                 if guid not in targets_by_guid:
                     continue
                 ascii_guid_hits += 1
-                if pos + 64 <= len(data):
-                    offer(guid, data[pos + 32:pos + 64], "ascii-guid-adjacent", read_start + pos + 32)
-                lo = max(0, pos - CONTEXT)
-                hi = min(len(data), pos + 32 + CONTEXT)
-                for token_match in BASE64_RE.finditer(data, lo, hi):
-                    base64_tokens_seen += 1
-                    decoded = decode_base64_token(token_match.group(0))
-                    if decoded is not None:
-                        offer(guid, decoded, "base64-near-text-guid", read_start + token_match.start())
-                for token_match in BASE64_UTF16_RE.finditer(data, lo, hi):
-                    base64_tokens_seen += 1
-                    decoded = decode_base64_utf16_token(token_match.group(0))
-                    if decoded is not None:
-                        offer(guid, decoded, "base64-utf16-near-text-guid", read_start + token_match.start())
+                for key_offset in ASCII_KEY_OFFSETS:
+                    key_start = pos + key_offset
+                    if key_start + 32 <= len(data):
+                        offer(
+                            guid,
+                            data[key_start:key_start + 32],
+                            f"ascii-guid-memory+{key_offset}",
+                            read_start + key_start,
+                        )
+
+            base64_end = min(len(data), primary_end + 64)
+            for token_match in BASE64_RE.finditer(data, max(0, primary_start - 1), base64_end):
+                token_pos = token_match.start()
+                if token_pos < primary_start:
+                    continue
+                if token_pos >= primary_end:
+                    break
+                base64_tokens_seen += 1
+                decoded = decode_base64_token(token_match.group(0))
+                if decoded is not None:
+                    identity = decoded.hex()
+                    if identity not in seen_base64_keys:
+                        seen_base64_keys.add(identity)
+                        for guid in guids:
+                            offer(guid, decoded, "base64-global", read_start + token_pos)
+
+            for token_match in BASE64_UTF16_RE.finditer(data, max(0, primary_start - 1), base64_end):
+                token_pos = token_match.start()
+                if token_pos < primary_start:
+                    continue
+                if token_pos >= primary_end:
+                    break
+                base64_tokens_seen += 1
+                decoded = decode_base64_utf16_token(token_match.group(0))
+                if decoded is not None:
+                    identity = decoded.hex()
+                    if identity not in seen_base64_keys:
+                        seen_base64_keys.add(identity)
+                        for guid in guids:
+                            offer(guid, decoded, "base64-utf16-global", read_start + token_pos)
 
             block_index += 1
             scanned = min(start + primary_length, core_size)
