@@ -14,7 +14,7 @@ var playCoverPakRoot = Path.Combine(playCoverApp, "cookeddata", "silverpalace", 
 var documents = Path.Combine(home, "Library", "Containers", "com.elementagames.silverpalace.apple", "Data", "Documents", "SilverPalace");
 var pakRoot = Path.Combine(documents, "PersistentDownloadDir", "Paks");
 var aesFile = args.Length > 0 ? Path.GetFullPath(args[0]) : Path.Combine(home, "neznay", "archive", "data", "AES_Key.txt");
-var outputRoot = args.Length > 1 ? Path.GetFullPath(args[1]) : Path.Combine(home, "neznay", "automap-transfer", "safe_type_reference_probe");
+var outputRoot = args.Length > 1 ? Path.GetFullPath(args[1]) : Path.Combine(home, "neznay", "archive", "evidence", "probe_bundles", "safe_type_reference_probe");
 const string excludedVersionToken = "1.0.0.33-001";
 const long maxDataFileSize = 2L * 1024 * 1024;
 

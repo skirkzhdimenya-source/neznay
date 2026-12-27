@@ -39,7 +39,7 @@ var playCoverPakRoot = Path.Combine(playCoverApp, "cookeddata", "silverpalace", 
 var documents = Path.Combine(home, "Library", "Containers", "com.elementagames.silverpalace.apple", "Data", "Documents", "SilverPalace");
 var pakRoot = Path.Combine(documents, "PersistentDownloadDir", "Paks");
 var aesFile = args.Length > 0 ? Path.GetFullPath(args[0]) : Path.Combine(home, "neznay", "archive", "data", "AES_Key.txt");
-var reportPath = args.Length > 1 ? Path.GetFullPath(args[1]) : Path.Combine(home, "neznay", "automap-transfer", "SafePuzzleAssetBatchRecon_" + DateTime.Now.ToString("yyyyMMdd_HHmmss") + ".txt");
+var reportPath = args.Length > 1 ? Path.GetFullPath(args[1]) : Path.Combine(home, "neznay", "archive", "reports", "probes", "SafePuzzleAssetBatchRecon_" + DateTime.Now.ToString("yyyyMMdd_HHmmss") + ".txt");
 var csvPath = Path.ChangeExtension(reportPath, ".csv");
 var jsonPath = Path.ChangeExtension(reportPath, ".exports.json");
 
@@ -186,7 +186,7 @@ Add("Generated: " + DateTimeOffset.Now.ToString("yyyy-MM-dd HH:mm:ss zzz"));
 Add("Purpose: extract DA_Puzzle_<SafeID> exports for all 38 IDs in the validated C_SafeTable.");
 Add("C_SafeTable rows: 38");
 Add("C_SafeTable file SHA256: " + safeTableSha256);
-Add("C_SafeTable source: automap-transfer/safe_marker_table_export_20261226_223101/Tables/c_safetable.data");
+Add("C_SafeTable source: archive/evidence/probe_bundles/safe_marker_table_export_20261226_223101/Tables/c_safetable.data");
 Add("Control SafeID: " + controlSafeId);
 Add("Control expected Location: X=" + controlX.ToString("R", CultureInfo.InvariantCulture) + " Y=" + controlY.ToString("R", CultureInfo.InvariantCulture) + " Z=" + controlZ.ToString("R", CultureInfo.InvariantCulture));
 Add("AES mapping file: " + aesFile);

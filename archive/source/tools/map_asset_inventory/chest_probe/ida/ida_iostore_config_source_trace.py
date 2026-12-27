@@ -15,9 +15,9 @@ except Exception:
     ida_hexrays = None
 
 EXPECTED_IMAGEBASE = 0x100000000
-OUTPUT_DIR = Path("/tmp")
+OUTPUT_DIR = Path.home() / "SilverPalaceMapInventory" / "ida_map_recon"
 STAMP = datetime.datetime.now().strftime("%Y%m%d_%H%M%S")
-OUTPUT = OUTPUT_DIR / ("SilverPalace_IoStore_ConfigSource_Trace_" + STAMP + ".txt")
+OUTPUT = OUTPUT_DIR / ("IDA_IoStore_ConfigSource_Trace_" + STAMP + ".txt")
 
 MAX_CALLERS = 160
 MAX_INSTRUCTIONS = 900
@@ -270,7 +270,7 @@ def main():
     if ida_nalt.get_imagebase() != EXPECTED_IMAGEBASE:
         add("ABORT: unexpected image base; no analysis performed.")
     elif not OUTPUT_DIR.is_dir():
-        add("ABORT: /tmp output directory unavailable.")
+        add("ABORT: established IDA report directory unavailable: " + str(OUTPUT_DIR))
     else:
         for ea, label in TARGET_FUNCTIONS:
             dump_function(ea, label)

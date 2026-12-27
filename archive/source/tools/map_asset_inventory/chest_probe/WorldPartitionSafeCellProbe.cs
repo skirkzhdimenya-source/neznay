@@ -30,7 +30,7 @@ var aesFile = args.Length > 0
     : Path.Combine(home, "neznay", "archive", "data", "AES_Key.txt");
 var output = args.Length > 1
     ? Path.GetFullPath(args[1])
-    : Path.Combine(home, "neznay", "automap-transfer",
+    : Path.Combine(home, "neznay", "archive", "reports", "probes",
         "WorldPartitionSafeProbe_" + DateTime.Now.ToString("yyyyMMdd_HHmmss", CultureInfo.InvariantCulture) + ".txt");
 
 if (!File.Exists(aesFile))

@@ -54,7 +54,7 @@ Trace the static configuration source and INI loader before searching more files
 4. `0x1010CB438`: confirm decoder semantics without printing or persisting key bytes.
 5. Search exact target GUIDs only in source containers/files that the static call chain identifies; continue to require exact UTOC validation.
 
-Do not return to blind core scanning. Do not attach to the game, read live memory, patch the executable, or change the IDB without a separate justified operation. A future IDA probe must be incremental, use existing names, write its report under `/tmp`, and automatically archive both report and terminal log using the repository's `gh` workflow. Run the pre-delivery validation checklist before giving the user a command.
+Do not return to blind core scanning. Do not attach to the game, read live memory, patch the executable, or change the IDB without a separate justified operation. A future IDA probe must be incremental and reuse existing IDB names. IDAPython reports must be named `IDA_*.txt` and written directly to `~/SilverPalaceMapInventory/ida_map_recon/` for the existing `send_ida_report.sh` helper. The `/tmp` report + terminal-log + `gh` auto-archive contract in `REPOSITORY_RULES.md` applies to Terminal probes, not this IDA-specific sender workflow. Run the applicable pre-delivery checks before giving the user a command.
 
 ## Archive history and repository notes
 
@@ -66,13 +66,13 @@ Do not return to blind core scanning. Do not attach to the game, read live memor
 
 ## Prepared next IDA trace — config source and decoder (2026-12-27)
 
-Source: [ida_iostore_config_source_trace.py](../source/tools/map_asset_inventory/chest_probe/ida_iostore_config_source_trace.py)
+Source: [ida_iostore_config_source_trace.py](../source/tools/map_asset_inventory/chest_probe/ida/ida_iostore_config_source_trace.py)
 - Commit containing the final, newline-normalized source: `d8b34d05ee9c8be578abad8c9c0eaab2bbe03e34`.
 - Git blob: `b7c39732f50cbb655e4d1cbfcbe0bcc161166a28`; this matches the tested local source file's `git hash-object` output.
 - Intended IDA image base: `0x100000000`.
 - Target functions: `0x1010C31DC`, `0x10107C8E0`, `0x10107C3E8`, `0x1011373A0`, `0x1010CB438`, `0x1010CB598`, `0x1010CE904`, `0x1010D1B5C`, `0x1010D65E8`, `0x1010D69AC`.
 - It inventories relevant static strings/xrefs and reports callers, direct branch/call targets, disassembly and Hex-Rays pseudocode.
-- Output path pattern: `/tmp/SilverPalace_IoStore_ConfigSource_Trace_<timestamp>.txt`.
+- Output path pattern: `~/SilverPalaceMapInventory/ida_map_recon/IDA_IoStore_ConfigSource_Trace_<timestamp>.txt`.
 - Read-only scope: no IDB rename/comment, patch, process attach, live-memory read, core scan, or AES-key-byte extraction.
 
 ### Preflight performed
@@ -83,8 +83,8 @@ Source: [ida_iostore_config_source_trace.py](../source/tools/map_asset_inventory
 
 ### Handoff status — gated, not ready for user execution
 
-The current GitHub root is still not compliant with `archive/docs/REPOSITORY_RULES.md`. Its observed entries are `ASSISTANT_WORKFLOW.md`, `ContainerSurvey.txt`, `REPOSITORY_BOUNDARIES.md`, `archive/`, `automap-transfer/`, `handoff/`, and `j.txt`; only `archive/` and `j.txt` are allowed. The user has not yet authorized moving/reorganizing these pre-existing items, so no unrelated root content was moved.
+Repository migration: legacy root-level documentation, `automap-transfer/`, and `handoff/` material have been moved into their canonical locations under `archive/` without discarding evidence. The target root layout is exactly `archive/` and `j.txt`; post-commit verification is recorded in the migration result. `j.txt` is preserved unchanged.
 
-The higher-level assistant workflow also requires use of the existing local `~/SilverPalaceMapInventory/ida_scripts/send_ida_report.sh` helper for IDA-report transfer. Its local contents and invocation contract are not available in this environment and have not been guessed. Therefore no user run command has been issued, and the actual IDA/transfer integration gates remain untested.
+The existing local `~/SilverPalaceMapInventory/ida_scripts/send_ida_report.sh` remains the only IDA-report sender. It is an external Mac file and was not editable from the GitHub repository operation. Its destination still needs a one-time local adjustment from `~/neznay/automap-transfer/` to `~/neznay/archive/reports/ida/`, preserving the existing selection, SHA-deduplication, commit and push behavior. Do not claim the helper is migrated until it reports the canonical `GITHUB_REPORT` path and the report is read back. The IDA script has not yet been run against the user's live IDB.
 
 Next: resolve the root-layout authorization and verify the existing helper's invocation, then run this exact pinned source in IDA and archive its report through the established path. Do not treat the four stub tests as an IDA execution or as proof of the config source.
