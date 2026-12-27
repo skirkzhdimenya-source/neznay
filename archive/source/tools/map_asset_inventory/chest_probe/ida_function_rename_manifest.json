@@ -3,7 +3,7 @@
   "project": "Silver Palace / SilverPalaceClient",
   "image_base": "0x100000000",
   "purpose": "Canonical cumulative recovery registry for IDA function names/comments. Ordinary incremental probes must not embed or reapply this file.",
-  "state": "121 entries total: 107 previously verified entries, 9 CP26 entries applied and verified, and 5 additional entries from subsequent verified IDA deltas.",
+  "state": "122 entries total: 107 previously verified entries, 9 CP26 entries applied and verified, and 6 additional entries from subsequent verified IDA deltas.",
   "source_script": "archive/source/tools/map_asset_inventory/chest_probe/ida_root_component_transform_rotation_probe.py",
   "source_report": "archive/reports/ida/SilverPalace_RootComponent_Transform_Rotation_Probe.txt",
   "entries": [
@@ -723,50 +723,43 @@
     },
     {
       "ea": "0x1010C31DC",
-      "name": "HYP_Config_GetGlobalTextBuffer",
-      "confidence": "HYPOTHESIS",
-      "evidence": "The function returns the global UTF-16 object at 0x10D4E04FA after checking guard byte 0x10D4E04F8. At the time this name was applied, the buffer producer was unresolved; subsequent report traced the writer to command-line initialization, and a follow-up delta will correct this HYP name."
+      "name": "CommandLine_GetGlobalTextBuffer",
+      "confidence": "CONFIRMED",
+      "evidence": "Returns the primary global UTF-16 command-line text object at 0x10D4E04FA. The guard byte 0x10D4E04F8 is set by CommandLine_SetGlobalBuffers at 0x1010CB790; a subsequent caller trace confirms the object stores the iOS engine command line used by the Ias.* setting lookups."
     },
     {
       "ea": "0x101071CF0",
       "name": "HYP_FatalErrorReporter",
       "confidence": "HYPOTHESIS",
       "evidence": "The function supplies the literal Fatal error: to the error-formatting helper at 0x1010C3CC0 and then invokes 0x1010C479C. The exact fatal/termination contract of the final callee remains unconfirmed."
+    },
+    {
+      "ea": "0x1010CB790",
+      "name": "CommandLine_SetGlobalBuffers",
+      "confidence": "CONFIRMED",
+      "evidence": "Copies the supplied UTF-16 command-line text into four global command-line buffers at 0x10D4E84FA, 0x10D4F84FA, 0x10D4E04FA, and 0x10D4F04FA, rebuilds secondary switch/filter strings through 0x1010CBAF0, and sets guard byte 0x10D4E04F8. Its error path explicitly reports an invalid '-' character in the command line and prints 'Cmdline = {0}'."
     }
   ],
   "last_update": {
-    "source_script": "archive/source/tools/map_asset_inventory/chest_probe/ida/ida_iostore_config_buffer_population_trace.py",
-    "source_commit": "0507355c3c181667cd225e0001343caa1e9f85d9",
-    "source_git_blob": "5cdf9115631f6f1d127c1b8c4b5b398b7e02804d",
-    "report": "archive/reports/ida/IDA_IoStoreConfigBuffer_Population_Trace_20261227_174322_upload_20261227_174330_26736.txt",
-    "report_git_blob": "5fa6e04702146e4f389814b9fea9b400668f528b",
-    "report_kind": "Raw IDA report from the user's persistent IDB; complete contents archived and read back from GitHub.",
-    "verified_new_entries": 5,
+    "source_script": "archive/source/tools/map_asset_inventory/chest_probe/ida/ida_commandline_iostore_source_trace.py",
+    "source_commit": "4b0e433bfdfa4c03675c00165d33a89d8d9a14f6",
+    "source_git_blob": "28e36dfeaafdd10683a791e9f69f3ed828ed6736",
+    "report": "archive/reports/ida/IDA_IoStoreCommandLine_Source_Trace_20261227_175016_upload_20261227_175027_29156.txt",
+    "report_git_blob": "393d835a03e1d6494dbca82e50859172bea0623c",
+    "report_kind": "Raw IDA report from the user's persistent IDB, archived and read back from GitHub.",
+    "verified_new_entries": 1,
+    "corrected_existing_entries": 1,
     "verified_names": [
       {
-        "ea": "0x100F87120",
-        "name": "String_AppendPathSegment",
-        "confidence": "CONFIRMED"
-      },
-      {
-        "ea": "0x1011373A0",
-        "name": "String_JoinPathSegments",
-        "confidence": "CONFIRMED"
-      },
-      {
-        "ea": "0x10112C7E8",
-        "name": "ConfigText_FindSettingValue",
+        "ea": "0x1010CB790",
+        "name": "CommandLine_SetGlobalBuffers",
         "confidence": "CONFIRMED"
       },
       {
         "ea": "0x1010C31DC",
-        "name": "HYP_Config_GetGlobalTextBuffer",
-        "confidence": "HYPOTHESIS"
-      },
-      {
-        "ea": "0x101071CF0",
-        "name": "HYP_FatalErrorReporter",
-        "confidence": "HYPOTHESIS"
+        "name": "CommandLine_GetGlobalTextBuffer",
+        "confidence": "CONFIRMED",
+        "corrected_from": "HYP_Config_GetGlobalTextBuffer"
       }
     ]
   }
