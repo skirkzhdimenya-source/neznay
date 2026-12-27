@@ -323,10 +323,10 @@ Source: [IDA_IOS_CommandLine_Config_Provenance_Trace_20261227_175453_upload_2026
 
 - The IDA rename delta from the preceding probe was applied successfully: `0x1014899EC` → `IOS_AssembleCommandLine` (`RENAMED=1`, collisions/missing/failures all zero, one function comment added).
 - `0x10107D4EC` calls `+[NSUserDefaults standardUserDefaults]`, constructs a lookup key through `0x10107D44C`, calls `-[NSUserDefaults fb_objectForKey:]`, converts the returned string object to UTF-16, and returns whether a value was found. Consequently, the `ReplacementCL` and `AppendCL` settings queried under section `I` are sourced through iOS user defaults, not directly from `Cloud/IoStoreOnDemand.ini`.
-- The exact composed user-defaults key is still unknown because the body of `0x10107D44C` has not yet been inspected. The settings' population/setter path and actual stored values are also unverified; do not infer a preference plist path or key spelling yet.
+- At the time of this report, the exact composed key and settings population path were still unknown. The subsequent 18:00 trace resolves the key strings as `I/ReplacementCL` and `I/AppendCL`; the setter/population path and actual stored values remain unresolved (see follow-up below).
 - The process-start function `0x104A39F88` builds `qword_10D57DD28` from its real `argv[1...]` entries: it iterates the argument vector, converts each argument to UTF-16, joins them, then stores the resulting string at `0x10D57DD28`. This is not an independent configuration provider.
 - Immediately before the boot call to `IOS_AssembleCommandLine` at `0x104A3A0F8`, `start` zeroes the local two-word argument structure at `0x104A3A0F0`. Thus the builder's `a1` input is empty on this primary boot path. Its two other calls are in `-[IOSAppDelegate handleOpenURL:sourceApplication:annotation:]` and belong to the separate URL callback path.
-- `0x1014965A0` converts its supplied UTF-16 path to a C string, opens it with `fopen(..., "r")`, reads the first line with `fgets`, strips trailing newline characters, converts that line back to UTF-16, and appends it to the global command line through `0x1010CBDCC`. The caller prepares paths from `NSBundle.mainBundle.bundlePath` and the Documents directory, with a `sandboxReceipt`-dependent choice between them. The exact final filename/path semantics still need to be established by tracing the path helper and the input to this routine.
+- At the time of this report, the path-helper suffix semantics were not yet traced. The subsequent 18:00 report shows that the caller appends only `/` to the bundle path and Documents path before passing those candidate strings to `0x1014965A0`; no filename component is constructed in the visible caller. The file-open import and this directory-like candidate behavior remain under investigation.
 - No actual `Ias.EncryptionKey` or `Ias.TocUrl` value was extracted. No AES-key bytes were printed, and the two outstanding target GUID mappings remain unresolved.
 
 ### IDA rename registry updated
@@ -348,6 +348,48 @@ Its three-entry incremental rename delta is:
 - `0x1014965A0` → `IOS_AppendCommandLineFileContents` (confirmed);
 - `0x1010CBDCC` → `CommandLine_AppendText` (confirmed).
 
-The probe does not reapply the historical manifest, attach to the game, read live memory, patch executable bytes, scan a core, or extract AES-key bytes. The new script was committed and read back from GitHub. It has not yet been run in the persistent IDB. After syncing `~/neznay`, run it in the already-open IDA database with **File → Script file…**. Its report goes to the existing `~/SilverPalaceMapInventory/ida_map_recon/` directory and is transferred with the canonical sender:
+The probe does not reapply the historical manifest, attach to the game, read live memory, patch executable bytes, scan a core, or extract AES-key bytes. The new script was committed and read back from GitHub. It was subsequently run in the persistent IDB; its three-entry rename delta completed successfully. The archived report and confirmed findings are recorded in the 18:00 follow-up below. Its report went to the existing `~/SilverPalaceMapInventory/ida_map_recon/` directory and was transferred with the canonical sender:
+`$HOME/neznay/archive/source/tools/map_asset_inventory/chest_probe/ida/send_ida_report.sh`.
+
+## iOS command-line settings keys and file candidate behavior — 18:00 follow-up (2026-12-27)
+
+Source: [IDA_IOS_CommandLine_Setting_File_Provider_Trace_20261227_180044_upload_20261227_180126_33142.txt](../reports/ida/IDA_IOS_CommandLine_Setting_File_Provider_Trace_20261227_180044_upload_20261227_180126_33142.txt), blob `e1137dddb0741f8b8ec1a9dec0a4233ff2d7e41a`.
+
+### Confirmed findings
+
+- The preceding IDA delta was applied cleanly:
+  - `0x10107D4EC` → `IOS_UserDefaults_GetStringForSectionKey`.
+  - `0x1014965A0` → `IOS_AppendCommandLineFileContents`.
+  - `0x1010CBDCC` → `CommandLine_AppendText`.
+  - Counts: renamed 3, already-correct 0, collisions 0, missing 0, rename failures 0, comments added 3, comment failures 0.
+- `0x10107D44C` joins its two UTF-16 string arguments with `/` and returns an NSString. In `IOS_AssembleCommandLine`, the arguments are section `I` and setting names `ReplacementCL` / `AppendCL`. The exact standard-user-defaults keys are therefore `I/ReplacementCL` and `I/AppendCL`.
+- `0x10107D4EC` calls `+[NSUserDefaults standardUserDefaults]`, constructs that slash-separated key, retrieves it using `-[NSUserDefaults fb_objectForKey:]`, and converts the returned string to UTF-16. The values come through the app's standard iOS defaults domain. Their actual stored values and the code/provider that writes them are not yet known.
+- A separate caller at `0x100FB0328` uses the same getter with `Unreal Engine/Identifiers` and `M`, demonstrating another slash-separated hierarchical defaults key. This is a separate identifier setting and is not evidence that it supplies the IoStore On-Demand values.
+- The path helper `0x100F86CEC` appends the supplied UTF-16 string to an FString-like object. In the iOS startup caller it appends only `/` to `NSBundle.mainBundle.bundlePath`, and separately appends only `/` to the Documents directory returned by `NSSearchPathForDirectoriesInDomains(9, 1, 1)`.
+- The receipt-dependent branch in `IOS_AssembleCommandLine` passes the Documents candidate (`Documents/`) to `IOS_AppendCommandLineFileContents` first when the receipt URL's last component is `sandboxReceipt`; if the open helper returns false, it passes the bundle candidate (`bundlePath/`). When the receipt is not sandboxed, it passes the bundle candidate only.
+- `IOS_AppendCommandLineFileContents` converts the supplied UTF-16 candidate to a C string and passes it directly to the `_openssl_fopen_0` import with mode `r`. It then attempts `fgets`, strips trailing newline characters, converts any line read to UTF-16, and appends it to the global command line through `CommandLine_AppendText`.
+- Crucially, no filename suffix is built between the path candidates and the `fopen` call in the traced code. The exact import implementation/semantics and the reason these directory-like paths are passed to it are still unresolved. Do not invent a filename or claim that a particular command-line file has been found.
+- No actual `Ias.EncryptionKey` or `Ias.TocUrl` value was extracted. No AES-key bytes were printed. The two outstanding GUID mappings remain unresolved.
+
+### IDA rename registry updated
+
+The cumulative registry now contains 126 entries. It includes the three successful names from this report and retains the previously confirmed `IOS_AssembleCommandLine` name. Registry state and source metadata point to this report/script pair.
+
+### Prepared next IDA trace — defaults writer and actual fopen target
+
+Source: [ida_ios_commandline_file_and_defaults_writer_trace.py](../source/tools/map_asset_inventory/chest_probe/ida/ida_ios_commandline_file_and_defaults_writer_trace.py), commit `58042e2fc3031e9b3893d137889c561d38903ed4`, blob `50d2fe150a8bdb7cd3f3a8c05f02ac8c5be56863`.
+
+This focused read-only IDAPython probe inspects:
+- `0x10107D3DC` and its callers to identify the code that writes or updates the hierarchical NSUserDefaults entries;
+- the section/key builder `0x10107D44C`, getter `0x10107D4EC`, and related identifier initialization path;
+- `0x100F84DC0` / `0x100F86CEC` to validate the exact string append operation;
+- the `IOS_AssembleCommandLine` callsites, the two candidate paths, and `IOS_AppendCommandLineFileContents`;
+- the `_openssl_fopen_0` import and its references, plus NSUserDefaults setter/reader selector references and possible command-line filename strings.
+
+Its only naming changes are:
+- `0x10107D44C` → `IOS_UserDefaults_BuildSectionKey` (confirmed);
+- `0x100F86CEC` → `String_Append` (confirmed).
+
+The script does not reapply the historical manifest, attach to the game, read live memory, patch executable bytes, scan a core, or extract AES-key bytes. It has been committed and read back from GitHub; it has **not** been run in the persistent IDB yet. After syncing `~/neznay`, run it in the already-open IDA database with **File → Script file…**. The report is written to the existing `~/SilverPalaceMapInventory/ida_map_recon/` directory and transferred with the canonical sender:
 `$HOME/neznay/archive/source/tools/map_asset_inventory/chest_probe/ida/send_ida_report.sh`.
 
