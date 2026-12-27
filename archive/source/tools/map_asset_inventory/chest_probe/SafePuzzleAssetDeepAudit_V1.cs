@@ -175,7 +175,7 @@ foreach (var reader in unloadedReadersBeforeDeepAudit.OrderBy(item => item.Path,
         }
         else if (!reader.IsEncrypted)
         {
-            reader.MountTo(provider.Files, provider.PathComparer);
+            reader.MountTo(provider.Files, provider.PathComparer, null);
             manualReaderMounts++;
             status = "MANUAL_MOUNT_UNENCRYPTED";
         }
