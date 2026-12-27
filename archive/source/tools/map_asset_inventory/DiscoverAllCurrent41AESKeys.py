@@ -276,7 +276,7 @@ def main_scan():
                             read_start + key_start,
                         )
 
-            base64_end = min(len(data), primary_end + 64)
+            base64_end = min(len(data), primary_end + 128)
             for token_match in BASE64_RE.finditer(data, max(0, primary_start - 1), base64_end):
                 token_pos = token_match.start()
                 if token_pos < primary_start:
