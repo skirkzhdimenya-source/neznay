@@ -27,8 +27,10 @@ if (maxRows < 1 || maxRows > 117) throw new ArgumentOutOfRangeException(nameof(m
 var coreInfo = new FileInfo(corePath);
 if (coreInfo.Length != 11599642624L)
     throw new InvalidDataException($"Unexpected core size: {coreInfo.Length}");
-if (coreInfo.LastWriteTimeUtc.Ticks == 0)
-    throw new InvalidDataException("Core metadata could not be read.");
+const long expectedCoreMtimeNs = 1798125447057859436L;
+var expectedCoreMtimeTicks = DateTime.UnixEpoch.Ticks + expectedCoreMtimeNs / 100;
+if (coreInfo.LastWriteTimeUtc.Ticks != expectedCoreMtimeTicks)
+    throw new InvalidDataException($"Core mtime mismatch: expected_ns={expectedCoreMtimeNs}; actual_utc={coreInfo.LastWriteTimeUtc:O}");
 
 var home = Environment.GetFolderPath(Environment.SpecialFolder.UserProfile);
 var pakRoots = new[]
