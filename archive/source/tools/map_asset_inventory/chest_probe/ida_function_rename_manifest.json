@@ -3,7 +3,7 @@
   "project": "Silver Palace / SilverPalaceClient",
   "image_base": "0x100000000",
   "purpose": "Canonical cumulative recovery registry for IDA function names/comments. Ordinary incremental probes must not embed or reapply this file.",
-  "state": "116 entries total: 107 previously verified entries plus 9 CP26 entries applied and verified in the user's active IDA database. CP26 preserved the existing non-generic name j_FProperty_RegisterTypeDescriptor at 0x1012D6800 rather than overwriting it.",
+  "state": "121 entries total: 107 previously verified entries, 9 CP26 entries applied and verified, and 5 additional entries from subsequent verified IDA deltas.",
   "source_script": "archive/source/tools/map_asset_inventory/chest_probe/ida_root_component_transform_rotation_probe.py",
   "source_report": "archive/reports/ida/SilverPalace_RootComponent_Transform_Rotation_Probe.txt",
   "entries": [
@@ -702,22 +702,72 @@
       "name": "FFieldPathProperty_CreateRegistrationDescriptor",
       "confidence": "CONFIRMED",
       "evidence": "CP25 identifies this callback as the FFieldPathProperty registration callback; its body allocates a 120-byte vtable-backed descriptor-like object and initializes it. Exact descriptor C++ type/member names are not asserted. CP26 applied and verified this name and its evidence comment."
+    },
+    {
+      "ea": "0x100F87120",
+      "name": "String_AppendPathSegment",
+      "confidence": "CONFIRMED",
+      "evidence": "The function appends a UTF-16 path segment and inserts '/' when adjacent components do not already provide a slash or backslash separator. It is called by String_JoinPathSegments while composing Cloud/IoStoreOnDemand.ini."
+    },
+    {
+      "ea": "0x1011373A0",
+      "name": "String_JoinPathSegments",
+      "confidence": "CONFIRMED",
+      "evidence": "The function initializes an output UTF-16 string from the first segment and appends the remaining segments using String_AppendPathSegment. The IoStoreOnDemand caller supplies Cloud and IoStoreOnDemand.ini."
+    },
+    {
+      "ea": "0x10112C7E8",
+      "name": "ConfigText_FindSettingValue",
+      "confidence": "CONFIRMED",
+      "evidence": "The function scans a supplied UTF-16 text buffer for a case-normalized key, handles quoted text and value delimiters, and copies the matching value into the caller's output. Later evidence identifies the supplied global text as the command-line buffer."
+    },
+    {
+      "ea": "0x1010C31DC",
+      "name": "HYP_Config_GetGlobalTextBuffer",
+      "confidence": "HYPOTHESIS",
+      "evidence": "The function returns the global UTF-16 object at 0x10D4E04FA after checking guard byte 0x10D4E04F8. At the time this name was applied, the buffer producer was unresolved; subsequent report traced the writer to command-line initialization, and a follow-up delta will correct this HYP name."
+    },
+    {
+      "ea": "0x101071CF0",
+      "name": "HYP_FatalErrorReporter",
+      "confidence": "HYPOTHESIS",
+      "evidence": "The function supplies the literal Fatal error: to the error-formatting helper at 0x1010C3CC0 and then invokes 0x1010C479C. The exact fatal/termination contract of the final callee remains unconfirmed."
     }
   ],
   "last_update": {
-    "source_script": "archive/source/tools/core_sdk_explorer/ffield_registration_diagnostic_ida_probe.py",
-    "source_commit": "ee83323d98f79aedf697c55ae018a8784cc5f209",
-    "source_git_blob": "5fe2b06143a6af06f83cbaedab3f160232060f02",
-    "report": "archive/reports/ida/SilverPalace_Reflection_Registration_Diagnostic_IDA_Chat_Transcript_20261220.txt",
-    "report_kind": "Normalized Chat_Transcript from user-pasted IDA output; not byte-identical to local IDA report file.",
-    "verified_new_entries": 9,
-    "skipped_preserved_name": {
-      "ea": "0x1012D6800",
-      "existing_name": "j_FProperty_RegisterTypeDescriptor",
-      "desired_name": "FProperty_RegisterTypeDescriptor_Thunk",
-      "reason": "Guarded script preserved non-generic existing name."
-    },
-    "binary_sha256": "978739a2a278519231263e78320b4c9e70a69badddc076209b7ad227b019119b",
-    "macho_uuid": "149022EB-5FDB-350F-8818-F8AB7AE9DAA0"
+    "source_script": "archive/source/tools/map_asset_inventory/chest_probe/ida/ida_iostore_config_buffer_population_trace.py",
+    "source_commit": "0507355c3c181667cd225e0001343caa1e9f85d9",
+    "source_git_blob": "5cdf9115631f6f1d127c1b8c4b5b398b7e02804d",
+    "report": "archive/reports/ida/IDA_IoStoreConfigBuffer_Population_Trace_20261227_174322_upload_20261227_174330_26736.txt",
+    "report_git_blob": "5fa6e04702146e4f389814b9fea9b400668f528b",
+    "report_kind": "Raw IDA report from the user's persistent IDB; complete contents archived and read back from GitHub.",
+    "verified_new_entries": 5,
+    "verified_names": [
+      {
+        "ea": "0x100F87120",
+        "name": "String_AppendPathSegment",
+        "confidence": "CONFIRMED"
+      },
+      {
+        "ea": "0x1011373A0",
+        "name": "String_JoinPathSegments",
+        "confidence": "CONFIRMED"
+      },
+      {
+        "ea": "0x10112C7E8",
+        "name": "ConfigText_FindSettingValue",
+        "confidence": "CONFIRMED"
+      },
+      {
+        "ea": "0x1010C31DC",
+        "name": "HYP_Config_GetGlobalTextBuffer",
+        "confidence": "HYPOTHESIS"
+      },
+      {
+        "ea": "0x101071CF0",
+        "name": "HYP_FatalErrorReporter",
+        "confidence": "HYPOTHESIS"
+      }
+    ]
   }
 }
