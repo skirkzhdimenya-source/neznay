@@ -8,6 +8,7 @@ PROBE_REL="archive/source/tools/map_asset_inventory/core_iostore_mount_state_pro
 EXPECTED_PROBE_BLOB="b812de6de63aa745344d15fe0d654648ebf690b5"
 PROBE="$REPO_DIR/$PROBE_REL"
 CORE_READER_REL="archive/source/tools/core_sdk_explorer/core_reader.py"
+RUNNER_REL="archive/source/tools/map_asset_inventory/run_iostore_mount_state_probe_1_0_0_41.sh"
 REPORT_DIR_REL="archive/reports/probes"
 REPO_REPORT_DIR="$REPO_DIR/$REPORT_DIR_REL"
 MIRROR_REPORT_DIR="$MIRROR_DIR/$REPORT_DIR_REL"
@@ -46,6 +47,10 @@ TRACKED_STATUS="$(git -C "$REPO_DIR" status --porcelain --untracked-files=no)"
 test -z "$TRACKED_STATUS" || fail "TRACKED_WORKTREE_NOT_CLEAN; refusing to pull or stage"
 
 git -C "$REPO_DIR" pull --ff-only
+git -C "$REPO_DIR" fetch origin
+AHEAD_BEHIND="$(git -C "$REPO_DIR" rev-list --left-right --count origin/main...HEAD)"
+test "$AHEAD_BEHIND" = "0 0" || fail "LOCAL_MAIN_DIVERGED_FROM_ORIGIN=$AHEAD_BEHIND"
+test -z "$(git -C "$REPO_DIR" status --porcelain --untracked-files=no)" || fail "TRACKED_WORKTREE_CHANGED_AFTER_PULL"
 test -f "$PROBE" || fail "PROBE_SOURCE_MISSING=$PROBE"
 test -f "$REPO_DIR/$CORE_READER_REL" || fail "CORE_READER_SOURCE_MISSING=$CORE_READER_REL"
 ACTUAL_PROBE_BLOB="$(git -C "$REPO_DIR" hash-object "$PROBE")"
@@ -53,8 +58,10 @@ test "$ACTUAL_PROBE_BLOB" = "$EXPECTED_PROBE_BLOB" || fail "PROBE_SOURCE_BLOB_MI
 
 MIRROR_PROBE="$MIRROR_DIR/$PROBE_REL"
 MIRROR_CORE_READER="$MIRROR_DIR/$CORE_READER_REL"
+MIRROR_RUNNER="$MIRROR_DIR/$RUNNER_REL"
 mirror_exact "$PROBE" "$MIRROR_PROBE"
 mirror_exact "$REPO_DIR/$CORE_READER_REL" "$MIRROR_CORE_READER"
+mirror_exact "$REPO_DIR/$RUNNER_REL" "$MIRROR_RUNNER"
 
 PYTHON_BIN=""
 for candidate in \
