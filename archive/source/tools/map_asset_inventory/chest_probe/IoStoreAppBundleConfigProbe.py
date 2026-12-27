@@ -8,6 +8,7 @@ import re
 import shutil
 import subprocess
 import sys
+import tempfile
 from datetime import datetime
 from pathlib import Path
 
@@ -100,10 +101,11 @@ def app_roots() -> list[Path]:
     ]
 
 
-def discover_apps() -> tuple[list[dict], list[str]]:
+def discover_apps(roots_override: list[Path] | None = None) -> tuple[list[dict], list[str]]:
     found: dict[str, dict] = {}
     root_notes: list[str] = []
-    for root in app_roots():
+    roots = app_roots() if roots_override is None else roots_override
+    for root in roots:
         if not root.is_dir():
             root_notes.append(f"APP_ROOT={root} EXISTS=NO")
             continue
