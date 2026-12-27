@@ -134,3 +134,20 @@ Next command sequence after syncing `neznay`:
 then
 `python3 archive/source/tools/map_asset_inventory/chest_probe/IoStoreAppBundleConfigProbe.py`.
 
+
+
+## Explicit PlayCover app path supplied; probe updated (2026-12-27)
+
+User confirmed the exact app bundle path:
+`/Users/denisrazuvaev/Library/Containers/io.playcover.PlayCover/Applications/com.elementagames.silverpalace.apple.app`.
+
+The earlier run ended before scanning because `plistlib.load()` raised `xml.parsers.expat.ExpatError`; this exception was not handled by the previous `read_info()`. The new probe revision:
+- catches `expat.ExpatError` when reading app metadata, so a malformed/nonstandard Info.plist no longer aborts path discovery;
+- accepts the supplied `.app` path as its single command-line argument and verifies that `SilverPalaceClient` exists in the bundle;
+- records the resolved app path and whether Info.plist could be read;
+- includes fixture checks for explicit-path override and malformed Info.plist handling.
+
+Current probe commit: `f1498f240dea896328b14bcb938c33ab5772cb5a`.
+Current probe blob: `39fcb364803986d8ff99cff4f62cccadbcf68c0c`.
+
+The actual user app has not yet been read/scanned by this revision. Do not treat the supplied path alone as proof that the executable was validated; the next Mac run will perform that check.
