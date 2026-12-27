@@ -1,0 +1,38 @@
+SILVER PALACE — IOSTORE APP-BUNDLE CONFIG PROBE TERMINAL LOG
+===========================================================
+RUN_ID=20261227_172952_22081
+PROBE_EXIT_STATUS=0
+REPORT_PATH=/tmp/SilverPalace_IoStoreOnDemand_AppBundle_20261227_172952_22081.txt
+REPORT_SHA256=e7fe2e6f5b294a0088405db99c325fd751b4477fbea76e7480ab999e312a3284
+PROBE_OUTPUT_BEGIN
+SILVER PALACE — IOSTORE ON-DEMAND APP-BUNDLE CONFIG SEARCH
+===========================================================
+RUN_ID=20261227_172952_22081
+READ_ONLY=YES
+EXPECTED_BUNDLE_IDS=com.elementagames.silverpalace.apple,com.elementagames.silverpalace.apple.app
+EXPECTED_EXECUTABLE=SilverPalaceClient
+Paks/UTOC/UCAS excluded; only loose text/config files are inspected.
+AES key values are redacted; AES_KEY_BYTES_PRINTED=NO
+APP_BUNDLE_COUNT=1
+APP_BUNDLE_PATH_OVERRIDE=YES
+APP_BUNDLE_PATH_SUPPLIED=/Users/denisrazuvaev/Library/Containers/io.playcover.PlayCover/Applications/com.elementagames.silverpalace.apple.app
+APP_BUNDLE_PATH_RESOLVED=/Users/denisrazuvaev/Library/Containers/io.playcover.PlayCover/Applications/com.elementagames.silverpalace.apple.app
+APP_BUNDLE_PATH_INFO_PLIST_STATUS=READABLE
+APP_BUNDLE=/Users/denisrazuvaev/Library/Containers/io.playcover.PlayCover/Applications/com.elementagames.silverpalace.apple.app
+APP_INFO_PLIST=/Users/denisrazuvaev/Library/Containers/io.playcover.PlayCover/Applications/com.elementagames.silverpalace.apple.app/Info.plist
+APP_CF_BUNDLE_IDENTIFIER=com.elementagames.silverpalace.apple
+APP_EXECUTABLE=SilverPalaceClient
+CONFIG_TEXT_FILES_SCANNED=25
+CONFIG_READ_ERRORS=0
+CONFIG_OVERSIZE_SKIPPED=0
+EXACT_IOSTORE_ON_DEMAND_INI_COUNT=0
+MATCHING_TEXT_FILES=0
+TARGET_GUID_3455B7BA4BBC2BC46365C39BE37765EB_PRESENT=NO
+TARGET_GUID_37866CFC47150995B7423487A04AF9E9_PRESENT=NO
+EXACT_CONFIG_RESULT=NOT_FOUND_IN_SCANNED_APP_BUNDLES
+IAS_ENCRYPTION_KEY_FIELD=NOT_FOUND_IN_MATCHING_TEXT_FILES
+CLOUD_SECTION=NOT_FOUND_IN_MATCHING_TEXT_FILES
+PAKS_UTOC_UCAS_SCANNED=NO
+AES_KEY_BYTES_PRINTED=NO
+END
+PROBE_OUTPUT_END
