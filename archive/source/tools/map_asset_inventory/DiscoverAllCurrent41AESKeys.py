@@ -325,7 +325,7 @@ def main_scan():
     report = [
         "SILVER PALACE 1.0.0.41 — FULL AES KEY DISCOVERY",
         "================================================",
-        f"Core: {CORE}",
+        "Core: ~/sp.multikey_1.0.0.41_full.core",
         f"Core bytes: {core_size}",
         f"Core mtime ns: {core_stat.st_mtime_ns}",
         "Core access: read-only",
@@ -362,6 +362,15 @@ def main_scan():
     print("\n".join(report))
     print("CANDIDATE_MANIFEST=" + str(CANDIDATES))
     print("SCAN_REPORT=" + str(SCAN_REPORT))
+
+def display_utoc_path(value):
+    full_path = Path(value).resolve()
+    for root in PAK_ROOTS:
+        try:
+            return f"{root.name}/{full_path.relative_to(root.resolve())}"
+        except ValueError:
+            continue
+    return full_path.name
 
 def merge_verified():
     OUT_DIR.mkdir(parents=True, exist_ok=True)
@@ -406,7 +415,7 @@ def merge_verified():
                 output.write(f"# Dump offset: {row['OFFSET']}\n")
                 output.write(f"# SHA-256 prefix: {row['FINGERPRINT']}\n")
                 output.write("# CUE4Parse exact UTOC mount: PASS\n")
-                output.write(f"# UTOC: {row['UTOC_PATH']}\n")
+                output.write(f"# UTOC: {display_utoc_path(row['UTOC_PATH'])}\n")
                 output.write(f"{row['GUID'].upper()} = {row['KEY_HEX'].lower()}\n\n")
 
     final_mapping = parse_key_file(CANONICAL)
@@ -422,12 +431,12 @@ def merge_verified():
         "All appended mappings passed CUE4Parse exact-UTOC mounting.",
         "",
         "New GUIDs:",
-        *[f"  {row['GUID'].upper()} | {row['FINGERPRINT']} | {row['UTOC_PATH']}" for row in additions],
+        *[f"  {row['GUID'].upper()} | {row['FINGERPRINT']} | {display_utoc_path(row['UTOC_PATH'])}" for row in additions],
         "",
         "Conflicts:",
         *[f"  {guid}" for guid in conflicts],
         "",
-        f"Canonical file: {CANONICAL}",
+        "Canonical file: archive/data/AES_Key.txt",
     ]
     MERGE_REPORT.write_text("\n".join(lines) + "\n", encoding="utf-8")
     print("\n".join(lines))
