@@ -1,0 +1,145 @@
+SILVER PALACE 1.0.0.41 — CANDIDATE FORENSICS
+===========================================
+Core: /Users/denisrazuvaev/sp.multikey_1.0.0.41_full.core
+Core bytes: 11599642624
+Core access: read-only; random 32-byte reads only
+Full core rescan: NO
+Source validation report: /Users/denisrazuvaev/neznay/automap-transfer/SilverPalace_Current41_CUE4Parse_20261227_130800_34573.txt
+Rows requested: 3
+
+CANDIDATE 063ACD4F429FB6AF38BCF2BE5402A0DC
+  Fingerprint in old report: 69edae738fa482d5
+  Core key offset: 9786285648
+  Report UTOC basename: pakchunk21-artreseffectres-iosclient_27_p.utoc
+  Recovered_key_fingerprint: 69edae738fa482d5
+  Fingerprint_matches_report: True
+  GUID_immediately_before_key_matches_UTOC: True
+  Exact_UTOC_path: /Users/denisrazuvaev/Library/Containers/com.elementagames.silverpalace.apple/Data/Documents/SilverPalace/PersistentDownloadDir/Paks/Normal-1.0.0.40-001/pakchunk21-artreseffectres-iosclient_27_p.utoc
+  CUE_Version=7
+  CUE_TocHeaderSize=144
+  CUE_TocEntryCount=7
+  CUE_CompressedBlockCount=22
+  CUE_CompressedBlockEntrySize=12
+  CUE_PerfectHashSeeds=4
+  CUE_ChunksWithoutPerfectHash=0
+  CUE_CompressionMethodNameCount=0
+  CUE_CompressionMethodNameLength=32
+  CUE_ContainerFlags=Compressed, Encrypted, Indexed
+  CUE_EncryptionMethod=AES
+  CUE_DirectoryIndexSize=656
+  MANUAL_DirectoryIndexOffset=578
+  CUE_DirectoryIndexOffset=578
+  MANUAL_OFFSET_MATCHES_CUE=True
+  KEY_WINDOW=+16 | core_offset=9786285648 | fingerprint=69edae738fa482d5 | FStringLength=48 | CUE_IsValidIndex=True | TestAesKey=True
+  FIRST_WINDOW_FINGERPRINT_MATCHES_OLD_REPORT=True
+  FIRST_WINDOW_DECRYPTED_PREFIX=300000002E2E2F2E2E2F2E2E2F53696C76657250616C6163652F436F6E74656E
+  KEY_WINDOW=+24 | core_offset=9786285656 | fingerprint=314560ead142318b | FStringLength=576998418 | CUE_IsValidIndex=False | TestAesKey=False
+  KEY_WINDOW=+32 | core_offset=9786285664 | fingerprint=acd37ea75e363a3b | FStringLength=-232831198 | CUE_IsValidIndex=False | TestAesKey=False
+  KEY_WINDOW=+40 | core_offset=9786285672 | fingerprint=309437ee0e548c96 | FStringLength=-1840419509 | CUE_IsValidIndex=False | TestAesKey=False
+  KEY_WINDOW=+48 | core_offset=9786285680 | fingerprint=816d2ed417218691 | FStringLength=-877125527 | CUE_IsValidIndex=False | TestAesKey=False
+  KEY_WINDOW=+56 | core_offset=9786285688 | fingerprint=8fd8d6ba6f782d3c | FStringLength=-1673418356 | CUE_IsValidIndex=False | TestAesKey=False
+  KEY_WINDOW=+64 | core_offset=9786285696 | fingerprint=d819340f32a3dc95 | FStringLength=-21697652 | CUE_IsValidIndex=False | TestAesKey=False
+  KEY_WINDOW=+72 | core_offset=9786285704 | fingerprint=175da3a4a77e0fce | FStringLength=-1910164205 | CUE_IsValidIndex=False | TestAesKey=False
+  KEY_WINDOW=+80 | core_offset=9786285712 | fingerprint=9cfdbf1b57a94200 | FStringLength=2032453275 | CUE_IsValidIndex=False | TestAesKey=False
+  KEY_WINDOW=+88 | core_offset=9786285720 | fingerprint=195a8e0a6b36074e | FStringLength=1632909364 | CUE_IsValidIndex=False | TestAesKey=False
+  KEY_WINDOW=+96 | core_offset=9786285728 | fingerprint=55b11c3867350318 | FStringLength=1984439531 | CUE_IsValidIndex=False | TestAesKey=False
+  KEY_WINDOW=+104 | core_offset=9786285736 | fingerprint=35b5f5098c69e85c | FStringLength=-452947887 | CUE_IsValidIndex=False | TestAesKey=False
+  KEY_WINDOW=+112 | core_offset=9786285744 | fingerprint=60156f1ee838c25e | FStringLength=-1948148711 | CUE_IsValidIndex=False | TestAesKey=False
+  KEY_WINDOW=+120 | core_offset=9786285752 | fingerprint=bb6966f855befcbe | FStringLength=619239143 | CUE_IsValidIndex=False | TestAesKey=False
+  KEY_WINDOW=+128 | core_offset=9786285760 | fingerprint=75e3124c6fd468d1 | FStringLength=1045327189 | CUE_IsValidIndex=False | TestAesKey=False
+  STRICT_VALID_WINDOWS=1
+  CUE_CONFIRMED_WINDOWS=1
+  FIRST_WINDOW_PREFIX_LOGGED=True
+  RESULT=A_CANDIDATE_WINDOW_PASSED_CUE
+
+CANDIDATE 070749FD4DA9D95627D65381229F0A94
+  Fingerprint in old report: 16f812067d6d99b7
+  Core key offset: 9786305192
+  Report UTOC basename: pakchunk8ae-mapswpsp_ow_main_eight_and_nine-iosclient_25_p.utoc
+  Recovered_key_fingerprint: 16f812067d6d99b7
+  Fingerprint_matches_report: True
+  GUID_immediately_before_key_matches_UTOC: True
+  Exact_UTOC_path: /Users/denisrazuvaev/Library/Containers/com.elementagames.silverpalace.apple/Data/Documents/SilverPalace/PersistentDownloadDir/Paks/Normal-1.0.0.38-001/pakchunk8ae-mapswpsp_ow_main_eight_and_nine-iosclient_25_p.utoc
+  CUE_Version=7
+  CUE_TocHeaderSize=144
+  CUE_TocEntryCount=6
+  CUE_CompressedBlockCount=3
+  CUE_CompressedBlockEntrySize=12
+  CUE_PerfectHashSeeds=3
+  CUE_ChunksWithoutPerfectHash=0
+  CUE_CompressionMethodNameCount=0
+  CUE_CompressionMethodNameLength=32
+  CUE_ContainerFlags=Compressed, Encrypted, Indexed
+  CUE_EncryptionMethod=AES
+  CUE_DirectoryIndexSize=352
+  MANUAL_DirectoryIndexOffset=324
+  CUE_DirectoryIndexOffset=324
+  MANUAL_OFFSET_MATCHES_CUE=True
+  KEY_WINDOW=+16 | core_offset=9786305192 | fingerprint=16f812067d6d99b7 | FStringLength=73 | CUE_IsValidIndex=True | TestAesKey=True
+  FIRST_WINDOW_FINGERPRINT_MATCHES_OLD_REPORT=True
+  FIRST_WINDOW_DECRYPTED_PREFIX=490000002E2E2F2E2E2F2E2E2F53696C76657250616C6163652F436F6E74656E
+  KEY_WINDOW=+24 | core_offset=9786305200 | fingerprint=26cc11ca2624da87 | FStringLength=-1181088998 | CUE_IsValidIndex=False | TestAesKey=False
+  KEY_WINDOW=+32 | core_offset=9786305208 | fingerprint=75eaad37535b105a | FStringLength=988405342 | CUE_IsValidIndex=False | TestAesKey=False
+  KEY_WINDOW=+40 | core_offset=9786305216 | fingerprint=e9bd8e96e9a20cab | FStringLength=1074558605 | CUE_IsValidIndex=False | TestAesKey=False
+  KEY_WINDOW=+48 | core_offset=9786305224 | fingerprint=bb2e631f674ceb64 | FStringLength=2128477958 | CUE_IsValidIndex=False | TestAesKey=False
+  KEY_WINDOW=+56 | core_offset=9786305232 | fingerprint=c5260237de7a5d96 | FStringLength=-224570533 | CUE_IsValidIndex=False | TestAesKey=False
+  KEY_WINDOW=+64 | core_offset=9786305240 | fingerprint=898c428fb3e89db9 | FStringLength=-1928646833 | CUE_IsValidIndex=False | TestAesKey=False
+  KEY_WINDOW=+72 | core_offset=9786305248 | fingerprint=e977fba5d3d74fcd | FStringLength=1220880378 | CUE_IsValidIndex=False | TestAesKey=False
+  KEY_WINDOW=+80 | core_offset=9786305256 | fingerprint=6acae02a458a0eb4 | FStringLength=601860519 | CUE_IsValidIndex=False | TestAesKey=False
+  KEY_WINDOW=+88 | core_offset=9786305264 | fingerprint=4106b3d88e493262 | FStringLength=945121026 | CUE_IsValidIndex=False | TestAesKey=False
+  KEY_WINDOW=+96 | core_offset=9786305272 | fingerprint=ec608d476d49e006 | FStringLength=-712037224 | CUE_IsValidIndex=False | TestAesKey=False
+  KEY_WINDOW=+104 | core_offset=9786305280 | fingerprint=b91534d6f59f278c | FStringLength=1241754179 | CUE_IsValidIndex=False | TestAesKey=False
+  KEY_WINDOW=+112 | core_offset=9786305288 | fingerprint=6180cff723eadb17 | FStringLength=-1374535015 | CUE_IsValidIndex=False | TestAesKey=False
+  KEY_WINDOW=+120 | core_offset=9786305296 | fingerprint=0835a7fbaf9f904c | FStringLength=915475700 | CUE_IsValidIndex=False | TestAesKey=False
+  KEY_WINDOW=+128 | core_offset=9786305304 | fingerprint=087b7f673d022080 | FStringLength=-2146281190 | CUE_IsValidIndex=False | TestAesKey=False
+  STRICT_VALID_WINDOWS=1
+  CUE_CONFIRMED_WINDOWS=1
+  FIRST_WINDOW_PREFIX_LOGGED=True
+  RESULT=A_CANDIDATE_WINDOW_PASSED_CUE
+
+CANDIDATE 071DE8ED406FD554BBDF52B50CA94775
+  Fingerprint in old report: 3cf1dd95105420f1
+  Core key offset: 9786302224
+  Report UTOC basename: pakchunk8ac-mapswpsp_ow_main_four_and_five-iosclient_24_p.utoc
+  Recovered_key_fingerprint: 3cf1dd95105420f1
+  Fingerprint_matches_report: True
+  GUID_immediately_before_key_matches_UTOC: True
+  Exact_UTOC_path: /Users/denisrazuvaev/Library/Containers/com.elementagames.silverpalace.apple/Data/Documents/SilverPalace/PersistentDownloadDir/Paks/Normal-1.0.0.37-001/pakchunk8ac-mapswpsp_ow_main_four_and_five-iosclient_24_p.utoc
+  CUE_Version=7
+  CUE_TocHeaderSize=144
+  CUE_TocEntryCount=3
+  CUE_CompressedBlockCount=56
+  CUE_CompressedBlockEntrySize=12
+  CUE_PerfectHashSeeds=2
+  CUE_ChunksWithoutPerfectHash=0
+  CUE_CompressionMethodNameCount=1
+  CUE_CompressionMethodNameLength=32
+  CUE_ContainerFlags=Compressed, Encrypted, Indexed
+  CUE_EncryptionMethod=AES
+  CUE_DirectoryIndexSize=208
+  MANUAL_DirectoryIndexOffset=922
+  CUE_DirectoryIndexOffset=922
+  MANUAL_OFFSET_MATCHES_CUE=True
+  KEY_WINDOW=+16 | core_offset=9786302224 | fingerprint=3cf1dd95105420f1 | FStringLength=73 | CUE_IsValidIndex=True | TestAesKey=True
+  FIRST_WINDOW_FINGERPRINT_MATCHES_OLD_REPORT=True
+  FIRST_WINDOW_DECRYPTED_PREFIX=490000002E2E2F2E2E2F2E2E2F53696C76657250616C6163652F436F6E74656E
+  KEY_WINDOW=+24 | core_offset=9786302232 | fingerprint=a28a3b17d32566e7 | FStringLength=-1767273532 | CUE_IsValidIndex=False | TestAesKey=False
+  KEY_WINDOW=+32 | core_offset=9786302240 | fingerprint=99a8694f9119c7c1 | FStringLength=-1534159089 | CUE_IsValidIndex=False | TestAesKey=False
+  KEY_WINDOW=+40 | core_offset=9786302248 | fingerprint=7ecf937b68b575f7 | FStringLength=2139374637 | CUE_IsValidIndex=False | TestAesKey=False
+  KEY_WINDOW=+48 | core_offset=9786302256 | fingerprint=017f55092bfb0414 | FStringLength=375047637 | CUE_IsValidIndex=False | TestAesKey=False
+  KEY_WINDOW=+56 | core_offset=9786302264 | fingerprint=46b2003f0cade457 | FStringLength=-156047893 | CUE_IsValidIndex=False | TestAesKey=False
+  KEY_WINDOW=+64 | core_offset=9786302272 | fingerprint=aa4a44ae7c473f38 | FStringLength=1436187819 | CUE_IsValidIndex=False | TestAesKey=False
+  KEY_WINDOW=+72 | core_offset=9786302280 | fingerprint=039b3f3555628e56 | FStringLength=292572824 | CUE_IsValidIndex=False | TestAesKey=False
+  KEY_WINDOW=+80 | core_offset=9786302288 | fingerprint=fbe490fa690e8c95 | FStringLength=-820707051 | CUE_IsValidIndex=False | TestAesKey=False
+  KEY_WINDOW=+88 | core_offset=9786302296 | fingerprint=6c930b9512a384a4 | FStringLength=-2085038927 | CUE_IsValidIndex=False | TestAesKey=False
+  KEY_WINDOW=+96 | core_offset=9786302304 | fingerprint=ac08307a740c3b28 | FStringLength=2036548550 | CUE_IsValidIndex=False | TestAesKey=False
+  KEY_WINDOW=+104 | core_offset=9786302312 | fingerprint=35b5322878e396fe | FStringLength=-20578523 | CUE_IsValidIndex=False | TestAesKey=False
+  KEY_WINDOW=+112 | core_offset=9786302320 | fingerprint=b7ad5ae44433bef3 | FStringLength=-814032939 | CUE_IsValidIndex=False | TestAesKey=False
+  KEY_WINDOW=+120 | core_offset=9786302328 | fingerprint=40f8abbb2507ef86 | FStringLength=-1573152776 | CUE_IsValidIndex=False | TestAesKey=False
+  KEY_WINDOW=+128 | core_offset=9786302336 | fingerprint=5c8308d5a516a3a8 | FStringLength=-1367876274 | CUE_IsValidIndex=False | TestAesKey=False
+  STRICT_VALID_WINDOWS=1
+  CUE_CONFIRMED_WINDOWS=1
+  FIRST_WINDOW_PREFIX_LOGGED=True
+  RESULT=A_CANDIDATE_WINDOW_PASSED_CUE
+
+END
