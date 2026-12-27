@@ -1,0 +1,3868 @@
+SILVER PALACE — IOSTORE ON-DEMAND / IAS KEY SOURCE TRACE
+========================================================
+DATABASE=SilverPalaceClient
+IMAGEBASE=0x100000000
+READ_ONLY=YES
+IDB_RENAMES=NO
+BYTE_PATCHES=NO
+PROCESS_ATTACH=NO
+CORE_SCAN=NO
+AES_KEY_BYTES_EXTRACTED=NO
+OUTPUT=/Users/denisrazuvaev/neznay/automap-transfer/SilverPalace_IoStoreOnDemand_SourceTrace_20261227_161849.txt
+
+TARGET STRING REFERENCES
+------------------------
+STRING 0x10A9A5E14 | IoStoreOnDemand.ini | SEG=__ustring RANGE=0x10A87F3CA-0x10B186276
+  TEXT=IoStoreOnDemand.ini
+  XREF_COUNT=1
+  REF 0x1023BA040 | FUNC 0x1023B9E18-0x1023BA954 HYP_IoStoreOnDemand_ProcessConfig | ADRL            X1, aIostoreondeman_0; "IoStoreOnDemand.ini"
+
+STRING 0x10A9A5EC0 | Ias.EncryptionKey= | SEG=__ustring RANGE=0x10A87F3CA-0x10B186276
+  TEXT=慉⹳湅牣灹楴湯敋㵹
+  XREF_COUNT=1
+  REF 0x1023B9F88 | FUNC 0x1023B9E18-0x1023BA954 HYP_IoStoreOnDemand_ProcessConfig | ADRL            X1, aIasEncryptionk; "Ias.EncryptionKey="
+
+STRING 0x10A9A5F64 | IoStoreOnDemand remotely disabled message | SEG=__ustring RANGE=0x10A87F3CA-0x10B186276
+  TEXT=桔⁥潉瑓牯佥䑮浥湡⁤潭畤敬栠獡戠敥⁮敲潭整祬搠獩扡敬⁤祢琠敨✠慩⹳畓灳湥卤獹整䕭慮汢摥‧癣牡
+  XREF_COUNT=1
+  REF 0x10B7040E8 | SEG=__const RANGE=0x10B580000-0x10CED5690 | DCQ aTheIostoreonde
+
+================================================================================================
+ADDITIONAL KEY / CLOUD / ON-DEMAND STRINGS
+================================================================================================
+ALL_IDA_STRINGS=187418
+MATCHED_STRINGS=222
+STRING 0x10A0E5274 | XREFS=2 | AppsFlyerKeychainWrapper
+  REF 0x10CF508E8 | __objc2_class_ro <0x185, 0x28, 0x28, 0, 0, aAppsflyerkeych, 0, \
+  REF 0x10CF50970 | __objc2_class_ro <0x184, 8, 0x10, 0, APMQCCFilter_$ivarLayout, \
+
+STRING 0x10A0E528D | XREFS=1 | AFSDKKeychainProtocol
+  REF 0x10D027990 | __objc2_prot <0, aAfsdkkeychainp, 0, \
+
+STRING 0x10A0E55B6 | XREFS=2 | AFSDKKeychainFactory
+  REF 0x10CF53640 | __objc2_class_ro <0x81, 0x28, 0x28, 0, 0, aAfsdkkeychainf, \
+  REF 0x10CF53688 | __objc2_class_ro <0x80, 8, 8, 0, 0, aAfsdkkeychainf, 0, 0, 0, 0, 0>
+
+STRING 0x10A0E5952 | XREFS=2 | AFSDKmacOSKeychain
+  REF 0x10CF56CE0 | __objc2_class_ro <0x81, 0x28, 0x28, 0, 0, aAfsdkmacoskeyc, 0, \
+  REF 0x10CF56D28 | __objc2_class_ro <0x80, 8, 8, 0, 0, aAfsdkmacoskeyc, \
+
+STRING 0x10A0E9040 | XREFS=4 | FBSDKKeychainStore
+  REF 0x10CF84EC8 | __objc2_class_ro <0x185, 0x28, 0x28, 0, 0, aFbsdkkeychains, 0, \
+  REF 0x10CF84F80 | __objc2_class_ro <0x184, 8, 0x18, 0, \
+  REF 0x10CF8BC30 | __objc2_prot <0, aFbsdkkeychains, 0, \
+  REF 0x10D02DC48 | __objc2_prot <0, aFbsdkkeychains, 0, \
+
+STRING 0x10A0E96F0 | XREFS=2 | _TtC12FBSDKCoreKit20KeychainStoreFactory
+  REF 0x10CF8FF90 | __objc2_class_ro <0x81, 0x28, 0x28, 0, 0, aTtc12fbsdkcore_21, 0, \
+  REF 0x10CF8FFE8 | __objc2_class_ro <0x80, 0x10, 0x10, 0, 0, aTtc12fbsdkcore_21, \
+
+STRING 0x10A0E9720 | XREFS=1 | FBSDKKeychainStoreProviding
+  REF 0x10CF8FF20 | __objc2_prot <0, aFbsdkkeychains_0, 0, \
+
+STRING 0x10A0EA6D0 | XREFS=2 | _TtC13FBSDKLoginKit20KeychainDPoPKeyStore
+  REF 0x10CF95B30 | __objc2_class_ro <0x81, 0x28, 0x28, 0, 0, aTtc13fbsdklogi_3, 0, 0, 0, \
+  REF 0x10CF95BA0 | __objc2_class_ro <0x80, 0x10, 0x20, 0, 0, aTtc13fbsdklogi_3, 0, 0, \
+
+STRING 0x10A0EB066 | XREFS=2 | GspULJNKeyChain
+  REF 0x10CF9D2C8 | __objc2_class_ro <0x81, 0x28, 0x28, 0, 0, aGspuljnkeychai, \
+  REF 0x10CF9D310 | __objc2_class_ro <0x80, 8, 8, 0, 0, aGspuljnkeychai, 0, 0, 0, 0, 0>
+
+STRING 0x10A0EC40E | XREFS=2 | APMKeychainWrapper
+  REF 0x10CFACA80 | __objc2_class_ro <0x81, 0x28, 0x28, 0, 0, aApmkeychainwra, \
+  REF 0x10CFACAC8 | __objc2_class_ro <0x80, 8, 8, 0, 0, aApmkeychainwra, 0, 0, 0, 0, 0>
+
+STRING 0x10A0ED019 | XREFS=2 | GULKeychainStorage
+  REF 0x10CFB78E0 | __objc2_class_ro <0x185, 0x28, 0x28, 0, 0, aGulkeychainsto, \
+  REF 0x10CFB79B0 | __objc2_class_ro <0x184, 8, 0x28, 0, \
+
+STRING 0x10A0ED02C | XREFS=2 | GULKeychainUtils
+  REF 0x10CFB79F8 | __objc2_class_ro <0x81, 0x28, 0x28, 0, 0, aGulkeychainuti, \
+  REF 0x10CFB7A40 | __objc2_class_ro <0x80, 8, 8, 0, 0, aGulkeychainuti, 0, 0, 0, 0, 0>
+
+STRING 0x10A0ED8C5 | XREFS=1 | GACKeychainStorageProtocol
+  REF 0x10D03A9C0 | __objc2_prot <0, aGackeychainsto, GACKeychainStorageProtocol_$prots, \
+
+STRING 0x10A0EF509 | XREFS=2 | TAPMCDNConfig
+  REF 0x10CFD73E0 | __objc2_class_ro <0x81, 0x28, 0x28, 0, 0, aTapmcdnconfig, \
+  REF 0x10CFD7428 | __objc2_class_ro <0x80, 8, 8, 0, 0, aTapmcdnconfig, \
+
+STRING 0x10A0F0220 | XREFS=2 | CDNCloudflareCacheStatus:
+  REF 0x109FDF724 | FUNC 0x109FDF720 _objc_msgSend$CDNCloudflareCacheStatus: | LDR             X1, [X1,#selRef_CDNCloudflareCacheStatus_@PAGEOFF]; "CDNCloudflareCacheStatus:" ...
+  REF 0x10CFE0348 | DCQ sel_CDNCloudflareCacheStatus_
+
+STRING 0x10A0F025A | XREFS=3 | CDNDefaultHost
+  REF 0x109FDF764 | FUNC 0x109FDF760 _objc_msgSend$CDNDefaultHost | LDR             X1, [X1,#selRef_CDNDefaultHost@PAGEOFF]; "CDNDefaultHost" ...
+  REF 0x10CF52B28 | __objc2_prop <sel_CDNDefaultHost, aTNsstringRVCdn>; @property (readonly) NSString *CDNDefaultHost;
+  REF 0x10CFE0358 | DCQ sel_CDNDefaultHost
+
+STRING 0x10A0F0280 | XREFS=3 | CDNSignature
+  REF 0x109FDF7A4 | FUNC 0x109FDF7A0 _objc_msgSend$CDNSignature | LDR             X1, [X1,#selRef_CDNSignature@PAGEOFF]; "CDNSignature" ...
+  REF 0x10CF507A0 | __objc2_prop <sel_CDNSignature, aTNsstringRNVCd_0>; @property (readonly, nonatomic) NSString *CDNSignature;
+  REF 0x10CFE0368 | DCQ sel_CDNSignature
+
+STRING 0x10A0F029D | XREFS=2 | CDNTConfigTTLFromHeaderFields:
+  REF 0x109FDF7E4 | FUNC 0x109FDF7E0 _objc_msgSend$CDNTConfigTTLFromHeaderFields: | LDR             X1, [X1,#selRef_CDNTConfigTTLFromHeaderFields_@PAGEOFF]; "CDNTConfigTTLFromHeaderFields:" ...
+  REF 0x10CFE0378 | DCQ sel_CDNTConfigTTLFromHeaderFields_
+
+STRING 0x10A0F0A4F | XREFS=1 | T@"NSString",R,N,V_CDNConfigTTL
+  REF 0x10CF50780 | __objc2_prop <sel_CDNConfigTTL, aTNsstringRNVCd>; @property (readonly, nonatomic) NSString *CDNConfigTTL;
+
+STRING 0x10A0F0B8C | XREFS=1 | T@"NSString",R,V_CDNDefaultHost
+  REF 0x10CF52B28 | __objc2_prop <sel_CDNDefaultHost, aTNsstringRVCdn>; @property (readonly) NSString *CDNDefaultHost;
+
+STRING 0x10A0F2010 | XREFS=1 | T@"<AFSDKKeychainProtocol>",&,N,V_keychainWrapper
+  REF 0x10CF55F38 | __objc2_prop <sel_keychainWrapper, aTAfsdkkeychain>; @property (retain, nonatomic) AFSDKKeychainProtocol *keychainWrapper;
+
+STRING 0x10A0F3515 | XREFS=2 | T@"<GACKeychainStorageProtocol>",R,N,V_keychainStorage
+  REF 0x10CFBB8A8 | __objc2_prop <sel_keychainStorage, aTGackeychainst>; @property (readonly, nonatomic) GACKeychainStorageProtocol *keychainStorage;
+  REF 0x10CFBD348 | __objc2_prop <sel_keychainStorage, aTGackeychainst>; @property (readonly, nonatomic) GACKeychainStorageProtocol *keychainStorage;
+
+STRING 0x10A0F510E | XREFS=1 | T@"GTMKeychainStore",&,N,V_keychainStore
+  REF 0x10CFBEC20 | __objc2_prop <sel_keychainStore, aTGtmkeychainst>; @property (retain, nonatomic) GTMKeychainStore *keychainStore;
+
+STRING 0x10A0F51C7 | XREFS=1 | T@"GULKeychainStorage",R,N,V_secureStorage
+  REF 0x10CFA5F10 | __objc2_prop <sel_secureStorage, aTGulkeychainst>; @property (readonly, nonatomic) GULKeychainStorage *secureStorage;
+
+STRING 0x10A0F8129 | XREFS=3 | keychainWrapper
+  REF 0x10A00A424 | FUNC 0x10A00A420 _objc_msgSend$keychainWrapper | LDR             X1, [X1,#selRef_keychainWrapper@PAGEOFF]; "keychainWrapper" ...
+  REF 0x10CF55F38 | __objc2_prop <sel_keychainWrapper, aTAfsdkkeychain>; @property (retain, nonatomic) AFSDKKeychainProtocol *keychainWrapper;
+  REF 0x10CFEAE98 | DCQ sel_keychainWrapper
+
+STRING 0x10A0F9A40 | XREFS=1 | T@"NSObject<OS_dispatch_queue>",R,N,V_keychainQueue
+  REF 0x10CFDC8C0 | __objc2_prop <sel_keychainQueue, aTNsobjectOsDis_15>; @property (readonly, nonatomic) OS_dispatch_queue *keychainQueue;
+
+STRING 0x10A0FB900 | XREFS=1 | T@"NSString",C,N,V_cdnIP
+  REF 0x10CF58768 | __objc2_prop <sel_cdnIP, aTNsstringCNVCd>; @property (copy, nonatomic) NSString *cdnIP;
+
+STRING 0x10A0FDF1C | XREFS=2 | CDNCFCacheStatus
+  REF 0x10CF54AC0 | __objc2_prop <sel_CDNCFCacheStatus, aTNsstringNVCdn>; @property (retain, nonatomic) NSString *CDNCFCacheStatus;
+  REF 0x10CFF7960 | DCQ sel_CDNCFCacheStatus
+
+STRING 0x10A0FDF3D | XREFS=3 | CDNConfigTTL
+  REF 0x109FDF744 | FUNC 0x109FDF740 _objc_msgSend$CDNConfigTTL | LDR             X1, [X1,#selRef_CDNConfigTTL@PAGEOFF]; "CDNConfigTTL" ...
+  REF 0x10CF50780 | __objc2_prop <sel_CDNConfigTTL, aTNsstringRNVCd>; @property (readonly, nonatomic) NSString *CDNConfigTTL;
+  REF 0x10CFE0350 | DCQ sel_CDNConfigTTL
+
+STRING 0x10A0FDF6A | XREFS=3 | CDNPrefix
+  REF 0x109FDF784 | FUNC 0x109FDF780 _objc_msgSend$CDNPrefix | LDR             X1, [X1,#selRef_CDNPrefix@PAGEOFF]; "CDNPrefix" ...
+  REF 0x10CF52B18 | __objc2_prop <sel_CDNPrefix, aTNsstringRVCdn_0>; @property (readonly) NSString *CDNPrefix;
+  REF 0x10CFE0360 | DCQ sel_CDNPrefix
+
+STRING 0x10A0FDF84 | XREFS=2 | CDNSignatureFromFields:
+  REF 0x109FDF7C4 | FUNC 0x109FDF7C0 _objc_msgSend$CDNSignatureFromFields: | LDR             X1, [X1,#selRef_CDNSignatureFromFields_@PAGEOFF]; "CDNSignatureFromFields:" ...
+  REF 0x10CFE0370 | DCQ sel_CDNSignatureFromFields_
+
+STRING 0x10A0FDFBC | XREFS=4 | CDNToken
+  REF 0x109FDF804 | FUNC 0x109FDF800 _objc_msgSend$CDNToken | LDR             X1, [X1,#selRef_CDNToken@PAGEOFF]; "CDNToken" ...
+  REF 0x10CF50790 | __objc2_prop <sel_CDNToken, aTNsstringRNVCd_1>; @property (readonly, nonatomic) NSString *CDNToken;
+  REF 0x10CF54A60 | __objc2_prop <sel_CDNToken, aTNsstringRNVCd_1>; @property (readonly, nonatomic) NSString *CDNToken;
+  REF 0x10CFE0380 | DCQ sel_CDNToken
+
+STRING 0x10A0FE7EE | XREFS=1 | T@"NSString",R,N,V_CDNSignature
+  REF 0x10CF507A0 | __objc2_prop <sel_CDNSignature, aTNsstringRNVCd_0>; @property (readonly, nonatomic) NSString *CDNSignature;
+
+STRING 0x10A0FEB08 | XREFS=2 | IIDDefaultTokenDataKeychainQuery
+  REF 0x109FE0164 | FUNC 0x109FE0160 _objc_msgSend$IIDDefaultTokenDataKeychainQuery | LDR             X1, [X1,#selRef_IIDDefaultTokenDataKeychainQuery@PAGEOFF]; "IIDDefaultTokenDataKeychainQuery" ...
+  REF 0x10CFE05D8 | DCQ sel_IIDDefaultTokenDataKeychainQuery
+
+STRING 0x10A0FF77C | XREFS=1 | _CDNDefaultHost
+  REF 0x10CF52AB0 | __objc2_ivar <_OBJC_IVAR_$_AFSDKRouter._CDNDefaultHost, \; NSString *_CDNDefaultHost;
+
+STRING 0x10A0FFB22 | XREFS=1 | _cdnUrl
+  REF 0x10CF78F88 | __objc2_ivar <_OBJC_IVAR_$_GspULLocalizationVersionInfo._cdnUrl, \; NSString *_cdnUrl;
+
+STRING 0x10A106076 | XREFS=4 | keychainStorage
+  REF 0x10A00A3A4 | FUNC 0x10A00A3A0 _objc_msgSend$keychainStorage | LDR             X1, [X1,#selRef_keychainStorage@PAGEOFF]; "keychainStorage" ...
+  REF 0x10CFBB8A8 | __objc2_prop <sel_keychainStorage, aTGackeychainst>; @property (readonly, nonatomic) GACKeychainStorageProtocol *keychainStorage;
+  REF 0x10CFBD348 | __objc2_prop <sel_keychainStorage, aTGackeychainst>; @property (readonly, nonatomic) GACKeychainStorageProtocol *keychainStorage;
+  REF 0x10CFEAE78 | DCQ sel_keychainStorage
+
+STRING 0x10A107E1E | XREFS=1 | T@"NSString",&,N,V_CDNCFCacheStatus
+  REF 0x10CF54AC0 | __objc2_prop <sel_CDNCFCacheStatus, aTNsstringNVCdn>; @property (retain, nonatomic) NSString *CDNCFCacheStatus;
+
+STRING 0x10A109827 | XREFS=1 | T@"NSString",C,N,V_cdnUrl
+  REF 0x10CF79000 | __objc2_prop <sel_cdnUrl, aTNsstringCNVCd_0>; @property (copy, nonatomic) NSString *cdnUrl;
+
+STRING 0x10A10C347 | XREFS=2 | T@"NSString",R,N,V_CDNToken
+  REF 0x10CF50790 | __objc2_prop <sel_CDNToken, aTNsstringRNVCd_1>; @property (readonly, nonatomic) NSString *CDNToken;
+  REF 0x10CF54A60 | __objc2_prop <sel_CDNToken, aTNsstringRNVCd_1>; @property (readonly, nonatomic) NSString *CDNToken;
+
+STRING 0x10A10CECB | XREFS=1 | T@"NSString",R,V_CDNPrefix
+  REF 0x10CF52B18 | __objc2_prop <sel_CDNPrefix, aTNsstringRVCdn_0>; @property (readonly) NSString *CDNPrefix;
+
+STRING 0x10A1132B9 | XREFS=1 | TB,N,V_isKeychainCredential
+  REF 0x10CF6ADB0 | __objc2_prop <sel_isKeychainCredential, aTbNVIskeychain>; @property (nonatomic) bool isKeychainCredential;
+
+STRING 0x10A119B2F | XREFS=1 | _CDNCFCacheStatus
+  REF 0x10CF54A18 | __objc2_ivar <_OBJC_IVAR_$_AFSDKRCMetadata._CDNCFCacheStatus, \; NSString *_CDNCFCacheStatus;
+
+STRING 0x10A119B41 | XREFS=1 | _CDNConfigTTL
+  REF 0x10CF506B8 | __objc2_ivar <_OBJC_IVAR_$_AFSDKRCFetchResult._CDNConfigTTL, \; NSString *_CDNConfigTTL;
+
+STRING 0x10A119B4F | XREFS=1 | _CDNPrefix
+  REF 0x10CF52A90 | __objc2_ivar <_OBJC_IVAR_$_AFSDKRouter._CDNPrefix, aCdnprefix_0, \; NSString *_CDNPrefix;
+
+STRING 0x10A119B5A | XREFS=1 | _CDNSignature
+  REF 0x10CF506F8 | __objc2_ivar <_OBJC_IVAR_$_AFSDKRCFetchResult._CDNSignature, \; NSString *_CDNSignature;
+
+STRING 0x10A119B68 | XREFS=2 | _CDNToken
+  REF 0x10CF506D8 | __objc2_ivar <_OBJC_IVAR_$_AFSDKRCFetchResult._CDNToken, aCdntoken_0, \; NSString *_CDNToken;
+  REF 0x10CF54958 | __objc2_ivar <_OBJC_IVAR_$_AFSDKRCMetadata._CDNToken, aCdntoken_0, \; NSString *_CDNToken;
+
+STRING 0x10A11C0E5 | XREFS=1 | _cdnIP
+  REF 0x10CF58640 | __objc2_ivar <_OBJC_IVAR_$_GspDownloadOperation._cdnIP, aCdnip, \; NSString *_cdnIP;
+
+STRING 0x10A11FB72 | XREFS=1 | _hasKeychain
+  REF 0x10CFBF938 | __objc2_ivar <_OBJC_IVAR_$_GIDMDMPasscodeCache._hasKeychain, \; bool _hasKeychain;
+
+STRING 0x10A120D7C | XREFS=1 | _isDomCDNURLdisabled
+  REF 0x10CFD5388 | __objc2_ivar <_OBJC_IVAR_$_APMSessionState._isDomCDNURLdisabled, \; bool _isDomCDNURLdisabled;
+
+STRING 0x10A120FFE | XREFS=1 | _isKeychainCredential
+  REF 0x10CF6AAE8 | __objc2_ivar <_OBJC_IVAR_$_GspIosLoginChannelData._isKeychainCredential,\; bool _isKeychainCredential;
+
+STRING 0x10A1217C5 | XREFS=1 | _keychainExpireTime
+  REF 0x10CFBF978 | __objc2_ivar <_OBJC_IVAR_$_GIDMDMPasscodeCache._keychainExpireTime, \; NSDate *_keychainExpireTime;
+
+STRING 0x10A1217D9 | XREFS=1 | _keychainInfo
+  REF 0x10CFBF958 | __objc2_ivar <_OBJC_IVAR_$_GIDMDMPasscodeCache._keychainInfo, \; NSDictionary *_keychainInfo;
+
+STRING 0x10A1217E7 | XREFS=1 | _keychainQueue
+  REF 0x10CFB7930 | __objc2_ivar <_OBJC_IVAR_$_GULKeychainStorage._keychainQueue, \; OS_dispatch_queue *_keychainQueue;
+
+STRING 0x10A1217F6 | XREFS=2 | _keychainStorage
+  REF 0x10CFBB850 | __objc2_ivar <_OBJC_IVAR_$_GACAppAttestArtifactStorage._keychainStorage,\; GACKeychainStorageProtocol *_keychainStorage;
+  REF 0x10CFBD2F0 | __objc2_ivar <_OBJC_IVAR_$_GACAppCheckStorage._keychainStorage, \; GACKeychainStorageProtocol *_keychainStorage;
+
+STRING 0x10A121807 | XREFS=2 | _keychainStore
+  REF 0x10CFBEBF8 | __objc2_ivar <_OBJC_IVAR_$_GIDAuthStateMigration._keychainStore, \; GTMKeychainStore *_keychainStore;
+  REF 0x10CFBFFF0 | __objc2_ivar <_OBJC_IVAR_$_GIDSignIn._keychainStore, aKeychainstore, \; GTMKeychainStore *_keychainStore;
+
+STRING 0x10A121816 | XREFS=1 | _keychainWrapper
+  REF 0x10CF55C20 | __objc2_ivar <_OBJC_IVAR_$_AppsFlyerLib._keychainWrapper, \; AFSDKKeychainProtocol *_keychainWrapper;
+
+STRING 0x10A12924B | XREFS=3 | addOrderIdToKeyChain:skuProductId:
+  REF 0x10009E294 | FUNC 0x10009E0D4 _$s12GspIosIAPSDK0A27IAPPurchaseChannelStoreKit2C14buyProductwith_7orderId15appAccountTokenySS_S2StF | LDR             X1, [X8,#selRef_addOrderIdToKeyChain_skuProductId_@PAGEOFF]; "addOrderIdToKeyChain:skuProductId:" ...
+  REF 0x109FE4424 | FUNC 0x109FE4420 _objc_msgSend$addOrderIdToKeyChain:skuProductId: | LDR             X1, [X1,#selRef_addOrderIdToKeyChain_skuProductId_@PAGEOFF]; "addOrderIdToKeyChain:skuProductId:" ...
+  REF 0x10CFE1688 | DCQ sel_addOrderIdToKeyChain_skuProductId_
+
+STRING 0x10A1304B4 | XREFS=3 | cdnIP
+  REF 0x109FEB1E4 | FUNC 0x109FEB1E0 _objc_msgSend$cdnIP | LDR             X1, [X1,#selRef_cdnIP@PAGEOFF]; "cdnIP" ...
+  REF 0x10CF58768 | __objc2_prop <sel_cdnIP, aTNsstringCNVCd>; @property (copy, nonatomic) NSString *cdnIP;
+  REF 0x10CFE31F8 | DCQ sel_cdnIP
+
+STRING 0x10A1304BA | XREFS=3 | cdnUrl
+  REF 0x109FEB204 | FUNC 0x109FEB200 _objc_msgSend$cdnUrl | LDR             X1, [X1,#selRef_cdnUrl@PAGEOFF]; "cdnUrl" ...
+  REF 0x10CF79000 | __objc2_prop <sel_cdnUrl, aTNsstringCNVCd_0>; @property (copy, nonatomic) NSString *cdnUrl;
+  REF 0x10CFE3200 | DCQ sel_cdnUrl
+
+STRING 0x10A1364DF | XREFS=2 | createKeychainStoreWithService:accessGroup:
+  REF 0x109FF00E4 | FUNC 0x109FF00E0 _objc_msgSend$createKeychainStoreWithService:accessGroup: | LDR             X1, [X1,#selRef_createKeychainStoreWithService_accessGroup_@PAGEOFF]; "createKeychainStoreWithService:accessGr"...
+  REF 0x10CFE45B8 | DCQ sel_createKeychainStoreWithService_accessGroup_
+
+STRING 0x10A138E1F | XREFS=2 | deleteKeychainKeyWithTagPrefix:error:
+  REF 0x109FF2D44 | FUNC 0x109FF2D40 _objc_msgSend$deleteKeychainKeyWithTagPrefix:error: | LDR             X1, [X1,#selRef_deleteKeychainKeyWithTagPrefix_error_@PAGEOFF]; "deleteKeychainKeyWithTagPrefix:error:" ...
+  REF 0x10CFE50D8 | DCQ sel_deleteKeychainKeyWithTagPrefix_error_
+
+STRING 0x10A138E45 | XREFS=2 | deleteKeychainValueWithIdentifier:appID:
+  REF 0x109FF2D64 | FUNC 0x109FF2D60 _objc_msgSend$deleteKeychainValueWithIdentifier:appID: | LDR             X1, [X1,#selRef_deleteKeychainValueWithIdentifier_appID_@PAGEOFF]; "deleteKeychainValueWithIdentifier:appID"...
+  REF 0x10CFE50E0 | DCQ sel_deleteKeychainValueWithIdentifier_appID_
+
+STRING 0x10A13A131 | XREFS=1 | disableDomCDNDomain
+  REF 0x10CFDE678 | DCQ sel_disableDomCDNDomain
+
+STRING 0x10A13A145 | XREFS=2 | disableDomCDNURL
+  REF 0x100BCE9EC | FUNC 0x100BCE9B8 -[APMAgent disableDomCDNDomain] | LDR             X1, [X8,#selRef_disableDomCDNURL@PAGEOFF]; "disableDomCDNURL" ...
+  REF 0x10CFDE868 | DCQ sel_disableDomCDNURL
+
+STRING 0x10A13CFDA | XREFS=2 | executeGETRequestWithURL:CDNToken:completionHandler:
+  REF 0x109FF6BA4 | FUNC 0x109FF6BA0 _objc_msgSend$executeGETRequestWithURL:CDNToken:completionHandler: | LDR             X1, [X1,#selRef_executeGETRequestWithURL_CDNToken_completionHandler_@PAGEOFF]; "executeGETRequestWithURL:CDNToken:compl"...
+  REF 0x10CFE6078 | DCQ sel_executeGETRequestWithURL_CDNToken_completionHandler_
+
+STRING 0x10A140437 | XREFS=2 | generateCDNTokenWithAppleAppId:devKey:
+  REF 0x109FFA1E4 | FUNC 0x109FFA1E0 _objc_msgSend$generateCDNTokenWithAppleAppId:devKey: | LDR             X1, [X1,#selRef_generateCDNTokenWithAppleAppId_devKey_@PAGEOFF]; "generateCDNTokenWithAppleAppId:devKey:" ...
+  REF 0x10CFE6E08 | DCQ sel_generateCDNTokenWithAppleAppId_devKey_
+
+STRING 0x10A140A3D | XREFS=2 | generateServerURLWithCDNToken:
+  REF 0x109FFA6C4 | FUNC 0x109FFA6C0 _objc_msgSend$generateServerURLWithCDNToken: | LDR             X1, [X1,#selRef_generateServerURLWithCDNToken_@PAGEOFF]; "generateServerURLWithCDNToken:" ...
+  REF 0x10CFE6F40 | DCQ sel_generateServerURLWithCDNToken_
+
+STRING 0x10A141680 | XREFS=2 | getDeviceIdByJNKeyChain
+  REF 0x109FFB184 | FUNC 0x107C0D30C -[GspULTool udid]_0 | LDR             X1, [X1,#selRef_getDeviceIdByJNKeyChain@PAGEOFF]; "getDeviceIdByJNKeyChain" ...
+  REF 0x10CFE71F0 | DCQ sel_getDeviceIdByJNKeyChain
+
+STRING 0x10A141E01 | XREFS=2 | getKeychainQuery:
+  REF 0x109FFB704 | FUNC 0x109FFB700 _objc_msgSend$getKeychainQuery: | LDR             X1, [X1,#selRef_getKeychainQuery_@PAGEOFF]; "getKeychainQuery:" ...
+  REF 0x10CFE7350 | DCQ sel_getKeychainQuery_
+
+STRING 0x10A1421DA | XREFS=2 | getObjectFromKeychainForKey:objectClass:accessGroup:completionHandler:
+  REF 0x109FFBA64 | FUNC 0x109FFBA60 _objc_msgSend$getObjectFromKeychainForKey:objectClass:accessGroup:completionHandler: | LDR             X1, [X1,#selRef_getObjectFromKeychainForKey_objectClass_accessGroup_completionHandler_@PAGEOFF]; "getObjectFromKeychainForKey:objectClass"...
+  REF 0x10CFE7428 | DCQ sel_getObjectFromKeychainForKey_objectClass_accessGroup_completionHandler_
+
+STRING 0x10A142378 | XREFS=2 | getRandFromCDNServer
+  REF 0x100BDA724 | FUNC 0x100BDA20C -[TApmApiSingleInstance initContext:debug:] | LDR             X1, [X8,#selRef_getRandFromCDNServer@PAGEOFF]; "getRandFromCDNServer" ...
+  REF 0x10CFDEB08 | DCQ sel_getRandFromCDNServer
+
+STRING 0x10A1450D8 | XREFS=2 | hasKeychain
+  REF 0x109FFE4E4 | FUNC 0x109FFE4E0 _objc_msgSend$hasKeychain | LDR             X1, [X1,#selRef_hasKeychain@PAGEOFF]; "hasKeychain" ...
+  REF 0x10CFE7EC8 | DCQ sel_hasKeychain
+
+STRING 0x10A14820C | XREFS=2 | initWithCDNToken:CDNCFCacheStatus:errorDescription:networkLatency:latency:responseCode:
+  REF 0x10A0014A4 | FUNC 0x10A0014A0 _objc_msgSend$initWithCDNToken:CDNCFCacheStatus:errorDescription:networkLatency:latency:responseCode: | LDR             X1, [X1,#selRef_initWithCDNToken_CDNCFCacheStatus_errorDescription_networkLatency_latency_responseCode_@PAGEOFF]; "initWithCDNToken:CDNCFCacheStatus:error"...
+  REF 0x10CFE8AB8 | DCQ sel_initWithCDNToken_CDNCFCacheStatus_errorDescription_networkLatency_latency_responseCode_
+
+STRING 0x10A148DFC | XREFS=2 | initWithData:cdnConfigTTL:error:
+  REF 0x10A001A44 | FUNC 0x10A001A40 _objc_msgSend$initWithData:cdnConfigTTL:error: | LDR             X1, [X1,#selRef_initWithData_cdnConfigTTL_error_@PAGEOFF]; "initWithData:cdnConfigTTL:error:" ...
+  REF 0x10CFE8C20 | DCQ sel_initWithData_cdnConfigTTL_error_
+
+STRING 0x10A1497CF | XREFS=2 | initWithFeature:cdnConfigDate:
+  REF 0x10A002204 | FUNC 0x10A002200 _objc_msgSend$initWithFeature:cdnConfigDate: | LDR             X1, [X1,#selRef_initWithFeature_cdnConfigDate_@PAGEOFF]; "initWithFeature:cdnConfigDate:" ...
+  REF 0x10CFE8E10 | DCQ sel_initWithFeature_cdnConfigDate_
+
+STRING 0x10A14A701 | XREFS=1 | initWithItemName:keychainAttributes:
+  REF 0x10CFFC308 | DCQ sel_initWithItemName_keychainAttributes_
+
+STRING 0x10A14A726 | XREFS=7 | initWithItemName:keychainAttributes:keychainHelper:
+  REF 0x10064A538 | FUNC 0x10064A48C _$s10GTMAppAuth13KeychainStoreC8itemName18keychainAttributesACSS_ShyAA0C9AttributeCGtcfC | LDR             X1, [X8,#selRef_initWithItemName_keychainAttributes_keychainHelper_@PAGEOFF]; "initWithItemName:keychainAttributes:key"...
+  REF 0x10064A624 | FUNC 0x10064A584 _$s10GTMAppAuth13KeychainStoreC8itemName18keychainAttributesACSS_ShyAA0C9AttributeCGtcfc | LDR             X1, [X8,#selRef_initWithItemName_keychainAttributes_keychainHelper_@PAGEOFF]; "initWithItemName:keychainAttributes:key"...
+  REF 0x10064A718 | FUNC 0x10064A670 -[GTMKeychainStore initWithItemName:keychainAttributes:] | LDR             X1, [X8,#selRef_initWithItemName_keychainAttributes_keychainHelper_@PAGEOFF]; "initWithItemName:keychainAttributes:key"...
+  REF 0x10064A818 | FUNC 0x10064A764 _$s10GTMAppAuth13KeychainStoreC8itemName14keychainHelperACSS_AA0cH0_ptcfC | LDR             X1, [X8,#selRef_initWithItemName_keychainAttributes_keychainHelper_@PAGEOFF]; "initWithItemName:keychainAttributes:key"...
+  REF 0x10064A904 | FUNC 0x10064A868 _$s10GTMAppAuth13KeychainStoreC8itemName14keychainHelperACSS_AA0cH0_ptcfc | LDR             X1, [X8,#selRef_initWithItemName_keychainAttributes_keychainHelper_@PAGEOFF]; "initWithItemName:keychainAttributes:key"...
+  REF 0x10064A9F0 | FUNC 0x10064A954 -[GTMKeychainStore initWithItemName:keychainHelper:] | LDR             X1, [X8,#selRef_initWithItemName_keychainAttributes_keychainHelper_@PAGEOFF]; "initWithItemName:keychainAttributes:key"...
+  REF 0x10CFDD498 | DCQ sel_initWithItemName_keychainAttributes_keychainHelper_
+
+STRING 0x10A14A75A | XREFS=2 | initWithItemName:keychainHelper:
+  REF 0x10064AD08 | FUNC 0x10064AC98 _$s10GTMAppAuth13KeychainStoreC8itemNameACSS_tcfc | LDR             X1, [X8,#selRef_initWithItemName_keychainHelper_@PAGEOFF]; "initWithItemName:keychainHelper:" ...
+  REF 0x10CFDD4A8 | DCQ sel_initWithItemName_keychainHelper_
+
+STRING 0x10A14A8EA | XREFS=2 | initWithKeySuffix:keychainStorage:accessGroup:
+  REF 0x10A002BC4 | FUNC 0x10A002BC0 _objc_msgSend$initWithKeySuffix:keychainStorage:accessGroup: | LDR             X1, [X1,#selRef_initWithKeySuffix_keychainStorage_accessGroup_@PAGEOFF]; "initWithKeySuffix:keychainStorage:acces"...
+  REF 0x10CFE9080 | DCQ sel_initWithKeySuffix_keychainStorage_accessGroup_
+
+STRING 0x10A14A919 | XREFS=1 | initWithKeychainAttributes:
+  REF 0x10CFFC2D8 | DCQ sel_initWithKeychainAttributes_
+
+STRING 0x10A14A935 | XREFS=3 | initWithKeychainStore:
+  REF 0x100634D28 | FUNC 0x100634D0C -[GIDFakeAuthStateMigration initWithKeychainStore:] | LDR             X1, [X8,#selRef_initWithKeychainStore_@PAGEOFF]; "initWithKeychainStore:" ...
+  REF 0x10A002BE4 | FUNC 0x10A002BE0 _objc_msgSend$initWithKeychainStore: | LDR             X1, [X1,#selRef_initWithKeychainStore_@PAGEOFF]; "initWithKeychainStore:" ...
+  REF 0x10CFE9088 | DCQ sel_initWithKeychainStore_
+
+STRING 0x10A14A94C | XREFS=2 | initWithKeychainStore:authStateMigrationService:
+  REF 0x10A002C04 | FUNC 0x10A002C00 _objc_msgSend$initWithKeychainStore:authStateMigrationService: | LDR             X1, [X1,#selRef_initWithKeychainStore_authStateMigrationService_@PAGEOFF]; "initWithKeychainStore:authStateMigratio"...
+  REF 0x10CFE9090 | DCQ sel_initWithKeychainStore_authStateMigrationService_
+
+STRING 0x10A14A97D | XREFS=2 | initWithKeychainStore:authStateMigrationService:appCheck:
+  REF 0x10A002C24 | FUNC 0x10A002C20 _objc_msgSend$initWithKeychainStore:authStateMigrationService:appCheck: | LDR             X1, [X1,#selRef_initWithKeychainStore_authStateMigrationService_appCheck_@PAGEOFF]; "initWithKeychainStore:authStateMigratio"...
+  REF 0x10CFE9098 | DCQ sel_initWithKeychainStore_authStateMigrationService_appCheck_
+
+STRING 0x10A14C5BF | XREFS=2 | initWithServiceName:resourceName:appCheckProvider:settings:tokenDelegate:keychainAccessGroup:
+  REF 0x10A003E04 | FUNC 0x10A003E00 _objc_msgSend$initWithServiceName:resourceName:appCheckProvider:settings:tokenDelegate:keychainAccessGroup: | LDR             X1, [X1,#selRef_initWithServiceName_resourceName_appCheckProvider_settings_tokenDelegate_keychainAccessGroup_@PAGEOFF]; "initWithServiceName:resourceName:appChe"...
+  REF 0x10CFE9510 | DCQ sel_initWithServiceName_resourceName_appCheckProvider_settings_tokenDelegate_keychainAccessGroup_
+
+STRING 0x10A14C61D | XREFS=2 | initWithServiceName:resourceName:baseURL:APIKey:keychainAccessGroup:requestHooks:
+  REF 0x10A003E24 | FUNC 0x10A003E20 _objc_msgSend$initWithServiceName:resourceName:baseURL:APIKey:keychainAccessGroup:requestHooks: | LDR             X1, [X1,#selRef_initWithServiceName_resourceName_baseURL_APIKey_keychainAccessGroup_requestHooks_@PAGEOFF]; "initWithServiceName:resourceName:baseUR"...
+  REF 0x10CFE9518 | DCQ sel_initWithServiceName_resourceName_baseURL_APIKey_keychainAccessGroup_requestHooks_
+
+STRING 0x10A14CAE5 | XREFS=2 | initWithStatus:data:maxAge:metadata:CDNConfigTTL:CDNToken:CDNSignature:error:
+  REF 0x10A004084 | FUNC 0x10A004080 _objc_msgSend$initWithStatus:data:maxAge:metadata:CDNConfigTTL:CDNToken:CDNSignature:error: | LDR             X1, [X1,#selRef_initWithStatus_data_maxAge_metadata_CDNConfigTTL_CDNToken_CDNSignature_error_@PAGEOFF]; "initWithStatus:data:maxAge:metadata:CDN"...
+  REF 0x10CFE95B0 | DCQ sel_initWithStatus_data_maxAge_metadata_CDNConfigTTL_CDNToken_CDNSignature_error_
+
+STRING 0x10A14D12F | XREFS=2 | initWithTokenKey:keychainStorage:accessGroup:
+  REF 0x10A004564 | FUNC 0x10A004560 _objc_msgSend$initWithTokenKey:keychainStorage:accessGroup: | LDR             X1, [X1,#selRef_initWithTokenKey_keychainStorage_accessGroup_@PAGEOFF]; "initWithTokenKey:keychainStorage:access"...
+  REF 0x10CFE96E8 | DCQ sel_initWithTokenKey_keychainStorage_accessGroup_
+
+STRING 0x10A14E97C | XREFS=2 | instantiateRemoteDebugConfiguration:cdnConfigDate:
+  REF 0x10A0057E4 | FUNC 0x10A0057E0 _objc_msgSend$instantiateRemoteDebugConfiguration:cdnConfigDate: | LDR             X1, [X1,#selRef_instantiateRemoteDebugConfiguration_cdnConfigDate_@PAGEOFF]; "instantiateRemoteDebugConfiguration:cdn"...
+  REF 0x10CFE9B88 | DCQ sel_instantiateRemoteDebugConfiguration_cdnConfigDate_
+
+STRING 0x10A14FB5B | XREFS=2 | isConfigurationValidWithConfiguration:CDNSignature:CDNToken:devKey:validationResult:
+  REF 0x10A006A44 | FUNC 0x10A006A40 _objc_msgSend$isConfigurationValidWithConfiguration:CDNSignature:CDNToken:devKey:validationResult: | LDR             X1, [X1,#selRef_isConfigurationValidWithConfiguration_CDNSignature_CDNToken_devKey_validationResult_@PAGEOFF]; "isConfigurationValidWithConfiguration:C"...
+  REF 0x10CFEA020 | DCQ sel_isConfigurationValidWithConfiguration_CDNSignature_CDNToken_devKey_validationResult_
+
+STRING 0x10A14FF22 | XREFS=4 | isDomCDNURLdisabled
+  REF 0x100C56578 | FUNC 0x100C56320 -[TAPMCDNConfig targetQCCDeviceLevelURLWithAppId:version:] | LDR             X1, [X8,#selRef_isDomCDNURLdisabled@PAGEOFF]; "isDomCDNURLdisabled" ...
+  REF 0x100C56870 | FUNC 0x100C56690 -[TAPMCDNConfig targetQCCDeviceHumanReadableNameTableURL] | LDR             X1, [X8,#selRef_isDomCDNURLdisabled@PAGEOFF]; "isDomCDNURLdisabled" ...
+  REF 0x100C56B88 | FUNC 0x100C5694C -[TAPMCDNConfig targetQCCSWitchURLWithAppId:] | LDR             X1, [X8,#selRef_isDomCDNURLdisabled@PAGEOFF]; "isDomCDNURLdisabled" ...
+  REF 0x10CFDFE58 | DCQ sel_isDomCDNURLdisabled
+
+STRING 0x10A150890 | XREFS=2 | isKeychainCredential
+  REF 0x10CF6ADB0 | __objc2_prop <sel_isKeychainCredential, aTbNVIskeychain>; @property (nonatomic) bool isKeychainCredential;
+  REF 0x10CFF8D28 | DCQ sel_isKeychainCredential
+
+STRING 0x10A152758 | XREFS=1 | keychainAccessGroupWithName:
+  REF 0x10CFFC2C8 | DCQ sel_keychainAccessGroupWithName_
+
+STRING 0x10A152775 | XREFS=4 | keychainAttributes
+  REF 0x10064A7B0 | FUNC 0x10064A764 _$s10GTMAppAuth13KeychainStoreC8itemName14keychainHelperACSS_AA0cH0_ptcfC | LDR             X1, [X8,#selRef_keychainAttributes@PAGEOFF]; "keychainAttributes" ...
+  REF 0x10064A89C | FUNC 0x10064A868 _$s10GTMAppAuth13KeychainStoreC8itemName14keychainHelperACSS_AA0cH0_ptcfc | LDR             X1, [X8,#selRef_keychainAttributes@PAGEOFF]; "keychainAttributes" ...
+  REF 0x10064A98C | FUNC 0x10064A954 -[GTMKeychainStore initWithItemName:keychainHelper:] | LDR             X1, [X8,#selRef_keychainAttributes@PAGEOFF]; "keychainAttributes" ...
+  REF 0x10CFDD4A0 | DCQ sel_keychainAttributes
+
+STRING 0x10A152788 | XREFS=2 | keychainDataWithIdentifier:appID:
+  REF 0x10A00A2A4 | FUNC 0x10A00A2A0 _objc_msgSend$keychainDataWithIdentifier:appID: | LDR             X1, [X1,#selRef_keychainDataWithIdentifier_appID_@PAGEOFF]; "keychainDataWithIdentifier:appID:" ...
+  REF 0x10CFEAE38 | DCQ sel_keychainDataWithIdentifier_appID_
+
+STRING 0x10A1527AA | XREFS=2 | keychainErrorWithError:
+  REF 0x10A00A2C4 | FUNC 0x10A00A2C0 _objc_msgSend$keychainErrorWithError: | LDR             X1, [X1,#selRef_keychainErrorWithError_@PAGEOFF]; "keychainErrorWithError:" ...
+  REF 0x10CFEAE40 | DCQ sel_keychainErrorWithError_
+
+STRING 0x10A1527C2 | XREFS=2 | keychainErrorWithFunction:status:
+  REF 0x10A00A2E4 | FUNC 0x10A00A2E0 _objc_msgSend$keychainErrorWithFunction:status: | LDR             X1, [X1,#selRef_keychainErrorWithFunction_status_@PAGEOFF]; "keychainErrorWithFunction:status:" ...
+  REF 0x10CFEAE48 | DCQ sel_keychainErrorWithFunction_status_
+
+STRING 0x10A1527E4 | XREFS=2 | keychainHelper
+  REF 0x10A00A304 | FUNC 0x10A00A300 _objc_msgSend$keychainHelper | LDR             X1, [X1,#selRef_keychainHelper@PAGEOFF]; "keychainHelper" ...
+  REF 0x10CFEAE50 | DCQ sel_keychainHelper
+
+STRING 0x10A1527F3 | XREFS=2 | keychainKeyTagWithPrefix:
+  REF 0x10A00A324 | FUNC 0x10A00A320 _objc_msgSend$keychainKeyTagWithPrefix: | LDR             X1, [X1,#selRef_keychainKeyTagWithPrefix_@PAGEOFF]; "keychainKeyTagWithPrefix:" ...
+  REF 0x10CFEAE58 | DCQ sel_keychainKeyTagWithPrefix_
+
+STRING 0x10A15280D | XREFS=1 | keychainQueryForService:
+  REF 0x10CFFC2E0 | DCQ sel_keychainQueryForService_
+
+STRING 0x10A152826 | XREFS=2 | keychainQueryWithKey:accessGroup:
+  REF 0x10A00A344 | FUNC 0x10A00A340 _objc_msgSend$keychainQueryWithKey:accessGroup: | LDR             X1, [X1,#selRef_keychainQueryWithKey_accessGroup_@PAGEOFF]; "keychainQueryWithKey:accessGroup:" ...
+  REF 0x10CFEAE60 | DCQ sel_keychainQueryWithKey_accessGroup_
+
+STRING 0x10A152848 | XREFS=3 | keychainQueue
+  REF 0x10A00A364 | FUNC 0x10A00A360 _objc_msgSend$keychainQueue | LDR             X1, [X1,#selRef_keychainQueue@PAGEOFF]; "keychainQueue" ...
+  REF 0x10CFDC8C0 | __objc2_prop <sel_keychainQueue, aTNsobjectOsDis_15>; @property (readonly, nonatomic) OS_dispatch_queue *keychainQueue;
+  REF 0x10CFEAE68 | DCQ sel_keychainQueue
+
+STRING 0x10A152856 | XREFS=2 | keychainServiceWithAppID:
+  REF 0x10A00A384 | FUNC 0x10A00A380 _objc_msgSend$keychainServiceWithAppID: | LDR             X1, [X1,#selRef_keychainServiceWithAppID_@PAGEOFF]; "keychainServiceWithAppID:" ...
+  REF 0x10CFEAE70 | DCQ sel_keychainServiceWithAppID_
+
+STRING 0x10A152870 | XREFS=3 | keychainStore
+  REF 0x10A00A3C4 | FUNC 0x10A00A3C0 _objc_msgSend$keychainStore | LDR             X1, [X1,#selRef_keychainStore@PAGEOFF]; "keychainStore" ...
+  REF 0x10CFBEC20 | __objc2_prop <sel_keychainStore, aTGtmkeychainst>; @property (retain, nonatomic) GTMKeychainStore *keychainStore;
+  REF 0x10CFEAE80 | DCQ sel_keychainStore
+
+STRING 0x10A15287E | XREFS=2 | keychainValueWithIdentifier:appID:
+  REF 0x10A00A3E4 | FUNC 0x10A00A3E0 _objc_msgSend$keychainValueWithIdentifier:appID: | LDR             X1, [X1,#selRef_keychainValueWithIdentifier_appID_@PAGEOFF]; "keychainValueWithIdentifier:appID:" ...
+  REF 0x10CFEAE88 | DCQ sel_keychainValueWithIdentifier_appID_
+
+STRING 0x10A1528A1 | XREFS=2 | keychainWithType:bundleIdentifier:
+  REF 0x10A00A404 | FUNC 0x10A00A400 _objc_msgSend$keychainWithType:bundleIdentifier: | LDR             X1, [X1,#selRef_keychainWithType_bundleIdentifier_@PAGEOFF]; "keychainWithType:bundleIdentifier:" ...
+  REF 0x10CFEAE90 | DCQ sel_keychainWithType_bundleIdentifier_
+
+STRING 0x10A155C82 | XREFS=2 | ltSDKKeyChainKey
+  REF 0x10A00D8C4 | FUNC 0x10A00D8C0 _objc_msgSend$ltSDKKeyChainKey | LDR             X1, [X1,#selRef_ltSDKKeyChainKey@PAGEOFF]; "ltSDKKeyChainKey" ...
+  REF 0x10CFEBBC0 | DCQ sel_ltSDKKeyChainKey
+
+STRING 0x10A157434 | XREFS=2 | migrateKeychainDataToStringWithIdentifier:withAppID:
+  REF 0x10A00EEC4 | FUNC 0x10A00EEC0 _objc_msgSend$migrateKeychainDataToStringWithIdentifier:withAppID: | LDR             X1, [X1,#selRef_migrateKeychainDataToStringWithIdentifier_withAppID_@PAGEOFF]; "migrateKeychainDataToStringWithIdentifi"...
+  REF 0x10CFEC140 | DCQ sel_migrateKeychainDataToStringWithIdentifier_withAppID_
+
+STRING 0x10A1574F3 | XREFS=2 | migrateRICounterKeychainData
+  REF 0x10A00EF84 | FUNC 0x10A00EF80 _objc_msgSend$migrateRICounterKeychainData | LDR             X1, [X1,#selRef_migrateRICounterKeychainData@PAGEOFF]; "migrateRICounterKeychainData" ...
+  REF 0x10CFEC170 | DCQ sel_migrateRICounterKeychainData
+
+STRING 0x10A157510 | XREFS=2 | migrateRIKeychainData
+  REF 0x10A00EFA4 | FUNC 0x10A00EFA0 _objc_msgSend$migrateRIKeychainData | LDR             X1, [X1,#selRef_migrateRIKeychainData@PAGEOFF]; "migrateRIKeychainData" ...
+  REF 0x10CFEC178 | DCQ sel_migrateRIKeychainData
+
+STRING 0x10A1591B3 | XREFS=2 | obtainKeychainInfo
+  REF 0x10A010E44 | FUNC 0x10A010E40 _objc_msgSend$obtainKeychainInfo | LDR             X1, [X1,#selRef_obtainKeychainInfo@PAGEOFF]; "obtainKeychainInfo" ...
+  REF 0x10CFEC920 | DCQ sel_obtainKeychainInfo
+
+STRING 0x10A15CCC5 | XREFS=2 | prepareForKeychain:
+  REF 0x10A014044 | FUNC 0x10A014040 _objc_msgSend$prepareForKeychain: | LDR             X1, [X1,#selRef_prepareForKeychain_@PAGEOFF]; "prepareForKeychain:" ...
+  REF 0x10CFED5A0 | DCQ sel_prepareForKeychain_
+
+STRING 0x10A15D45F | XREFS=2 | processCDNResponseWithData:response:error:requestStartTime:CDNToken:completionHandler:
+  REF 0x10A0147C4 | FUNC 0x10A0147C0 _objc_msgSend$processCDNResponseWithData:response:error:requestStartTime:CDNToken:completionHandler: | LDR             X1, [X1,#selRef_processCDNResponseWithData_response_error_requestStartTime_CDNToken_completionHandler_@PAGEOFF]; "processCDNResponseWithData:response:err"...
+  REF 0x10CFED780 | DCQ sel_processCDNResponseWithData_response_error_requestStartTime_CDNToken_completionHandler_
+
+STRING 0x10A160D8E | XREFS=2 | removeAllKeychainEntries
+  REF 0x10A017EA4 | FUNC 0x10A017EA0 _objc_msgSend$removeAllKeychainEntries | LDR             X1, [X1,#selRef_removeAllKeychainEntries@PAGEOFF]; "removeAllKeychainEntries" ...
+  REF 0x10CFEE538 | DCQ sel_removeAllKeychainEntries
+
+STRING 0x10A161CA4 | XREFS=2 | reportCDNDownloadFailed:error:
+  REF 0x10A018C04 | FUNC 0x10A018C00 _objc_msgSend$reportCDNDownloadFailed:error: | LDR             X1, [X1,#selRef_reportCDNDownloadFailed_error_@PAGEOFF]; "reportCDNDownloadFailed:error:" ...
+  REF 0x10CFEE890 | DCQ sel_reportCDNDownloadFailed_error_
+
+STRING 0x10A162DFC | XREFS=2 | requestReinstallDateWithAppId:devKey:appsflyerId:keychainWrapper:
+  REF 0x10A0197A4 | FUNC 0x10A0197A0 _objc_msgSend$requestReinstallDateWithAppId:devKey:appsflyerId:keychainWrapper: | LDR             X1, [X1,#selRef_requestReinstallDateWithAppId_devKey_appsflyerId_keychainWrapper_@PAGEOFF]; "requestReinstallDateWithAppId:devKey:ap"...
+  REF 0x10CFEEB78 | DCQ sel_requestReinstallDateWithAppId_devKey_appsflyerId_keychainWrapper_
+
+STRING 0x10A16A15C | XREFS=1 | setCDNCFCacheStatus:
+  REF 0x10CFF7968 | DCQ sel_setCDNCFCacheStatus_
+
+STRING 0x10A16A672 | XREFS=2 | setCdnIP:
+  REF 0x10A01FE64 | FUNC 0x10A01FE60 _objc_msgSend$setCdnIP: | LDR             X1, [X1,#selRef_setCdnIP_@PAGEOFF]; "setCdnIP:" ...
+  REF 0x10CFF0528 | DCQ sel_setCdnIP_
+
+STRING 0x10A16A67C | XREFS=2 | setCdnUrl:
+  REF 0x10A01FE84 | FUNC 0x10A01FE80 _objc_msgSend$setCdnUrl: | LDR             X1, [X1,#selRef_setCdnUrl_@PAGEOFF]; "setCdnUrl:" ...
+  REF 0x10CFF0530 | DCQ sel_setCdnUrl_
+
+STRING 0x10A170474 | XREFS=2 | setIsKeychainCredential:
+  REF 0x10A024CC4 | FUNC 0x10A024CC0 _objc_msgSend$setIsKeychainCredential: | LDR             X1, [X1,#selRef_setIsKeychainCredential_@PAGEOFF]; "setIsKeychainCredential:" ...
+  REF 0x10CFF18C0 | DCQ sel_setIsKeychainCredential_
+
+STRING 0x10A170CD8 | XREFS=1 | setKeychainAttributes:
+  REF 0x10CFFC300 | DCQ sel_setKeychainAttributes_
+
+STRING 0x10A170CEF | XREFS=1 | setKeychainStore:
+  REF 0x10CFFC168 | DCQ sel_setKeychainStore_
+
+STRING 0x10A170D01 | XREFS=1 | setKeychainWrapper:
+  REF 0x10CFF7C00 | DCQ sel_setKeychainWrapper_
+
+STRING 0x10A179F3E | XREFS=2 | setupWhenIsCDNEnable
+  REF 0x100BDA734 | FUNC 0x100BDA20C -[TApmApiSingleInstance initContext:debug:] | LDR             X1, [X8,#selRef_setupWhenIsCDNEnable@PAGEOFF]; "setupWhenIsCDNEnable" ...
+  REF 0x10CFDEB10 | DCQ sel_setupWhenIsCDNEnable
+
+STRING 0x10A182B3F | XREFS=2 | updateConfig:CDNConfigDate:
+  REF 0x10A0356E4 | FUNC 0x10A0356E0 _objc_msgSend$updateConfig:CDNConfigDate: | LDR             X1, [X1,#selRef_updateConfig_CDNConfigDate_@PAGEOFF]; "updateConfig:CDNConfigDate:" ...
+  REF 0x10CFF5B50 | DCQ sel_updateConfig_CDNConfigDate_
+
+STRING 0x10A18447B | XREFS=2 | upsertKeychainValue:withIdentifier:appID:
+  REF 0x10A036B24 | FUNC 0x10A036B20 _objc_msgSend$upsertKeychainValue:withIdentifier:appID: | LDR             X1, [X1,#selRef_upsertKeychainValue_withIdentifier_appID_@PAGEOFF]; "upsertKeychainValue:withIdentifier:appI"...
+  REF 0x10CFF6060 | DCQ sel_upsertKeychainValue_withIdentifier_appID_
+
+STRING 0x10A18470F | XREFS=1 | useFileBasedKeychain
+  REF 0x10CFFC2C0 | DCQ sel_useFileBasedKeychain
+
+STRING 0x10A18494A | XREFS=5 | userConfigCDN
+  REF 0x100C563D0 | FUNC 0x100C56320 -[TAPMCDNConfig targetQCCDeviceLevelURLWithAppId:version:] | LDR             X1, [X8,#selRef_userConfigCDN@PAGEOFF]; "userConfigCDN" ...
+  REF 0x100C566D4 | FUNC 0x100C56690 -[TAPMCDNConfig targetQCCDeviceHumanReadableNameTableURL] | LDR             X1, [X8,#selRef_userConfigCDN@PAGEOFF]; "userConfigCDN" ...
+  REF 0x100C569E0 | FUNC 0x100C5694C -[TAPMCDNConfig targetQCCSWitchURLWithAppId:] | LDR             X1, [X8,#selRef_userConfigCDN@PAGEOFF]; "userConfigCDN" ...
+  REF 0x100C56D2C | FUNC 0x100C56C98 -[TAPMCDNConfig nohaiwai_targetQCCSWitchURLWithAppId:] | LDR             X1, [X8,#selRef_userConfigCDN@PAGEOFF]; "userConfigCDN" ...
+  REF 0x10CFDFE48 | DCQ sel_userConfigCDN
+
+STRING 0x10A184958 | XREFS=5 | userConfigOldCDN
+  REF 0x100C56410 | FUNC 0x100C56320 -[TAPMCDNConfig targetQCCDeviceLevelURLWithAppId:version:] | LDR             X1, [X8,#selRef_userConfigOldCDN@PAGEOFF]; "userConfigOldCDN" ...
+  REF 0x100C56714 | FUNC 0x100C56690 -[TAPMCDNConfig targetQCCDeviceHumanReadableNameTableURL] | LDR             X1, [X8,#selRef_userConfigOldCDN@PAGEOFF]; "userConfigOldCDN" ...
+  REF 0x100C56A20 | FUNC 0x100C5694C -[TAPMCDNConfig targetQCCSWitchURLWithAppId:] | LDR             X1, [X8,#selRef_userConfigOldCDN@PAGEOFF]; "userConfigOldCDN" ...
+  REF 0x100C56D6C | FUNC 0x100C56C98 -[TAPMCDNConfig nohaiwai_targetQCCSWitchURLWithAppId:] | LDR             X1, [X8,#selRef_userConfigOldCDN@PAGEOFF]; "userConfigOldCDN" ...
+  REF 0x10CFDFE50 | DCQ sel_userConfigOldCDN
+
+STRING 0x10A187F2B | XREFS=1 | appsflyer.keychain
+  REF 0x10CED5C30 | __CFString <___CFConstantStringClassReference, 0x7C8, aAppsflyerKeych,\; "appsflyer.keychain"
+
+STRING 0x10A18AD49 | XREFS=1 | https://%@cdn-settings.%@
+  REF 0x10CED9FD0 | __CFString <___CFConstantStringClassReference, 0x7C8, aHttpsCdnSettin,\; "https://%@cdn-settings.%@"
+
+STRING 0x10A18AD63 | XREFS=1 | https://%@cdn-testsettings.%@
+  REF 0x10CED9FF0 | __CFString <___CFConstantStringClassReference, 0x7C8, aHttpsCdnTestse,\; "https://%@cdn-testsettings.%@"
+
+STRING 0x10A18AE53 | XREFS=1 | [CFG] CDN Data: %@ 
+  REF 0x10CEDA150 | __CFString <___CFConstantStringClassReference, 0x7C8, aCfgCdnData, \; "[CFG] CDN Data: %@\n"
+
+STRING 0x10A18B090 | XREFS=1 | cdn_token
+  REF 0x10CEDA570 | __CFString <___CFConstantStringClassReference, 0x7C8, aCdnToken, 9>; "cdn_token"
+
+STRING 0x10A18B0CB | XREFS=1 | cdn_cache_status
+  REF 0x10CEDA650 | __CFString <___CFConstantStringClassReference, 0x7C8, aCdnCacheStatus,\; "cdn_cache_status"
+
+STRING 0x10A18BCEA | XREFS=1 | Keychain reinstall counter items migration status: %d
+  REF 0x10CEDB150 | __CFString <___CFConstantStringClassReference, 0x7C8, aKeychainReinst,\; "Keychain reinstall counter items migration status: %d"
+
+STRING 0x10A18BD20 | XREFS=1 | Keychain reinstall items migration status: %d
+  REF 0x10CEDB170 | __CFString <___CFConstantStringClassReference, 0x7C8, \; "Keychain reinstall items migration status: %d"
+
+STRING 0x10A1907B5 | XREFS=1 | cdnIp
+  REF 0x10CEDFD50 | __CFString <___CFConstantStringClassReference, 0x7C8, aCdnip_1, 5>; "cdnIp"
+
+STRING 0x10A1907BB | XREFS=1 | CDNdownloadFailed: %@
+  REF 0x10CEDFD70 | __CFString <___CFConstantStringClassReference, 0x7C8, aCdndownloadfai,\; "CDNdownloadFailed: %@"
+
+STRING 0x10A190844 | XREFS=1 | file tag:%@ cdnIP:%@ resume failed(%@), restart from scratch
+  REF 0x10CEDFDD0 | __CFString <___CFConstantStringClassReference, 0x7C8, aFileTagCdnipRe,\; "file tag:%@ cdnIP:%@ resume failed(%@), restart from scratch"
+
+STRING 0x10A190881 | XREFS=1 | file tag:%@ cdnIP:%@ error %@ retry %ld/%ld
+  REF 0x10CEDFDF0 | __CFString <___CFConstantStringClassReference, 0x7C8, aFileTagCdnipEr,\; "file tag:%@ cdnIP:%@ error %@ retry %ld/%ld"
+
+STRING 0x10A190913 | XREFS=1 | file tag:%@ cdnIP:%@ download error:%@
+  REF 0x10CEDFE70 | __CFString <___CFConstantStringClassReference, 0x7C8, aFileTagCdnipDo,\; "file tag:%@ cdnIP:%@ download error:%@"
+
+STRING 0x10A1AC58D | XREFS=1 | cdnUrl
+  REF 0x10CF0DD30 | __CFString <___CFConstantStringClassReference, 0x7C8, aCdnurl_1, 6>; "cdnUrl"
+
+STRING 0x10A1AC594 | XREFS=1 | <%@: version=%@, cdnUrl=%@, md5=%@, fileKey=%@>
+  REF 0x10CF0DD50 | __CFString <___CFConstantStringClassReference, 0x7C8, aVersionCdnurlM,\; "<%@: version=%@, cdnUrl=%@, md5=%@, fileKey=%@>"
+
+STRING 0x10A1ACC4D | XREFS=1 | [Localization] download before, cdnUrl is Invalid %@
+  REF 0x10CF0E0D0 | __CFString <___CFConstantStringClassReference, 0x7C8, aLocalizationDo,\; "[Localization] download before, cdnUrl is Invalid %@"
+
+STRING 0x10A1ACC82 | XREFS=1 | invalid cdnUrl
+  REF 0x10CF0E0F0 | __CFString <___CFConstantStringClassReference, 0x7C8, aInvalidCdnurl, \; "invalid cdnUrl"
+
+STRING 0x10A1ACC91 | XREFS=1 | [Localization] download fail, cdnUrl is %@, error is %@
+  REF 0x10CF0E110 | __CFString <___CFConstantStringClassReference, 0x7C8, \; "[Localization] download fail, cdnUrl is %@, error is %@"
+
+STRING 0x10A1ACCD9 | XREFS=1 | [Localization] download http status %ld, cdnUrl is %@
+  REF 0x10CF0E150 | __CFString <___CFConstantStringClassReference, 0x7C8, \; "[Localization] download http status %ld, cdnUrl is %@"
+
+STRING 0x10A1B6DA0 | XREFS=3 | com.facebook.sdk.v4.FBSDKAccessTokenInformationKeychainKey
+  REF 0x10034D2E8 | FUNC 0x10034D1D4 _$s12FBSDKCoreKit10TokenCacheC06accessC0So011FBSDKAccessC0CSgvg | ADRL            X8, aComFacebookSdk_51; "com.facebook.sdk.v4.FBSDKAccessTokenInf"...
+  REF 0x10034DBD4 | FUNC 0x10034D77C _$s12FBSDKCoreKit10TokenCacheC06accessC0So011FBSDKAccessC0CSgvs | ADRL            X8, aComFacebookSdk_51; "com.facebook.sdk.v4.FBSDKAccessTokenInf"...
+  REF 0x10034DD44 | FUNC 0x10034DCA0 sub_10034DCA0 | ADRL            X8, aComFacebookSdk_51; "com.facebook.sdk.v4.FBSDKAccessTokenInf"...
+
+STRING 0x10A1B6E20 | XREFS=3 | com.facebook.sdk.v9.FBSDKAuthenticationTokenInformationKeychainKey
+  REF 0x10034E000 | FUNC 0x10034DE98 _$s12FBSDKCoreKit10TokenCacheC014authenticationC0So019FBSDKAuthenticationC0CSgvg | ADRL            X8, aComFacebookSdk_53; "com.facebook.sdk.v9.FBSDKAuthentication"...
+  REF 0x10034E93C | FUNC 0x10034E4E4 _$s12FBSDKCoreKit10TokenCacheC014authenticationC0So019FBSDKAuthenticationC0CSgvs | ADRL            X8, aComFacebookSdk_53; "com.facebook.sdk.v9.FBSDKAuthentication"...
+  REF 0x10034EAAC | FUNC 0x10034EA08 sub_10034EA08 | ADRL            X8, aComFacebookSdk_53; "com.facebook.sdk.v9.FBSDKAuthentication"...
+
+STRING 0x10A1B9030 | XREFS=1 | Failed to generate or load the DPoP private key from the keychain. The most likely cause is a missing `keychain-access-groups` entitlement on the host app — ensure the app has a valid `DEVELOPMENT_TEAM` and a `CODE_SIGN_ENTITLEMENTS` plist with a `keychain-access-groups` entry (e.g. `$(AppIdentifierPrefix)*`). Check device console logs filtered to `com.facebook.sdk` for the underlying OSStatus.
+  REF 0x1003CE1A4 | FUNC 0x1003CDEEC _$s13FBSDKLoginKit24LimitedLoginRefreshErrorO16errorDescriptionSSSgvg | ADRL            X8, aFailedToGenera_0; jumptable 00000001003CDF1C case 13
+
+STRING 0x10A1B91C0 | XREFS=1 | The current Limited Login token has no DPoP key binding (no `cnf.jkt` claim), so the .directOnly path cannot use it. Typical causes: token issued before DPoP binding rolled out, device key wiped (e.g. app reinstall), keychain unavailable at login (see .dpopKeyGenerationFailed), or feature flag was off at issuance. Recovery: complete a fresh Limited Login via .explicitOnly or .automatic to mint a newly-bound token.
+  REF 0x1003CDF8C | FUNC 0x1003CDEEC _$s13FBSDKLoginKit24LimitedLoginRefreshErrorO16errorDescriptionSSSgvg | ADRL            X8, aTheCurrentLimi; jumptable 00000001003CDF1C case 12
+
+STRING 0x10A1BF1DF | XREFS=1 | keychainCredential
+  REF 0x10CF1D010 | __CFString <___CFConstantStringClassReference, 0x7C8, aKeychaincreden,\; "keychainCredential"
+
+STRING 0x10A1BF1F2 | XREFS=1 | Sign in using an existing iCloud Keychain credential
+  REF 0x10CF1D030 | __CFString <___CFConstantStringClassReference, 0x7C8, aSignInUsingAnE,\; "Sign in using an existing iCloud Keychain credential"
+
+STRING 0x10A1C1CB7 | XREFS=1 | Firebase Instance ID is not compatible with Firebase 8.x+. Please remove the dependency from the app. See the documentation at https://firebase.google.com/docs/cloud-messaging/ios/client#fetching-the-current-registration-token.
+  REF 0x10CF1EBF0 | __CFString <___CFConstantStringClassReference, 0x7C8, aFirebaseInstan,\; "Firebase Instance ID is not compatible with Firebase 8.x+. Please remove the dependency from the app. See the documentation at https://firebase.google.com/docs/cloud-messaging/ios/client#fetching-the-curren...[TRUNCATED]
+
+STRING 0x10A1C21D4 | XREFS=1 | IID token data stored in Keychain is corrupted or in an incompatible format.
+  REF 0x10CF1EFD0 | __CFString <___CFConstantStringClassReference, 0x7C8, aIidTokenDataSt,\; "IID token data stored in Keychain is corrupted or in an incompatible format."
+
+STRING 0x10A1E7A77 | XREFS=1 | com.gul.KeychainStorage.Keychain
+  REF 0x100603F64 | FUNC 0x100603F0C -[GULKeychainStorage initWithService:cache:] | ADRL            X0, aComGulKeychain; "com.gul.KeychainStorage.Keychain"
+
+STRING 0x10A1E7A98 | XREFS=1 | com.gul.KeychainStorage.InMemoryCache
+  REF 0x100603F84 | FUNC 0x100603F0C -[GULKeychainStorage initWithService:cache:] | ADRL            X0, aComGulKeychain_0; "com.gul.KeychainStorage.InMemoryCache"
+
+STRING 0x10A1E7AF4 | XREFS=1 | Failed to decode keychain item: %@: %@
+  REF 0x10CF31030 | __CFString <___CFConstantStringClassReference, 0x7C8, \; "Failed to decode keychain item: %@: %@"
+
+STRING 0x10A1E7B1B | XREFS=1 | com.gul.keychain.ErrorDomain
+  REF 0x10CF31050 | __CFString <___CFConstantStringClassReference, 0x7C8, \; "com.gul.keychain.ErrorDomain"
+
+STRING 0x10A1EAA1B | XREFS=1 | Keychain access error.
+  REF 0x10CF33750 | __CFString <___CFConstantStringClassReference, 0x7C8, aKeychainAccess,\; "Keychain access error."
+
+STRING 0x10A1EBD15 | XREFS=1 | Keychain
+  REF 0x10CF34170 | __CFString <___CFConstantStringClassReference, 0x7C8, aKeychain, 8>; "Keychain"
+
+STRING 0x10A1EBD2B | XREFS=1 | com.google.MDM.PasscodeKeychainService
+  REF 0x10CF341B0 | __CFString <___CFConstantStringClassReference, 0x7C8, aComGoogleMdmPa,\; "com.google.MDM.PasscodeKeychainService"
+
+STRING 0x10A1EBD52 | XREFS=1 | com.google.MDM.PasscodeKeychainAccount
+  REF 0x10CF341D0 | __CFString <___CFConstantStringClassReference, 0x7C8, \; "com.google.MDM.PasscodeKeychainAccount"
+
+STRING 0x10A1EBF45 | XREFS=1 | keychain error
+  REF 0x10CF344D0 | __CFString <___CFConstantStringClassReference, 0x7C8, aKeychainError, \; "keychain error"
+
+STRING 0x10A1EC9C0 | XREFS=1 | GTMKeychainHelper
+  REF 0x10CFC0FA8 | __objc2_prot <0, aGtmkeychainhel, 0, \
+
+STRING 0x10A1ECA40 | XREFS=5 | keychainAttributes
+  REF 0x10CFC1130 | __objc2_prop <aKeychainattrib_0, aTNssetNR_0>; @property (readonly, nonatomic) NSSet *keychainAttributes;
+  REF 0x10CFC1438 | __objc2_ivar <_OBJC_IVAR_$__TtC10GTMAppAuth15KeychainWrapper.keychainAttributes,\; void keychainAttributes;
+  REF 0x10CFC1470 | __objc2_prop <aKeychainattrib_0, aTNssetNR_0>; @property (readonly, nonatomic) NSSet *keychainAttributes;
+  REF 0x10CFC15B8 | __objc2_ivar <_OBJC_IVAR_$_GTMKeychainStore.keychainAttributes, \; void keychainAttributes;
+  REF 0x10CFC1600 | __objc2_prop <aKeychainattrib_0, aTNssetNC_0>; @property (copy, nonatomic) NSSet *keychainAttributes;
+
+STRING 0x10A1ECDA0 | XREFS=2 | GTMAppAuth.KeychainAttribute
+  REF 0x1006485B8 | FUNC 0x1006485B0 _$s10GTMAppAuth17KeychainAttributeCACycfc | ADRL            X0, aGtmappauthKeyc; "GTMAppAuth.KeychainAttribute"
+  REF 0x1006485E4 | FUNC 0x1006485DC -[GTMKeychainAttribute init] | ADRL            X0, aGtmappauthKeyc; "GTMAppAuth.KeychainAttribute"
+
+STRING 0x10A1ECDC0 | XREFS=2 | GTMKeychainAttribute
+  REF 0x10CFC1338 | __objc2_class_ro <0x81, 0x28, 0x28, 0, 0, aGtmkeychainatt, \
+  REF 0x10D020EA8 | __objc2_class_ro <0x184, 8, 0x18, 0, 0, aGtmkeychainatt, \
+
+STRING 0x10A1ECDE0 | XREFS=1 | useFileBasedKeychain
+  REF 0x10CFC1328 | __objc2_prop <aUsefilebasedke_0, aTGtmkeychainat>; @property (readonly, nonatomic) GTMKeychainAttribute *useFileBasedKeychain;
+
+STRING 0x10A1ECE00 | XREFS=1 | T@"GTMKeychainAttribute",N,R
+  REF 0x10CFC1328 | __objc2_prop <aUsefilebasedke_0, aTGtmkeychainat>; @property (readonly, nonatomic) GTMKeychainAttribute *useFileBasedKeychain;
+
+STRING 0x10A1ECE30 | XREFS=2 | _TtC10GTMAppAuth15KeychainWrapper
+  REF 0x10CFC13B8 | __objc2_class_ro <0x81, 0x28, 0x28, 0, 0, aTtc10gtmappaut, 0, \
+  REF 0x10CFC1480 | __objc2_class_ro <0x80, 0x10, 0x28, 0, 0, aTtc10gtmappaut, \
+
+STRING 0x10A1ECEA0 | XREFS=2 | GTMAppAuth.KeychainStore
+  REF 0x10064C478 | FUNC 0x10064C470 _$s10GTMAppAuth13KeychainStoreCACycfc | ADRL            X0, aGtmappauthKeyc_0; "GTMAppAuth.KeychainStore"
+  REF 0x10064C4A4 | FUNC 0x10064C49C -[GTMKeychainStore init] | ADRL            X0, aGtmappauthKeyc_0; "GTMAppAuth.KeychainStore"
+
+STRING 0x10A1ECEC0 | XREFS=2 | GTMAppAuthKeychainErrorDomain
+  REF 0x10064C568 | FUNC 0x10064C568 _$s10GTMAppAuth13KeychainStoreC5ErrorO11errorDomainSSvgZ | ADRL            X8, aGtmappauthkeyc; "GTMAppAuthKeychainErrorDomain"
+  REF 0x10064CACC | FUNC 0x10064CACC sub_10064CACC | ADRL            X8, aGtmappauthkeyc; "GTMAppAuthKeychainErrorDomain"
+
+STRING 0x10A1ECEE0 | XREFS=2 | GTMKeychainStore
+  REF 0x10CFC14D8 | __objc2_class_ro <0x81, 0x28, 0x28, 0, 0, aGtmkeychainsto, 0, \
+  REF 0x10D020F68 | __objc2_class_ro <0x184, 8, 0x38, 0, 0, aGtmkeychainsto, \
+
+STRING 0x10A1ECF6A | XREFS=2 | keychainHelper
+  REF 0x10CFC1538 | __objc2_ivar <_OBJC_IVAR_$_GTMKeychainStore.keychainHelper, \; GTMKeychainHelper *keychainHelper;
+  REF 0x10CFC15E0 | __objc2_prop <aKeychainhelper_0, aTGtmkeychainhe>; @property (readonly, nonatomic) GTMKeychainHelper *keychainHelper;
+
+STRING 0x10A1ECF80 | XREFS=1 | @"<GTMKeychainHelper>"
+  REF 0x10CFC1538 | __objc2_ivar <_OBJC_IVAR_$_GTMKeychainStore.keychainHelper, \; GTMKeychainHelper *keychainHelper;
+
+STRING 0x10A1ECFF0 | XREFS=1 | T@"<GTMKeychainHelper>",N,R,VkeychainHelper
+  REF 0x10CFC15E0 | __objc2_prop <aKeychainhelper_0, aTGtmkeychainhe>; @property (readonly, nonatomic) GTMKeychainHelper *keychainHelper;
+
+STRING 0x10A1ED030 | XREFS=1 | KeychainAttribute
+  REF 0x10064CD18 | FUNC 0x10064CC04 sub_10064CC04 | ADRL            X8, aKeychainattrib_1; "KeychainAttribute"
+
+STRING 0x10A1FF9C7 | XREFS=1 | cdn switch is closed
+  REF 0x10B5CF300 | DCQ aCdnSwitchIsClo
+
+MATCHING_STRING_LIST_TRUNCATED=42
+========================================================================================================
+KEY SOURCE AND CONFIG FUNCTIONS
+========================================================================================================
+========================================================================================================
+FUNCTION TARGET: IoStoreOnDemand config / Ias.EncryptionKey consumer
+REQUESTED_EA=0x1023B9E18
+FUNCTION=0x1023B9E18-0x1023BA954 | HYP_IoStoreOnDemand_ProcessConfig | SEG=__text RANGE=0x100004000-0x109FD9FF0
+CALLERS=1
+  FROM 0x1023BACAC | FUNC 0x1023BAC8C HYP_IoStoreOnDemand_CheckSuspendAndProcessConfig | B               HYP_IoStoreOnDemand_ProcessConfig
+DISASSEMBLY
+  0x1023B9E18  SUB             SP, SP, #0x130
+  0x1023B9E1C  STP             D9, D8, [SP,#0x120+var_50]
+  0x1023B9E20  STP             X26, X25, [SP,#0x120+var_40]
+  0x1023B9E24  STP             X24, X23, [SP,#0x120+var_30]
+  0x1023B9E28  STP             X22, X21, [SP,#0x120+var_20]
+  0x1023B9E2C  STP             X20, X19, [SP,#0x120+var_10]
+  0x1023B9E30  STP             X29, X30, [SP,#0x120+var_s0]
+  0x1023B9E34  ADD             X29, SP, #0x120
+  0x1023B9E38  MOV             X19, X0
+  0x1023B9E3C  ADRP            X8, #___stack_chk_guard_ptr@PAGE
+  0x1023B9E40  LDR             X8, [X8,#___stack_chk_guard_ptr@PAGEOFF]; /usr/lib/libSystem.B.dylib
+  0x1023B9E44  LDR             X8, [X8]; /usr/lib/libSystem.B.dylib
+  0x1023B9E48  STUR            X8, [X29,#var_58]
+  0x1023B9E4C  BL              sub_1010C31DC
+  0x1023B9E50  MOV             X20, X0
+  0x1023B9E54  STRB            WZR, [SP,#0x120+var_B0]
+  0x1023B9E58  MOVI            V0.16B, #0
+  0x1023B9E5C  STP             Q0, Q0, [SP,#0x120+var_D0]
+  0x1023B9E60  STP             Q0, Q0, [SP,#0x120+__p]
+  0x1023B9E64  STP             XZR, XZR, [SP,#0x120+var_100]
+  0x1023B9E68  ADRL            X1, aIasTocurl; "Ias.TocUrl="
+  0x1023B9E70  ADD             X2, SP, #0x120+var_100
+  0x1023B9E74  MOV             W3, #1
+  0x1023B9E78  MOV             X4, #0
+  0x1023B9E7C  BL              HYP_Config_QueryStringSetting
+  0x1023B9E80  CBZ             W0, loc_1023B9F84
+  0x1023B9E84  LDR             W8, [SP,#0x120+var_F8]
+  0x1023B9E88  SUBS            W8, W8, #1
+  0x1023B9E8C  CSEL            W23, WZR, W8, CC
+  0x1023B9E90  SUBS            W22, W23, #7
+  0x1023B9E94  B.LT            loc_1023B9F84
+  0x1023B9E98  LDR             X21, [SP,#0x120+var_100]
+  0x1023B9E9C  ADRL            X0, aHttp_3; "http://"
+  0x1023B9EA4  MOV             X1, X21
+  0x1023B9EA8  MOV             W2, #7
+  0x1023B9EAC  BL              sub_100FB22D0
+  0x1023B9EB0  CBNZ            W0, loc_1023B9F84
+  0x1023B9EB4  CMP             W23, #0xB
+  0x1023B9EB8  B.CC            loc_1023B9F84
+  0x1023B9EBC  ADD             X24, X21, W23,UXTW#1
+  0x1023B9EC0  SUB             X1, X24, #0x16
+  0x1023B9EC4  ADRL            X0, aIochunktoc; ".iochunktoc"
+  0x1023B9ECC  MOV             W2, #0xB
+  0x1023B9ED0  BL              sub_100FB22D0
+  0x1023B9ED4  CBNZ            W0, loc_1023B9F84
+  0x1023B9ED8  SUB             X0, X24, W22,UXTW#1
+  0x1023B9EDC  MOV             X1, X22
+  0x1023B9EE0  MOV             W2, #0x2F ; '/'
+  0x1023B9EE4  MOV             W3, #0
+  0x1023B9EE8  BL              sub_101176F7C
+  0x1023B9EEC  CMN             W0, #1
+  0x1023B9EF0  B.EQ            loc_1023B9F84
+  0x1023B9EF4  ADD             X22, SP, #0x120+__p
+  0x1023B9EF8  ADD             W8, W0, #7
+  0x1023B9EFC  CMP             W8, W23
+  0x1023B9F00  CSEL            W8, W8, W23, LT
+  0x1023B9F04  BIC             W1, W8, W8,ASR#31
+  0x1023B9F08  SUB             X8, X29, #-var_88
+  0x1023B9F0C  MOV             X0, X21
+  0x1023B9F10  BL              sub_100F846EC
+  0x1023B9F14  LDUR            X25, [X29,#var_88]
+  0x1023B9F18  LDUR            D8, [X29,#var_80]
+  0x1023B9F1C  LDP             W21, W8, [SP,#0x120+var_D0+8]
+  0x1023B9F20  SXTW            X21, W21
+  0x1023B9F24  ADD             W9, W21, #1
+  0x1023B9F28  STR             W9, [SP,#0x120+var_D0+8]
+  0x1023B9F2C  CMP             W9, W8
+  0x1023B9F30  B.LS            loc_1023B9F40
+  0x1023B9F34  ADD             X0, X22, #0x20 ; ' '
+  0x1023B9F38  MOV             X1, X21
+  0x1023B9F3C  BL              sub_100F73CCC
+  0x1023B9F40  LDR             X8, [SP,#0x120+var_D0]
+  0x1023B9F44  ADD             X8, X8, X21,LSL#4
+  0x1023B9F48  STR             X25, [X8]
+  0x1023B9F4C  STR             D8, [X8,#8]
+  0x1023B9F50  LDR             X8, [SP,#0x120+var_D0]
+  0x1023B9F54  LDR             W8, [X8,#8]
+  0x1023B9F58  CMP             W8, #1
+  0x1023B9F5C  CSINC           W8, W8, WZR, HI
+  0x1023B9F60  SUB             W8, W23, W8
+  0x1023B9F64  CMP             W8, W23
+  0x1023B9F68  CSEL            W8, W8, W23, LT
+  0x1023B9F6C  BIC             W2, W8, W8,ASR#31
+  0x1023B9F70  SUB             X1, X24, W2,UXTW#1
+  0x1023B9F74  ADD             X0, X22, #0x30 ; '0'
+  0x1023B9F78  BL              sub_100F84908
+  0x1023B9F7C  MOV             W8, #1
+  0x1023B9F80  STRB            W8, [SP,#0x120+var_B0]
+  0x1023B9F84  STP             XZR, XZR, [X29,#var_88]
+  0x1023B9F88  ADRL            X1, aIasEncryptionk; "Ias.EncryptionKey="
+  0x1023B9F90  SUB             X2, X29, #-var_88
+  0x1023B9F94  MOV             X0, X20
+  0x1023B9F98  MOV             W3, #1
+  0x1023B9F9C  MOV             X4, #0
+  0x1023B9FA0  BL              HYP_Config_QueryStringSetting
+  0x1023B9FA4  CBZ             W0, loc_1023B9FB0
+  0x1023B9FA8  SUB             X0, X29, #-var_88
+  0x1023B9FAC  BL              HYP_IAS_ParseAndDispatchGuidKey
+  0x1023B9FB0  LDUR            X0, [X29,#var_88]; __p
+  0x1023B9FB4  CBZ             X0, loc_1023B9FBC
+  0x1023B9FB8  BL              __ZdlPv_0; operator delete(void *)
+  0x1023B9FBC  LDR             W8, [SP,#0x120+__p+8]
+  0x1023B9FC0  CMP             W8, #1
+  0x1023B9FC4  B.GT            loc_1023B9FD4
+  0x1023B9FC8  LDR             W8, [SP,#0x120+var_D0+8]
+  0x1023B9FCC  CMP             W8, #1
+  0x1023B9FD0  B.LT            loc_1023B9FE8
+  0x1023B9FD4  LDR             W8, [SP,#0x120+var_B8]
+  0x1023B9FD8  SUB             W8, W8, #2
+  0x1023B9FDC  MOV             W9, #0x7FFFFFFF
+  0x1023B9FE0  CMP             W8, W9
+  0x1023B9FE4  B.CC            loc_1023BA0E4
+  0x1023B9FE8  LDR             X0, [SP,#0x120+__p]; __p
+  0x1023B9FEC  CBZ             X0, loc_1023B9FF4
+  0x1023B9FF0  BL              __ZdlPv_0; operator delete(void *)
+  0x1023B9FF4  ADD             X21, SP, #0x120+__p
+  0x1023B9FF8  STP             XZR, XZR, [SP,#0x120+__p]
+  0x1023B9FFC  LDR             X0, [SP,#0x120+var_E0]; __p
+  0x1023BA000  CBZ             X0, loc_1023BA008
+  0x1023BA004  BL              __ZdlPv_0; operator delete(void *)
+  0x1023BA008  STP             XZR, XZR, [X21,#0x10]
+  0x1023BA00C  LDR             X20, [SP,#0x120+var_D0]
+  0x1023BA010  LDR             W22, [SP,#0x120+var_D0+8]
+  0x1023BA014  CBNZ            W22, loc_1023BA190
+  0x1023BA018  CBZ             X20, loc_1023BA024
+  0x1023BA01C  MOV             X0, X20; __p
+  0x1023BA020  BL              __ZdlPv_0; operator delete(void *)
+  0x1023BA024  ADD             X20, SP, #0x120+__p
+  0x1023BA028  STP             XZR, XZR, [X21,#0x20]
+  0x1023BA02C  LDR             X0, [SP,#0x120+var_C0]; __p
+  0x1023BA030  CBZ             X0, loc_1023BA038
+  0x1023BA034  BL              __ZdlPv_0; operator delete(void *)
+  0x1023BA038  STP             XZR, XZR, [X20,#0x30]
+  0x1023BA03C  STURB           WZR, [X20,#0x40]
+  0x1023BA040  ADRL            X1, aIostoreondeman_0; "IoStoreOnDemand.ini"
+  0x1023BA048  ADD             X0, SP, #0x120+var_98
+  0x1023BA04C  BL              sub_100F84164
+  0x1023BA050  ADRL            X8, aCloud_0; "Cloud"
+  0x1023BA058  STUR            X8, [X29,#var_88]
+  0x1023BA05C  MOV             W8, #5
+  0x1023BA060  STUR            W8, [X29,#var_80]
+  0x1023BA064  LDR             X8, [SP,#0x120+var_98]
+  0x1023BA068  STUR            X8, [X29,#var_78]
+  0x1023BA06C  LDR             W8, [SP,#0x120+var_90]
+  0x1023BA070  SUBS            W8, W8, #1
+  0x1023BA074  CSEL            W8, WZR, W8, CC
+  0x1023BA078  STUR            W8, [X29,#var_70]
+  0x1023BA07C  ADD             X8, SP, #0x120+var_A8
+  0x1023BA080  SUB             X0, X29, #-var_88
+  0x1023BA084  MOV             W1, #2
+  0x1023BA088  BL              sub_1011373A0
+  0x1023BA08C  ADD             X0, SP, #0x120+var_A8
+  0x1023BA090  BL              sub_10107C8E0
+  0x1023BA094  MOV             W20, #0
+  0x1023BA098  CBZ             W0, loc_1023BA0C8
+  0x1023BA09C  SUB             X8, X29, #-var_88
+  0x1023BA0A0  ADD             X0, SP, #0x120+var_A8
+  0x1023BA0A4  BL              sub_10107C3E8
+  0x1023BA0A8  SUB             X0, X29, #-var_88
+  0x1023BA0AC  ADD             X1, SP, #0x120+var_98
+  0x1023BA0B0  ADD             X2, SP, #0x120+__p
+  0x1023BA0B4  BL              HYP_IoStoreOnDemand_ParseConfigEntry
+  0x1023BA0B8  MOV             X20, X0
+  0x1023BA0BC  LDUR            X0, [X29,#var_88]; __p
+  0x1023BA0C0  CBZ             X0, loc_1023BA0C8
+  0x1023BA0C4  BL              __ZdlPv_0; operator delete(void *)
+  0x1023BA0C8  LDR             X0, [SP,#0x120+var_A8]; __p
+  0x1023BA0CC  CBZ             X0, loc_1023BA0D4
+  0x1023BA0D0  BL              __ZdlPv_0; operator delete(void *)
+  0x1023BA0D4  LDR             X0, [SP,#0x120+var_98]; __p
+  0x1023BA0D8  CBZ             X0, loc_1023BA0E0
+  0x1023BA0DC  BL              __ZdlPv_0; operator delete(void *)
+  0x1023BA0E0  CBZ             W20, loc_1023BA8A8
+  0x1023BA0E4  STR             XZR, [SP,#0x120+var_A8]
+  0x1023BA0E8  ADRL            X8, aI_160; "i"
+  0x1023BA0F0  STUR            X8, [X29,#var_88]
+  0x1023BA0F4  MOV             W8, #3
+  0x1023BA0F8  STUR            W8, [X29,#var_80]
+  0x1023BA0FC  MOV             W8, #0x20000000
+  0x1023BA100  STUR            X8, [X29,#var_78]
+  0x1023BA104  ADRP            X8, #xmmword_10A7A1C00@PAGE
+  0x1023BA108  LDR             Q0, [X8,#xmmword_10A7A1C00@PAGEOFF]
+  0x1023BA10C  STUR            Q0, [X29,#var_70]
+  0x1023BA110  MOV             W8, #0x3C ; '<'
+  0x1023BA114  STUR            W8, [X29,#var_60]
+  0x1023BA118  ADRP            X8, #qword_10A7A1BE0@PAGE
+  0x1023BA11C  LDR             D0, [X8,#qword_10A7A1BE0@PAGEOFF]
+  0x1023BA120  STUR            S0, [X29,#var_5C]
+  0x1023BA124  STP             XZR, XZR, [SP,#0x120+var_98]
+  0x1023BA128  ADRL            X21, qword_10D4D8480
+  0x1023BA130  LDR             X0, [X21]
+  0x1023BA134  ADRL            X1, aIas; "Ias"
+  0x1023BA13C  ADRL            X2, aFilecacheWrite; "FileCache.WritePeriodSeconds"
+  0x1023BA144  ADRL            X4, qword_10D4D8488
+  0x1023BA14C  ADD             X3, SP, #0x120+var_98
+  0x1023BA150  BL              sub_1010DA7D8
+  0x1023BA154  CBZ             W0, loc_1023BA1AC
+  0x1023BA158  LDR             X0, [SP,#0x120+var_98]
+  0x1023BA15C  LDR             W8, [SP,#0x120+var_90]
+  0x1023BA160  SUBS            W8, W8, #1
+  0x1023BA164  CSEL            W1, WZR, W8, CC
+  0x1023BA168  BL              sub_1023C8948
+  0x1023BA16C  MOV             X20, X0
+  0x1023BA170  LSR             X8, X0, #0x3F ; '?'
+  0x1023BA174  EOR             W22, W8, #1
+  0x1023BA178  LDR             X0, [SP,#0x120+var_98]
+  0x1023BA17C  CBNZ            X0, loc_1023BA1BC
+  0x1023BA180  B               loc_1023BA1C0
+  0x1023BA184  ADD             X20, X20, #0x10
+  0x1023BA188  SUBS            W22, W22, #1
+  0x1023BA18C  B.EQ            loc_1023BA1A0
+  0x1023BA190  LDR             X0, [X20]; __p
+  0x1023BA194  CBZ             X0, loc_1023BA184
+  0x1023BA198  BL              __ZdlPv_0; operator delete(void *)
+  0x1023BA19C  B               loc_1023BA184
+  0x1023BA1A0  LDR             X20, [SP,#0x120+var_D0]
+  0x1023BA1A4  CBNZ            X20, loc_1023BA01C
+  0x1023BA1A8  B               loc_1023BA024
+  0x1023BA1AC  MOV             W22, #0
+  0x1023BA1B0  MOV             W20, #0xFFFFFFFF
+  0x1023BA1B4  LDR             X0, [SP,#0x120+var_98]; __p
+  0x1023BA1B8  CBZ             X0, loc_1023BA1C0
+  0x1023BA1BC  BL              __ZdlPv_0; operator delete(void *)
+  0x1023BA1C0  CBZ             W22, loc_1023BA1C8
+  0x1023BA1C4  STUR            W20, [X29,#var_60]
+  0x1023BA1C8  STP             XZR, XZR, [SP,#0x120+var_98]
+  0x1023BA1CC  LDR             X0, [X21]
+  0x1023BA1D0  ADRL            X1, aIas; "Ias"
+  0x1023BA1D8  ADRL            X2, aF_140; "F"
+  0x1023BA1E0  ADRL            X4, qword_10D4D8488
+  0x1023BA1E8  ADD             X3, SP, #0x120+var_98
+  0x1023BA1EC  BL              sub_1010DA7D8
+  0x1023BA1F0  CBZ             W0, loc_1023BA220
+  0x1023BA1F4  LDR             X0, [SP,#0x120+var_98]
+  0x1023BA1F8  LDR             W8, [SP,#0x120+var_90]
+  0x1023BA1FC  SUBS            W8, W8, #1
+  0x1023BA200  CSEL            W1, WZR, W8, CC
+  0x1023BA204  BL              sub_1023C8948
+  0x1023BA208  MOV             X20, X0
+  0x1023BA20C  LSR             X8, X0, #0x3F ; '?'
+  0x1023BA210  EOR             W22, W8, #1
+  0x1023BA214  LDR             X0, [SP,#0x120+var_98]
+  0x1023BA218  CBNZ            X0, loc_1023BA230
+  0x1023BA21C  B               loc_1023BA234
+  0x1023BA220  MOV             W22, #0
+  0x1023BA224  MOV             W20, #0xFFFFFFFF
+  0x1023BA228  LDR             X0, [SP,#0x120+var_98]; __p
+  0x1023BA22C  CBZ             X0, loc_1023BA234
+  0x1023BA230  BL              __ZdlPv_0; operator delete(void *)
+  0x1023BA234  CBZ             W22, loc_1023BA23C
+  0x1023BA238  STUR            W20, [X29,#var_70+0xC]
+  0x1023BA23C  STP             XZR, XZR, [SP,#0x120+var_98]
+  0x1023BA240  LDR             X0, [X21]
+  0x1023BA244  ADRL            X1, aIas; "Ias"
+  0x1023BA24C  ADRL            X2, aF_1908; "F"
+  0x1023BA254  ADRL            X4, qword_10D4D8488
+  0x1023BA25C  ADD             X3, SP, #0x120+var_98
+  0x1023BA260  BL              sub_1010DA7D8
+  0x1023BA264  CBZ             W0, loc_1023BA294
+  0x1023BA268  LDR             X0, [SP,#0x120+var_98]
+  0x1023BA26C  LDR             W8, [SP,#0x120+var_90]
+  0x1023BA270  SUBS            W8, W8, #1
+  0x1023BA274  CSEL            W1, WZR, W8, CC
+  0x1023BA278  BL              sub_1023C8948
+  0x1023BA27C  MOV             X20, X0
+  0x1023BA280  LSR             X8, X0, #0x3F ; '?'
+  0x1023BA284  EOR             W22, W8, #1
+  0x1023BA288  LDR             X0, [SP,#0x120+var_98]
+  0x1023BA28C  CBNZ            X0, loc_1023BA2A4
+  0x1023BA290  B               loc_1023BA2A8
+  0x1023BA294  MOV             W22, #0
+  0x1023BA298  MOV             W20, #0xFFFFFFFF
+  0x1023BA29C  LDR             X0, [SP,#0x120+var_98]; __p
+  0x1023BA2A0  CBZ             X0, loc_1023BA2A8
+  0x1023BA2A4  BL              __ZdlPv_0; operator delete(void *)
+  0x1023BA2A8  CBZ             W22, loc_1023BA2B0
+  0x1023BA2AC  STUR            W20, [X29,#var_70+8]
+  0x1023BA2B0  STP             XZR, XZR, [SP,#0x120+var_98]
+  0x1023BA2B4  LDR             X0, [X21]
+  0x1023BA2B8  ADRL            X1, aIas; "Ias"
+  0x1023BA2C0  ADRL            X2, aF_1909; "F"
+  0x1023BA2C8  ADRL            X4, qword_10D4D8488
+  0x1023BA2D0  ADD             X3, SP, #0x120+var_98
+  0x1023BA2D4  BL              sub_1010DA7D8
+  0x1023BA2D8  CBZ             W0, loc_1023BA300
+  0x1023BA2DC  LDR             X0, [SP,#0x120+var_98]
+  0x1023BA2E0  LDR             W8, [SP,#0x120+var_90]
+  0x1023BA2E4  SUBS            W8, W8, #1
+  0x1023BA2E8  CSEL            W1, WZR, W8, CC
+  0x1023BA2EC  BL              sub_1023C8948
+  0x1023BA2F0  MOV             X20, X0
+  0x1023BA2F4  LDR             X0, [SP,#0x120+var_98]
+  0x1023BA2F8  CBNZ            X0, loc_1023BA30C
+  0x1023BA2FC  B               loc_1023BA310
+  0x1023BA300  MOV             X20, #0xFFFFFFFFFFFFFFFF
+  0x1023BA304  LDR             X0, [SP,#0x120+var_98]; __p
+  0x1023BA308  CBZ             X0, loc_1023BA310
+  0x1023BA30C  BL              __ZdlPv_0; operator delete(void *)
+  0x1023BA310  TBNZ            X20, #0x3F, loc_1023BA324 ; '?'
+  0x1023BA314  STUR            X20, [X29,#var_78]
+  0x1023BA318  CMP             X20, #0
+  0x1023BA31C  CSET            W22, EQ
+  0x1023BA320  B               loc_1023BA328
+  0x1023BA324  MOV             W22, #0
+  0x1023BA328  STP             XZR, XZR, [SP,#0x120+var_98]
+  0x1023BA32C  LDR             X0, [X21]
+  0x1023BA330  ADRL            X1, aIas; "Ias"
+  0x1023BA338  ADRL            X2, aF_1910; "F"
+  0x1023BA340  ADRL            X4, qword_10D4D8488
+  0x1023BA348  ADD             X3, SP, #0x120+var_98
+  0x1023BA34C  BL              sub_1010DA7D8
+  0x1023BA350  CBZ             W0, loc_1023BA380
+  0x1023BA354  LDR             X0, [SP,#0x120+var_98]
+  0x1023BA358  LDR             W8, [SP,#0x120+var_90]
+  0x1023BA35C  SUBS            W8, W8, #1
+  0x1023BA360  CSEL            W1, WZR, W8, CC
+  0x1023BA364  BL              sub_1023C8948
+  0x1023BA368  MOV             X20, X0
+  0x1023BA36C  LSR             X8, X0, #0x3F ; '?'
+  0x1023BA370  EOR             W23, W8, #1
+  0x1023BA374  LDR             X0, [SP,#0x120+var_98]
+  0x1023BA378  CBNZ            X0, loc_1023BA390
+  0x1023BA37C  B               loc_1023BA394
+  0x1023BA380  MOV             W23, #0
+  0x1023BA384  MOV             W20, #0xFFFFFFFF
+  0x1023BA388  LDR             X0, [SP,#0x120+var_98]; __p
+  0x1023BA38C  CBZ             X0, loc_1023BA394
+  0x1023BA390  BL              __ZdlPv_0; operator delete(void *)
+  0x1023BA394  CBZ             W23, loc_1023BA39C
+  0x1023BA398  STUR            W20, [X29,#var_70]
+  0x1023BA39C  STP             XZR, XZR, [SP,#0x120+var_98]
+  0x1023BA3A0  LDR             X0, [X21]
+  0x1023BA3A4  ADRL            X1, aIas; "Ias"
+  0x1023BA3AC  ADRL            X2, aF_1911; "F"
+  0x1023BA3B4  ADRL            X4, qword_10D4D8488
+  0x1023BA3BC  ADD             X3, SP, #0x120+var_98
+  0x1023BA3C0  BL              sub_1010DA7D8
+  0x1023BA3C4  CBZ             W0, loc_1023BA3F4
+  0x1023BA3C8  LDR             X0, [SP,#0x120+var_98]
+  0x1023BA3CC  LDR             W8, [SP,#0x120+var_90]
+  0x1023BA3D0  SUBS            W8, W8, #1
+  0x1023BA3D4  CSEL            W1, WZR, W8, CC
+  0x1023BA3D8  BL              sub_1023C8948
+  0x1023BA3DC  MOV             X20, X0
+  0x1023BA3E0  LSR             X8, X0, #0x3F ; '?'
+  0x1023BA3E4  EOR             W23, W8, #1
+  0x1023BA3E8  LDR             X0, [SP,#0x120+var_98]
+  0x1023BA3EC  CBNZ            X0, loc_1023BA404
+  0x1023BA3F0  B               loc_1023BA408
+  0x1023BA3F4  MOV             W23, #0
+  0x1023BA3F8  MOV             W20, #0xFFFFFFFF
+  0x1023BA3FC  LDR             X0, [SP,#0x120+var_98]; __p
+  0x1023BA400  CBZ             X0, loc_1023BA408
+  0x1023BA404  BL              __ZdlPv_0; operator delete(void *)
+  0x1023BA408  CBZ             W23, loc_1023BA410
+  0x1023BA40C  STUR            W20, [X29,#var_70+4]
+  0x1023BA410  STP             XZR, XZR, [SP,#0x120+var_98]
+  0x1023BA414  LDR             X0, [X21]
+  0x1023BA418  ADRL            X1, aIas; "Ias"
+  0x1023BA420  ADRL            X2, aFilecacheDeman; "FileCache.DemandThreshold"
+  0x1023BA428  ADRL            X4, qword_10D4D8488
+  0x1023BA430  ADD             X3, SP, #0x120+var_98
+  0x1023BA434  BL              sub_1010DA7D8
+  0x1023BA438  CBZ             W0, loc_1023BA468
+  0x1023BA43C  LDR             X0, [SP,#0x120+var_98]
+  0x1023BA440  LDR             W8, [SP,#0x120+var_90]
+  0x1023BA444  SUBS            W8, W8, #1
+  0x1023BA448  CSEL            W1, WZR, W8, CC
+  0x1023BA44C  BL              sub_1023C8948
+  0x1023BA450  MOV             X20, X0
+  0x1023BA454  LSR             X8, X0, #0x3F ; '?'
+  0x1023BA458  EOR             W23, W8, #1
+  0x1023BA45C  LDR             X0, [SP,#0x120+var_98]
+  0x1023BA460  CBNZ            X0, loc_1023BA478
+  0x1023BA464  B               loc_1023BA47C
+  0x1023BA468  MOV             W23, #0
+  0x1023BA46C  MOV             W20, #0xFF
+  0x1023BA470  LDR             X0, [SP,#0x120+var_98]; __p
+  0x1023BA474  CBZ             X0, loc_1023BA47C
+  0x1023BA478  BL              __ZdlPv_0; operator delete(void *)
+  0x1023BA47C  CBZ             W23, loc_1023BA484
+  0x1023BA480  STURB           W20, [X29,#var_5C]
+  0x1023BA484  STP             XZR, XZR, [SP,#0x120+var_98]
+  0x1023BA488  LDR             X0, [X21]
+  0x1023BA48C  ADRL            X1, aIas; "Ias"
+  0x1023BA494  ADRL            X2, aFilecacheDeman_0; "FileCache.DemandBoost"
+  0x1023BA49C  ADRL            X4, qword_10D4D8488
+  0x1023BA4A4  ADD             X3, SP, #0x120+var_98
+  0x1023BA4A8  BL              sub_1010DA7D8
+  0x1023BA4AC  CBZ             W0, loc_1023BA4DC
+  0x1023BA4B0  LDR             X0, [SP,#0x120+var_98]
+  0x1023BA4B4  LDR             W8, [SP,#0x120+var_90]
+  0x1023BA4B8  SUBS            W8, W8, #1
+  0x1023BA4BC  CSEL            W1, WZR, W8, CC
+  0x1023BA4C0  BL              sub_1023C8948
+  0x1023BA4C4  MOV             X20, X0
+  0x1023BA4C8  LSR             X8, X0, #0x3F ; '?'
+  0x1023BA4CC  EOR             W23, W8, #1
+  0x1023BA4D0  LDR             X0, [SP,#0x120+var_98]
+  0x1023BA4D4  CBNZ            X0, loc_1023BA4EC
+  0x1023BA4D8  B               loc_1023BA4F0
+  0x1023BA4DC  MOV             W23, #0
+  0x1023BA4E0  MOV             W20, #0xFF
+  0x1023BA4E4  LDR             X0, [SP,#0x120+var_98]; __p
+  0x1023BA4E8  CBZ             X0, loc_1023BA4F0
+  0x1023BA4EC  BL              __ZdlPv_0; operator delete(void *)
+  0x1023BA4F0  CBZ             W23, loc_1023BA4F8
+  0x1023BA4F4  STURB           W20, [X29,#var_5C+1]
+  0x1023BA4F8  STP             XZR, XZR, [SP,#0x120+var_98]
+  0x1023BA4FC  LDR             X0, [X21]
+  0x1023BA500  ADRL            X1, aIas; "Ias"
+  0x1023BA508  ADRL            X2, aFilecacheDeman_1; "FileCache.DemandSuperBoost"
+  0x1023BA510  ADRL            X4, qword_10D4D8488
+  0x1023BA518  ADD             X3, SP, #0x120+var_98
+  0x1023BA51C  BL              sub_1010DA7D8
+  0x1023BA520  CBZ             W0, loc_1023BA554
+  0x1023BA524  LDR             X0, [SP,#0x120+var_98]
+  0x1023BA528  LDR             W8, [SP,#0x120+var_90]
+  0x1023BA52C  SUBS            W8, W8, #1
+  0x1023BA530  CSEL            W1, WZR, W8, CC
+  0x1023BA534  BL              sub_1023C8948
+  0x1023BA538  MOV             X20, X0
+  0x1023BA53C  LSR             X8, X0, #0x3F ; '?'
+  0x1023BA540  EOR             W21, W8, #1
+  0x1023BA544  SUB             X23, X29, #-var_88
+  0x1023BA548  LDR             X0, [SP,#0x120+var_98]
+  0x1023BA54C  CBNZ            X0, loc_1023BA568
+  0x1023BA550  B               loc_1023BA56C
+  0x1023BA554  MOV             W21, #0
+  0x1023BA558  MOV             W20, #0xFF
+  0x1023BA55C  SUB             X23, X29, #-var_88
+  0x1023BA560  LDR             X0, [SP,#0x120+var_98]; __p
+  0x1023BA564  CBZ             X0, loc_1023BA56C
+  0x1023BA568  BL              __ZdlPv_0; operator delete(void *)
+  0x1023BA56C  ADD             X8, X23, #0x2F ; '/'
+  0x1023BA570  CBZ             W21, loc_1023BA578
+  0x1023BA574  STURB           W20, [X29,#var_5C+2]
+  0x1023BA578  ADD             X9, X19, #0x1A
+  0x1023BA57C  LDRB            W10, [X19,#0x1B]
+  0x1023BA580  CMP             W10, #0
+  0x1023BA584  CSEL            X8, X9, X8, NE
+  0x1023BA588  LDRB            W8, [X8]
+  0x1023BA58C  STURB           W8, [X29,#var_5C+3]
+  0x1023BA590  TBNZ            W22, #0, loc_1023BA5EC
+  0x1023BA594  BL              sub_10113296C
+  0x1023BA598  CBZ             W0, loc_1023BA5EC
+  0x1023BA59C  ADD             X8, SP, #0x120+var_98
+  0x1023BA5A0  BL              sub_101132974
+  0x1023BA5A4  LDR             W8, [SP,#0x120+var_90]
+  0x1023BA5A8  LDR             X9, [SP,#0x120+var_98]
+  0x1023BA5AC  ADRL            X10, word_10A89FC26
+  0x1023BA5B4  CMP             W8, #0
+  0x1023BA5B8  CSEL            X0, X10, X9, EQ
+  0x1023BA5BC  ADD             X8, SP, #0x120+var_108
+  0x1023BA5C0  SUB             X1, X29, #-var_88
+  0x1023BA5C4  BL              sub_1023BAB6C
+  0x1023BA5C8  LDR             X20, [SP,#0x120+var_108]
+  0x1023BA5CC  STR             X20, [SP,#0x120+var_A8]
+  0x1023BA5D0  LDR             X0, [SP,#0x120+var_98]; __p
+  0x1023BA5D4  CBZ             X0, loc_1023BA5DC
+  0x1023BA5D8  BL              __ZdlPv_0; operator delete(void *)
+  0x1023BA5DC  CMP             X20, #0
+  0x1023BA5E0  CSET            W8, NE
+  0x1023BA5E4  TBZ             W8, #0, loc_1023BA5F4
+  0x1023BA5E8  B               loc_1023BA634
+  0x1023BA5EC  MOV             W8, #0
+  0x1023BA5F0  TBNZ            W8, #0, loc_1023BA634
+  0x1023BA5F4  ADRP            X8, #byte_10D54E200@PAGE
+  0x1023BA5F8  LDRB            W8, [X8,#byte_10D54E200@PAGEOFF]
+  0x1023BA5FC  CMP             W8, #5
+  0x1023BA600  B.CC            loc_1023BA634
+  0x1023BA604  ADRL            X8, aI_940; "i"
+  0x1023BA60C  ADRL            X9, aZ_34; "z"
+  0x1023BA614  CMP             W22, #0
+  0x1023BA618  CSEL            X8, X9, X8, NE
+  0x1023BA61C  STR             X8, [SP,#0x120+var_120]
+  0x1023BA620  ADRL            X0, byte_10D54E200
+  0x1023BA628  ADRL            X1, off_10B7040C8; "F"
+  0x1023BA630  BL              sub_10106FB24
+  0x1023BA634  MOV             W0, #0x2D8; __sz
+  0x1023BA638  BL              __Znwm; operator new(ulong)
+  0x1023BA63C  ADD             X1, SP, #0x120+var_A8
+  0x1023BA640  BL              sub_1023C1D98
+  0x1023BA644  ADD             X8, X0, #8
+  0x1023BA648  CMP             X0, #0
+  0x1023BA64C  CSEL            X20, XZR, X8, EQ
+  0x1023BA650  MOV             W0, #0x18; __sz
+  0x1023BA654  BL              __Znwm; operator new(ulong)
+  0x1023BA658  MOVI            V0.2S, #1
+  0x1023BA65C  MOV             X8, X0
+  0x1023BA660  STR             D0, [X8,#8]!
+  0x1023BA664  ADRL            X9, off_10B704F10
+  0x1023BA66C  STR             X9, [X0]
+  0x1023BA670  STR             X20, [X0,#0x10]
+  0x1023BA674  STR             X20, [X19,#8]
+  0x1023BA678  LDR             X20, [X19,#0x10]
+  0x1023BA67C  CMP             X0, X20
+  0x1023BA680  B.EQ            loc_1023BA6CC
+  0x1023BA684  STR             X0, [X19,#0x10]
+  0x1023BA688  CBZ             X20, loc_1023BA71C
+  0x1023BA68C  ADD             X8, X20, #8
+  0x1023BA690  LDAXR           W9, [X8]
+  0x1023BA694  SUBS            W9, W9, #1
+  0x1023BA698  STLXR           W10, W9, [X8]
+  0x1023BA69C  CBNZ            W10, loc_1023BA690
+  0x1023BA6A0  B.NE            loc_1023BA71C
+  0x1023BA6A4  MOV             X21, X20
+  0x1023BA6A8  LDR             X8, [X21],#0xC
+  0x1023BA6AC  LDR             X8, [X8]
+  0x1023BA6B0  MOV             X0, X20
+  0x1023BA6B4  BLR             X8
+  0x1023BA6B8  LDAXR           W8, [X21]
+  0x1023BA6BC  SUBS            W8, W8, #1
+  0x1023BA6C0  STLXR           W9, W8, [X21]
+  0x1023BA6C4  CBNZ            W9, loc_1023BA6B8
+  0x1023BA6C8  B               loc_1023BA708
+  0x1023BA6CC  CBZ             X0, loc_1023BA71C
+  0x1023BA6D0  ADD             X21, X0, #0xC
+  0x1023BA6D4  LDAXR           W9, [X8]
+  0x1023BA6D8  SUBS            W9, W9, #1
+  0x1023BA6DC  STLXR           W10, W9, [X8]
+  0x1023BA6E0  CBNZ            W10, loc_1023BA6D4
+  0x1023BA6E4  B.NE            loc_1023BA71C
+  0x1023BA6E8  LDR             X8, [X0]
+  0x1023BA6EC  LDR             X8, [X8]
+  0x1023BA6F0  MOV             X20, X0
+  0x1023BA6F4  BLR             X8
+  0x1023BA6F8  LDAXR           W8, [X21]
+  0x1023BA6FC  SUBS            W8, W8, #1
+  0x1023BA700  STLXR           W9, W8, [X21]
+  0x1023BA704  CBNZ            W9, loc_1023BA6F8
+  0x1023BA708  B.NE            loc_1023BA71C
+  0x1023BA70C  LDR             X8, [X20]
+  0x1023BA710  LDR             X8, [X8,#0x10]
+  0x1023BA714  MOV             X0, X20
+  0x1023BA718  BLR             X8
+  0x1023BA71C  LDR             X0, [X19,#8]
+  0x1023BA720  LDR             X8, [X0]
+  0x1023BA724  LDR             X8, [X8,#0x68]
+  0x1023BA728  ADD             X1, SP, #0x120+__p
+  0x1023BA72C  BLR             X8
+  0x1023BA730  LDRB            W8, [X19,#0x19]
+  0x1023BA734  CMP             W8, #1
+  0x1023BA738  B.NE            loc_1023BA7AC
+  0x1023BA73C  LDR             X0, [X19,#8]
+  0x1023BA740  LDRB            W1, [X19,#0x18]
+  0x1023BA744  LDR             X8, [X0]
+  0x1023BA748  LDR             X8, [X8,#0x78]
+  0x1023BA74C  BLR             X8
+  0x1023BA750  LDRB            W8, [X19,#0x1D]
+  0x1023BA754  CMP             W8, #1
+  0x1023BA758  B.EQ            loc_1023BA7B8
+  0x1023BA75C  BL              sub_101071248
+  0x1023BA760  LDP             X8, X19, [X19,#8]
+  0x1023BA764  CBZ             X19, loc_1023BA7D8
+  0x1023BA768  ADD             X9, X19, #8
+  0x1023BA76C  LDXR            W10, [X9]
+  0x1023BA770  ADD             W10, W10, #1
+  0x1023BA774  STXR            W11, W10, [X9]
+  0x1023BA778  CBNZ            W11, loc_1023BA76C
+  0x1023BA77C  STR             X19, [SP,#0x120+var_110]
+  0x1023BA780  LDXR            W10, [X9]
+  0x1023BA784  ADD             W10, W10, #1
+  0x1023BA788  STXR            W11, W10, [X9]
+  0x1023BA78C  CBNZ            W11, loc_1023BA780
+  0x1023BA790  STR             X8, [SP,#0x120+var_118]
+  0x1023BA794  ADD             X1, SP, #0x120+var_118
+  0x1023BA798  MOV             W2, #0xFFFFFFF6
+  0x1023BA79C  BL              sub_101070704
+  0x1023BA7A0  LDR             X20, [SP,#0x120+var_110]
+  0x1023BA7A4  CBNZ            X20, loc_1023BA7F0
+  0x1023BA7A8  B               loc_1023BA840
+  0x1023BA7AC  LDRB            W8, [X19,#0x1D]
+  0x1023BA7B0  CMP             W8, #1
+  0x1023BA7B4  B.NE            loc_1023BA75C
+  0x1023BA7B8  LDR             X0, [X19,#8]
+  0x1023BA7BC  LDRB            W1, [X19,#0x1C]
+  0x1023BA7C0  LDR             X8, [X0]
+  0x1023BA7C4  LDR             X8, [X8,#0x70]
+  0x1023BA7C8  BLR             X8
+  0x1023BA7CC  BL              sub_101071248
+  0x1023BA7D0  LDP             X8, X19, [X19,#8]
+  0x1023BA7D4  CBNZ            X19, loc_1023BA768
+  0x1023BA7D8  STP             X8, XZR, [SP,#0x120+var_118]
+  0x1023BA7DC  ADD             X1, SP, #0x120+var_118
+  0x1023BA7E0  MOV             W2, #0xFFFFFFF6
+  0x1023BA7E4  BL              sub_101070704
+  0x1023BA7E8  LDR             X20, [SP,#0x120+var_110]
+  0x1023BA7EC  CBZ             X20, loc_1023BA840
+  0x1023BA7F0  ADD             X8, X20, #8
+  0x1023BA7F4  LDAXR           W9, [X8]
+  0x1023BA7F8  SUBS            W9, W9, #1
+  0x1023BA7FC  STLXR           W10, W9, [X8]
+  0x1023BA800  CBNZ            W10, loc_1023BA7F4
+  0x1023BA804  B.NE            loc_1023BA840
+  0x1023BA808  MOV             X21, X20
+  0x1023BA80C  LDR             X8, [X21],#0xC
+  0x1023BA810  LDR             X8, [X8]
+  0x1023BA814  MOV             X0, X20
+  0x1023BA818  BLR             X8
+  0x1023BA81C  LDAXR           W8, [X21]
+  0x1023BA820  SUBS            W8, W8, #1
+  0x1023BA824  STLXR           W9, W8, [X21]
+  0x1023BA828  CBNZ            W9, loc_1023BA81C
+  0x1023BA82C  B.NE            loc_1023BA840
+  0x1023BA830  LDR             X8, [X20]
+  0x1023BA834  LDR             X8, [X8,#0x10]
+  0x1023BA838  MOV             X0, X20
+  0x1023BA83C  BLR             X8
+  0x1023BA840  CBZ             X19, loc_1023BA894
+  0x1023BA844  ADD             X8, X19, #8
+  0x1023BA848  LDAXR           W9, [X8]
+  0x1023BA84C  SUBS            W9, W9, #1
+  0x1023BA850  STLXR           W10, W9, [X8]
+  0x1023BA854  CBNZ            W10, loc_1023BA848
+  0x1023BA858  B.NE            loc_1023BA894
+  0x1023BA85C  MOV             X20, X19
+  0x1023BA860  LDR             X8, [X20],#0xC
+  0x1023BA864  LDR             X8, [X8]
+  0x1023BA868  MOV             X0, X19
+  0x1023BA86C  BLR             X8
+  0x1023BA870  LDAXR           W8, [X20]
+  0x1023BA874  SUBS            W8, W8, #1
+  0x1023BA878  STLXR           W9, W8, [X20]
+  0x1023BA87C  CBNZ            W9, loc_1023BA870
+  0x1023BA880  B.NE            loc_1023BA894
+  0x1023BA884  LDR             X8, [X19]
+  0x1023BA888  LDR             X8, [X8,#0x10]
+  0x1023BA88C  MOV             X0, X19
+  0x1023BA890  BLR             X8
+  0x1023BA894  LDR             X0, [SP,#0x120+var_A8]
+  0x1023BA898  CBZ             X0, loc_1023BA8A8
+  0x1023BA89C  LDR             X8, [X0]
+  0x1023BA8A0  LDR             X8, [X8,#8]
+  0x1023BA8A4  BLR             X8
+  0x1023BA8A8  LDR             X0, [SP,#0x120+var_100]; __p
+  0x1023BA8AC  CBZ             X0, loc_1023BA8B4
+  0x1023BA8B0  BL              __ZdlPv_0; operator delete(void *)
+  0x1023BA8B4  LDR             X0, [SP,#0x120+var_C0]; __p
+  0x1023BA8B8  CBZ             X0, loc_1023BA8C0
+  0x1023BA8BC  BL              __ZdlPv_0; operator delete(void *)
+  0x1023BA8C0  LDR             X19, [SP,#0x120+var_D0]
+  0x1023BA8C4  LDR             W20, [SP,#0x120+var_D0+8]
+  0x1023BA8C8  CBNZ            W20, loc_1023BA934
+  0x1023BA8CC  CBZ             X19, loc_1023BA8D8
+  0x1023BA8D0  MOV             X0, X19; __p
+  0x1023BA8D4  BL              __ZdlPv_0; operator delete(void *)
+  0x1023BA8D8  LDR             X0, [SP,#0x120+var_E0]; __p
+  0x1023BA8DC  CBZ             X0, loc_1023BA8E4
+  0x1023BA8E0  BL              __ZdlPv_0; operator delete(void *)
+  0x1023BA8E4  LDR             X0, [SP,#0x120+__p]; __p
+  0x1023BA8E8  CBZ             X0, loc_1023BA8F0
+  0x1023BA8EC  BL              __ZdlPv_0; operator delete(void *)
+  0x1023BA8F0  LDUR            X8, [X29,#var_58]
+  0x1023BA8F4  ADRP            X9, #___stack_chk_guard_ptr@PAGE
+  0x1023BA8F8  LDR             X9, [X9,#___stack_chk_guard_ptr@PAGEOFF]; /usr/lib/libSystem.B.dylib
+  0x1023BA8FC  LDR             X9, [X9]; /usr/lib/libSystem.B.dylib
+  0x1023BA900  CMP             X9, X8
+  0x1023BA904  B.NE            loc_1023BA950
+  0x1023BA908  LDP             X29, X30, [SP,#0x120+var_s0]
+  0x1023BA90C  LDP             X20, X19, [SP,#0x120+var_10]
+  0x1023BA910  LDP             X22, X21, [SP,#0x120+var_20]
+  0x1023BA914  LDP             X24, X23, [SP,#0x120+var_30]
+  0x1023BA918  LDP             X26, X25, [SP,#0x120+var_40]
+  0x1023BA91C  LDP             D9, D8, [SP,#0x120+var_50]
+  0x1023BA920  ADD             SP, SP, #0x130
+  0x1023BA924  RET
+  0x1023BA928  ADD             X19, X19, #0x10
+  0x1023BA92C  SUBS            W20, W20, #1
+  0x1023BA930  B.EQ            loc_1023BA944
+  0x1023BA934  LDR             X0, [X19]; __p
+  0x1023BA938  CBZ             X0, loc_1023BA928
+  0x1023BA93C  BL              __ZdlPv_0; operator delete(void *)
+  0x1023BA940  B               loc_1023BA928
+  0x1023BA944  LDR             X19, [SP,#0x120+var_D0]
+  0x1023BA948  CBNZ            X19, loc_1023BA8D0
+  0x1023BA94C  B               loc_1023BA8D8
+  0x1023BA950  BL              ___stack_chk_fail
+DIRECT_BRANCH_CALL_TARGETS=26
+  TARGET 0x100F73CCC | FUNC 0x100F73CCC-0x100F73D68 sub_100F73CCC
+  TARGET 0x100F84164 | FUNC 0x100F84164-0x100F8423C sub_100F84164
+  TARGET 0x100F846EC | FUNC 0x100F846EC-0x100F8476C sub_100F846EC
+  TARGET 0x100F84908 | FUNC 0x100F84908-0x100F84A84 sub_100F84908
+  TARGET 0x100FB22D0 | FUNC 0x100FB22D0-0x100FB233C sub_100FB22D0
+  TARGET 0x100FEB898 | FUNC 0x100FEB898-0x100FEB950 __ZdlPv_0
+  TARGET 0x10106FB24 | FUNC 0x10106FB24-0x10106FDF0 sub_10106FB24
+  TARGET 0x101070704 | FUNC 0x101070704-0x1010707AC sub_101070704
+  TARGET 0x101071248 | FUNC 0x101071248-0x101071254 sub_101071248
+  TARGET 0x10107C3E8 | FUNC 0x10107C3E8-0x10107C8E0 sub_10107C3E8
+  TARGET 0x10107C8E0 | FUNC 0x10107C8E0-0x10107CB78 sub_10107C8E0
+  TARGET 0x1010C31DC | FUNC 0x1010C31DC-0x1010C3214 sub_1010C31DC
+  TARGET 0x1010DA7D8 | FUNC 0x1010DA7D8-0x1010DAB94 sub_1010DA7D8
+  TARGET 0x10112CCCC | FUNC 0x10112CCCC-0x10112CE30 HYP_Config_QueryStringSetting
+  TARGET 0x10113296C | FUNC 0x10113296C-0x101132974 sub_10113296C
+  TARGET 0x101132974 | FUNC 0x101132974-0x10113299C sub_101132974
+  TARGET 0x1011373A0 | FUNC 0x1011373A0-0x1011374AC sub_1011373A0
+  TARGET 0x101176F7C | FUNC 0x101176F7C-0x101177014 sub_101176F7C
+  TARGET 0x1023B8BEC | FUNC 0x1023B8BEC-0x1023B8EBC HYP_IoStoreOnDemand_ParseConfigEntry
+  TARGET 0x1023BA8D8 | FUNC 0x1023B9E18-0x1023BA954 HYP_IoStoreOnDemand_ProcessConfig
+  TARGET 0x1023BA954 | FUNC 0x1023BA954-0x1023BAB6C HYP_IAS_ParseAndDispatchGuidKey
+  TARGET 0x1023BAB6C | FUNC 0x1023BAB6C-0x1023BAC8C sub_1023BAB6C
+  TARGET 0x1023C1D98 | FUNC 0x1023C1D98-0x1023C204C sub_1023C1D98
+  TARGET 0x1023C8948 | FUNC 0x1023C8948-0x1023C8B5C sub_1023C8948
+  TARGET 0x107D14E50 | FUNC 0x107D14E50-0x107D14E60 __Znwm
+  TARGET 0x109FDD074 | FUNC 0x109FDD074-0x109FDD080 ___stack_chk_fail
+PSEUDOCODE
+void __fastcall HYP_IoStoreOnDemand_ProcessConfig(__int64 a1)
+{
+  __int64 v2; // x20
+  int v3; // w23
+  char *v4; // x21
+  char *v5; // x24
+  int v6; // w0
+  int v7; // w8
+  __int16 *v8; // x25
+  __int16 *v9; // d8
+  __int64 v10; // x21
+  __int16 **v11; // x8
+  unsigned int v12; // w8
+  int v13; // w8
+  void **v14; // x20
+  int v15; // w22
+  int v16; // w8
+  _BOOL4 v17; // w20
+  __int64 v18; // x1
+  __int64 v19; // x0
+  int v20; // w20
+  _BOOL4 v21; // w22
+  void *v22; // x0
+  __int64 v23; // x1
+  __int64 v24; // x0
+  int v25; // w20
+  _BOOL4 v26; // w22
+  void *v27; // x0
+  __int64 v28; // x1
+  __int64 v29; // x0
+  int v30; // w20
+  _BOOL4 v31; // w22
+  void *v32; // x0
+  __int64 v33; // x1
+  __int64 v34; // x20
+  void *v35; // x0
+  bool v36; // w22
+  __int64 v37; // x1
+  __int64 v38; // x0
+  int v39; // w20
+  _BOOL4 v40; // w23
+  void *v41; // x0
+  __int64 v42; // x1
+  __int64 v43; // x0
+  int v44; // w20
+  _BOOL4 v45; // w23
+  void *v46; // x0
+  __int64 v47; // x1
+  __int64 v48; // x0
+  char v49; // w20
+  _BOOL4 v50; // w23
+  void *v51; // x0
+  __int64 v52; // x1
+  __int64 v53; // x0
+  char v54; // w20
+  _BOOL4 v55; // w23
+  void *v56; // x0
+  __int64 v57; // x1
+  __int64 v58; // x0
+  char v59; // w20
+  _BOOL4 v60; // w21
+  void *v61; // x0
+  _BYTE *v62; // x8
+  __int16 *v63; // x0
+  void *v64; // x20
+  void *v65; // x0
+  __int64 v66; // x0
+  __int64 v67; // x20
+  unsigned int *v68; // x0
+  unsigned int *v69; // x8
+  unsigned int *v70; // x20
+  unsigned int *v71; // x8
+  unsigned int v72; // w9
+  unsigned int v73; // w9
+  unsigned int *v74; // x21
+  unsigned int v75; // w8
+  bool v76; // zf
+  unsigned int *v77; // x21
+  unsigned int v78; // w9
+  unsigned int v79; // w9
+  unsigned int v80; // w8
+  __int64 v81; // x0
+  __int64 v82; // x0
+  __int64 v83; // x8
+  unsigned int *v84; // x19
+  unsigned int *v85; // x9
+  unsigned int v86; // w10
+  unsigned int v87; // w10
+  unsigned int *v88; // x20
+  __int64 v89; // x0
+  unsigned int *v90; // x8
+  unsigned int v91; // w9
+  unsigned int v92; // w9
+  unsigned int *v93; // x21
+  unsigned int v94; // w8
+  unsigned int v95; // w8
+  unsigned int *v96; // x8
+  unsigned int v97; // w9
+  unsigned int v98; // w9
+  unsigned int *v99; // x20
+  unsigned int v100; // w8
+  unsigned int v101; // w8
+  void **v102; // x19
+  int v103; // w20
+  __int64 v104; // [xsp+8h] [xbp-118h] BYREF
+  unsigned int *v105; // [xsp+10h] [xbp-110h]
+  void *v106; // [xsp+18h] [xbp-108h] BYREF
+  void *v107; // [xsp+20h] [xbp-100h] BYREF
+  __int64 v108; // [xsp+28h] [xbp-F8h]
+  void *__p[2]; // [xsp+30h] [xbp-F0h] BYREF
+  __int128 v110; // [xsp+40h] [xbp-E0h]
+  void *v111[2]; // [xsp+50h] [xbp-D0h] BYREF
+  __int128 v112; // [xsp+60h] [xbp-C0h] BYREF
+  char v113; // [xsp+70h] [xbp-B0h]
+  void *v114[2]; // [xsp+78h] [xbp-A8h] BYREF
+  void *v115; // [xsp+88h] [xbp-98h] BYREF
+  __int64 v116; // [xsp+90h] [xbp-90h]
+  __int16 *v117; // [xsp+98h] [xbp-88h] BYREF
+  __int16 *v118; // [xsp+A0h] [xbp-80h]
+  __int64 v119; // [xsp+A8h] [xbp-78h]
+  __int128 v120; // [xsp+B0h] [xbp-70h]
+  int v121; // [xsp+C0h] [xbp-60h]
+  int v122; // [xsp+C4h] [xbp-5Ch] BYREF
+
+  v2 = sub_1010C31DC();
+  v113 = 0;
+  *(_OWORD *)v111 = 0u;
+  v112 = 0u;
+  *(_OWORD *)__p = 0u;
+  v110 = 0u;
+  v107 = nullptr;
+  v108 = 0;
+  if ( (unsigned int)HYP_Config_QueryStringSetting(v2, (__int64)L"Ias.TocUrl=", &v107) != 0 )
+  {
+    v3 = (_DWORD)v108 != 0 ? v108 - 1 : 0;
+    if ( v3 >= 7 )
+    {
+      v4 = (char *)v107;
+      if ( (unsigned int)sub_100FB22D0(L"http://", v107, 7) == 0 && (unsigned int)v3 >= 0xB )
+      {
+        v5 = &v4[2 * v3];
+        if ( (unsigned int)sub_100FB22D0(L".iochunktoc", v5 - 22, 11) == 0 )
+        {
+          v6 = sub_101176F7C(&v5[-2 * (v3 - 7)], (unsigned int)(v3 - 7), 47, 0);
+          if ( v6 != -1 )
+          {
+            v7 = v6 + 7;
+            if ( v6 + 7 >= v3 )
+              v7 = v3;
+            sub_100F846EC(v4, v7 & (unsigned int)~(v7 >> 31));
+            v8 = v117;
+            v9 = v118;
+            v10 = SLODWORD(v111[1]);
+            if ( ++LODWORD(v111[1]) > HIDWORD(v111[1]) )
+              sub_100F73CCC(v111, v10);
+            v11 = (__int16 **)((char *)v111[0] + 16 * v10);
+            *v11 = v8;
+            v11[1] = v9;
+            v12 = *((_DWORD *)v111[0] + 2);
+            if ( v12 <= 1 )
+              v12 = 1;
+            v13 = v3 - v12;
+            if ( v13 >= v3 )
+              v13 = v3;
+            sub_100F84908(&v112, &v5[-2 * (v13 & ~(v13 >> 31))]);
+            v113 = 1;
+          }
+        }
+      }
+    }
+  }
+  v117 = nullptr;
+  v118 = nullptr;
+  if ( (unsigned int)HYP_Config_QueryStringSetting(v2, (__int64)L"Ias.EncryptionKey=", (void **)&v117) != 0 )
+    HYP_IAS_ParseAndDispatchGuidKey((__int64)&v117);
+  if ( v117 != nullptr )
+    operator delete(v117);
+  if ( (SLODWORD(__p[1]) > 1 || SLODWORD(v111[1]) >= 1) && (unsigned int)(DWORD2(v112) - 2) < 0x7FFFFFFF )
+  {
+LABEL_45:
+    v114[0] = nullptr;
+    v117 = (__int16 *)"i";
+    LODWORD(v118) = 3;
+    v119 = 0x20000000;
+    v120 = xmmword_10A7A1C00;
+    v121 = 60;
+    v122 = 5717022;
+    v115 = nullptr;
+    v116 = 0;
+    if ( (unsigned int)sub_1010DA7D8(qword_10D4D8480, L"Ias", L"FileCache.WritePeriodSeconds", &v115, &qword_10D4D8488) != 0 )
+    {
+      if ( (_DWORD)v116 != 0 )
+        v18 = (unsigned int)(v116 - 1);
+      else
+        v18 = 0;
+      v19 = sub_1023C8948(v115, v18);
+      v20 = v19;
+      v21 = v19 >= 0;
+      v22 = v115;
+      if ( v115 == nullptr )
+      {
+LABEL_58:
+        if ( v21 )
+          v121 = v20;
+        v115 = nullptr;
+        v116 = 0;
+        if ( (unsigned int)sub_1010DA7D8(qword_10D4D8480, L"Ias", "F", &v115, &qword_10D4D8488) != 0 )
+        {
+          if ( (_DWORD)v116 != 0 )
+            v23 = (unsigned int)(v116 - 1);
+          else
+            v23 = 0;
+          v24 = sub_1023C8948(v115, v23);
+          v25 = v24;
+          v26 = v24 >= 0;
+          v27 = v115;
+          if ( v115 == nullptr )
+          {
+LABEL_68:
+            if ( v26 )
+              HIDWORD(v120) = v25;
+            v115 = nullptr;
+            v116 = 0;
+            if ( (unsigned int)sub_1010DA7D8(qword_10D4D8480, L"Ias", "F", &v115, &qword_10D4D8488) != 0 )
+            {
+              if ( (_DWORD)v116 != 0 )
+                v28 = (unsigned int)(v116 - 1);
+              else
+                v28 = 0;
+              v29 = sub_1023C8948(v115, v28);
+              v30 = v29;
+              v31 = v29 >= 0;
+              v32 = v115;
+              if ( v115 == nullptr )
+              {
+LABEL_78:
+                if ( v31 )
+                  DWORD2(v120) = v30;
+                v115 = nullptr;
+                v116 = 0;
+                if ( (unsigned int)sub_1010DA7D8(qword_10D4D8480, L"Ias", "F", &v115, &qword_10D4D8488) != 0 )
+                {
+                  if ( (_DWORD)v116 != 0 )
+                    v33 = (unsigned int)(v116 - 1);
+                  else
+                    v33 = 0;
+                  v34 = sub_1023C8948(v115, v33);
+                  v35 = v115;
+                  if ( v115 == nullptr )
+                  {
+LABEL_88:
+                    if ( v34 < 0 )
+                    {
+                      v36 = false;
+                    }
+                    else
+                    {
+                      v119 = v34;
+                      v36 = v34 == 0;
+                    }
+                    v115 = nullptr;
+                    v116 = 0;
+                    if ( (unsigned int)sub_1010DA7D8(qword_10D4D8480, L"Ias", "F", &v115, &qword_10D4D8488) != 0 )
+                    {
+                      if ( (_DWORD)v116 != 0 )
+                        v37 = (unsigned int)(v116 - 1);
+                      else
+                        v37 = 0;
+                      v38 = sub_1023C8948(v115, v37);
+                      v39 = v38;
+                      v40 = v38 >= 0;
+                      v41 = v115;
+                      if ( v115 == nullptr )
+                      {
+LABEL_99:
+                        if ( v40 )
+                          LODWORD(v120) = v39;
+                        v115 = nullptr;
+                        v116 = 0;
+                        if ( (unsigned int)sub_1010DA7D8(qword_10D4D8480, L"Ias", "F", &v115, &qword_10D4D8488) != 0 )
+                        {
+                          if ( (_DWORD)v116 != 0 )
+                            v42 = (unsigned int)(v116 - 1);
+                          else
+                            v42 = 0;
+                          v43 = sub_1023C8948(v115, v42);
+                          v44 = v43;
+                          v45 = v43 >= 0;
+                          v46 = v115;
+                          if ( v115 == nullptr )
+                          {
+LABEL_109:
+                            if ( v45 )
+                              DWORD1(v120) = v44;
+                            v115 = nullptr;
+                            v116 = 0;
+                            if ( (unsigned int)sub_1010DA7D8(
+                                                 qword_10D4D8480,
+                                                 L"Ias",
+                                                 L"FileCache.DemandThreshold",
+                                                 &v115,
+                                                 &qword_10D4D8488) != 0 )
+                            {
+                              if ( (_DWORD)v116 != 0 )
+                                v47 = (unsigned int)(v116 - 1);
+                              else
+                                v47 = 0;
+                              v48 = sub_1023C8948(v115, v47);
+                              v49 = v48;
+                              v50 = v48 >= 0;
+                              v51 = v115;
+                              if ( v115 == nullptr )
+                              {
+LABEL_119:
+                                if ( v50 )
+                                  LOBYTE(v122) = v49;
+                                v115 = nullptr;
+                                v116 = 0;
+                                if ( (unsigned int)sub_1010DA7D8(
+                                                     qword_10D4D8480,
+                                                     L"Ias",
+                                                     L"FileCache.DemandBoost",
+                                                     &v115,
+                                                     &qword_10D4D8488) != 0 )
+                                {
+                                  if ( (_DWORD)v116 != 0 )
+                                    v52 = (unsigned int)(v116 - 1);
+                                  else
+                                    v52 = 0;
+                                  v53 = sub_1023C8948(v115, v52);
+                                  v54 = v53;
+                                  v55 = v53 >= 0;
+                                  v56 = v115;
+                                  if ( v115 == nullptr )
+                                  {
+LABEL_129:
+                                    if ( v55 )
+                                      BYTE1(v122) = v54;
+                                    v115 = nullptr;
+                                    v116 = 0;
+                                    if ( (unsigned int)sub_1010DA7D8(
+                                                         qword_10D4D8480,
+                                                         L"Ias",
+                                                         L"FileCache.DemandSuperBoost",
+                                                         &v115,
+                                                         &qword_10D4D8488) != 0 )
+                                    {
+                                      if ( (_DWORD)v116 != 0 )
+                                        v57 = (unsigned int)(v116 - 1);
+                                      else
+                                        v57 = 0;
+                                      v58 = sub_1023C8948(v115, v57);
+                                      v59 = v58;
+                                      v60 = v58 >= 0;
+                                      v61 = v115;
+                                      if ( v115 == nullptr )
+                                      {
+LABEL_139:
+                                        v62 = (char *)&v122 + 3;
+                                        if ( v60 )
+                                          BYTE2(v122) = v59;
+                                        if ( *(_BYTE *)(a1 + 27) != 0 )
+                                          v62 = (_BYTE *)(a1 + 26);
+                                        HIBYTE(v122) = *v62;
+                                        if ( v36 || (unsigned int)sub_10113296C() == 0 )
+                                          goto LABEL_151;
+                                        sub_101132974(&v115);
+                                        if ( (_DWORD)v116 != 0 )
+                                          v63 = (__int16 *)v115;
+                                        else
+                                          v63 = &word_10A89FC26;
+                                        sub_1023BAB6C(&v106, v63, &v117);
+                                        v64 = v106;
+                                        v114[0] = v106;
+                                        if ( v115 != nullptr )
+                                          operator delete(v115);
+                                        if ( v64 == nullptr )
+                                        {
+LABEL_151:
+                                          if ( (unsigned __int8)byte_10D54E200 >= 5u )
+                                            sub_10106FB24(&byte_10D54E200, off_10B7040C8);
+                                        }
+                                        v65 = operator new(0x2D8u);
+                                        v66 = sub_1023C1D98(v65, v114);
+                                        if ( v66 != 0 )
+                                          v67 = v66 + 8;
+                                        else
+                                          v67 = 0;
+                                        v68 = (unsigned int *)operator new(0x18u);
+                                        *((_QWORD *)v68 + 1) = 0x100000001LL;
+                                        v69 = v68 + 2;
+                                        *(_QWORD *)v68 = off_10B704F10;
+                                        *((_QWORD *)v68 + 2) = v67;
+                                        *(_QWORD *)(a1 + 8) = v67;
+                                        v70 = *(unsigned int **)(a1 + 16);
+                                        if ( v68 == v70 )
+                                        {
+                                          if ( v68 == nullptr )
+                                            goto LABEL_173;
+                                          v77 = v68 + 3;
+                                          do
+                                          {
+                                            v78 = __ldaxr(v69);
+                                            v79 = v78 - 1;
+                                          }
+                                          while ( __stlxr(v79, v69) != 0 );
+                                          if ( v79 != 0 )
+                                            goto LABEL_173;
+                                          v70 = v68;
+                                          (**(void (__fastcall ***)(unsigned int *))v68)(v68);
+                                          do
+                                          {
+                                            v80 = __ldaxr(v77);
+                                            v76 = --v80 == 0;
+                                          }
+                                          while ( __stlxr(v80, v77) != 0 );
+                                        }
+                                        else
+                                        {
+                                          *(_QWORD *)(a1 + 16) = v68;
+                                          if ( v70 == nullptr )
+                                            goto LABEL_173;
+                                          v71 = v70 + 2;
+                                          do
+                                          {
+                                            v72 = __ldaxr(v71);
+                                            v73 = v72 - 1;
+                                          }
+                                          while ( __stlxr(v73, v71) != 0 );
+                                          if ( v73 != 0 )
+                                            goto LABEL_173;
+                                          v74 = v70 + 3;
+                                          (**(void (__fastcall ***)(unsigned int *))v70)(v70);
+                                          do
+                                          {
+                                            v75 = __ldaxr(v74);
+                                            v76 = --v75 == 0;
+                                          }
+                                          while ( __stlxr(v75, v74) != 0 );
+                                        }
+                                        if ( v76 )
+                                          (*(void (__fastcall **)(unsigned int *))(*(_QWORD *)v70 + 16LL))(v70);
+LABEL_173:
+                                        v81 = (*(__int64 (__fastcall **)(_QWORD, void **))(**(_QWORD **)(a1 + 8) + 104LL))(
+                                                *(_QWORD *)(a1 + 8),
+                                                __p);
+                                        if ( *(_BYTE *)(a1 + 25) == 1 )
+                                        {
+                                          v81 = (*(__int64 (__fastcall **)(_QWORD, _QWORD))(**(_QWORD **)(a1 + 8) + 120LL))(
+                                                  *(_QWORD *)(a1 + 8),
+                                                  *(unsigned __int8 *)(a1 + 24));
+                                          if ( *(_BYTE *)(a1 + 29) != 1 )
+                                            goto LABEL_175;
+                                        }
+                                        else if ( *(_BYTE *)(a1 + 29) != 1 )
+                                        {
+LABEL_175:
+                                          v82 = sub_101071248(v81);
+                                          v83 = *(_QWORD *)(a1 + 8);
+                                          v84 = *(unsigned int **)(a1 + 16);
+                                          if ( v84 != nullptr )
+                                          {
+LABEL_176:
+                                            v85 = v84 + 2;
+                                            do
+                                              v86 = __ldxr(v85);
+                                            while ( __stxr(v86 + 1, v85) != 0 );
+                                            v105 = v84;
+                                            do
+                                              v87 = __ldxr(v85);
+                                            while ( __stxr(v87 + 1, v85) != 0 );
+                                            v104 = v83;
+                                            sub_101070704(v82, &v104, 4294967286LL);
+                                            v88 = v105;
+                                            if ( v105 == nullptr )
+                                              goto LABEL_192;
+                                            goto LABEL_185;
+                                          }
+LABEL_184:
+                                          v104 = v83;
+                                          v105 = nullptr;
+                                          sub_101070704(v82, &v104, 4294967286LL);
+                                          v88 = v105;
+                                          if ( v105 == nullptr )
+                                          {
+LABEL_192:
+                                            if ( v84 != nullptr )
+                                            {
+                                              v96 = v84 + 2;
+                                              do
+                                              {
+                                                v97 = __ldaxr(v96);
+                                                v98 = v97 - 1;
+                                              }
+                                              while ( __stlxr(v98, v96) != 0 );
+                                              if ( v98 == 0 )
+                                              {
+                                                v99 = v84 + 3;
+                                                (**(void (__fastcall ***)(unsigned int *))v84)(v84);
+                                                do
+                                                {
+                                                  v100 = __ldaxr(v99);
+                                                  v101 = v100 - 1;
+                                                }
+                                                while ( __stlxr(v101, v99) != 0 );
+                                                if ( v101 == 0 )
+                                                  (*(void (__fastcall **)(unsigned int *))(*(_QWORD *)v84 + 16LL))(v84);
+                                              }
+                                            }
+                                            if ( v114[0] != nullptr )
+                                              (*(void (__fastcall **)(void *))(*(_QWORD *)v114[0] + 8LL))(v114[0]);
+                                            goto LABEL_202;
+                                          }
+LABEL_185:
+                                          v90 = v88 + 2;
+                                          do
+                                          {
+                                            v91 = __ldaxr(v90);
+                                            v92 = v91 - 1;
+                                          }
+                                          while ( __stlxr(v92, v90) != 0 );
+                                          if ( v92 == 0 )
+                                          {
+                                            v93 = v88 + 3;
+                                            (**(void (__fastcall ***)(unsigned int *))v88)(v88);
+                                            do
+                                            {
+                                              v94 = __ldaxr(v93);
+                                              v95 = v94 - 1;
+                                            }
+                                            while ( __stlxr(v95, v93) != 0 );
+                                            if ( v95 == 0 )
+                                              (*(void (__fastcall **)(unsigned int *))(*(_QWORD *)v88 + 16LL))(v88);
+                                          }
+                                          goto LABEL_192;
+                                        }
+                                        v89 = (*(__int64 (__fastcall **)(_QWORD, _QWORD))(**(_QWORD **)(a1 + 8) + 112LL))(
+                                                *(_QWORD *)(a1 + 8),
+                                                *(unsigned __int8 *)(a1 + 28));
+                                        v82 = sub_101071248(v89);
+                                        v83 = *(_QWORD *)(a1 + 8);
+                                        v84 = *(unsigned int **)(a1 + 16);
+                                        if ( v84 != nullptr )
+                                          goto LABEL_176;
+                                        goto LABEL_184;
+                                      }
+                                    }
+                                    else
+                                    {
+                                      v60 = false;
+                                      v59 = -1;
+                                      v61 = v115;
+                                      if ( v115 == nullptr )
+                                        goto LABEL_139;
+                                    }
+                                    operator delete
+/* PSEUDOCODE_TRUNCATED */
+
+========================================================================================================
+FUNCTION TARGET: IoStoreOnDemand suspend/config gate
+REQUESTED_EA=0x1023BAC8C
+FUNCTION=0x1023BAC8C-0x1023BACC4 | HYP_IoStoreOnDemand_CheckSuspendAndProcessConfig | SEG=__text RANGE=0x100004000-0x109FD9FF0
+CALLERS=0
+DISASSEMBLY
+  0x1023BAC8C  ADRP            X8, #byte_10D54E220@PAGE
+  0x1023BAC90  LDRB            W8, [X8,#byte_10D54E220@PAGEOFF]
+  0x1023BAC94  TBZ             W8, #0, loc_1023BACAC
+  0x1023BAC98  ADRP            X8, #byte_10D54E200@PAGE
+  0x1023BAC9C  LDRB            W8, [X8,#byte_10D54E200@PAGEOFF]
+  0x1023BACA0  CMP             W8, #4
+  0x1023BACA4  B.CS            loc_1023BACB0
+  0x1023BACA8  RET
+  0x1023BACAC  B               HYP_IoStoreOnDemand_ProcessConfig
+  0x1023BACB0  ADRL            X0, byte_10D54E200
+  0x1023BACB8  ADRL            X1, off_10B7040E8; "The IoStoreOnDemand module has been rem"...
+  0x1023BACC0  B               sub_10106FB24
+DIRECT_BRANCH_CALL_TARGETS=2
+  TARGET 0x10106FB24 | FUNC 0x10106FB24-0x10106FDF0 sub_10106FB24
+  TARGET 0x1023B9E18 | FUNC 0x1023B9E18-0x1023BA954 HYP_IoStoreOnDemand_ProcessConfig
+PSEUDOCODE
+void __fastcall HYP_IoStoreOnDemand_CheckSuspendAndProcessConfig(__int64 a1)
+{
+  if ( (byte_10D54E220 & 1) != 0 )
+  {
+    if ( (unsigned __int8)byte_10D54E200 >= 4u )
+      sub_10106FB24(&byte_10D54E200, &off_10B7040E8);
+  }
+  else
+  {
+    HYP_IoStoreOnDemand_ProcessConfig(a1);
+  }
+}
+
+
+========================================================================================================
+FUNCTION TARGET: Ias.EncryptionKey GUID:key parser and dispatcher
+REQUESTED_EA=0x1023BA954
+FUNCTION=0x1023BA954-0x1023BAB6C | HYP_IAS_ParseAndDispatchGuidKey | SEG=__text RANGE=0x100004000-0x109FD9FF0
+CALLERS=2
+  FROM 0x1023B8E4C | FUNC 0x1023B8BEC HYP_IoStoreOnDemand_ParseConfigEntry | BL              HYP_IAS_ParseAndDispatchGuidKey
+  FROM 0x1023B9FAC | FUNC 0x1023B9E18 HYP_IoStoreOnDemand_ProcessConfig | BL              HYP_IAS_ParseAndDispatchGuidKey
+DISASSEMBLY
+  0x1023BA954  SUB             SP, SP, #0x90
+  0x1023BA958  STP             X22, X21, [SP,#0x80+var_20]
+  0x1023BA95C  STP             X20, X19, [SP,#0x80+var_10]
+  0x1023BA960  STP             X29, X30, [SP,#0x80+var_s0]
+  0x1023BA964  ADD             X29, SP, #0x80
+  0x1023BA968  ADRP            X8, #___stack_chk_guard_ptr@PAGE
+  0x1023BA96C  LDR             X8, [X8,#___stack_chk_guard_ptr@PAGEOFF]; /usr/lib/libSystem.B.dylib
+  0x1023BA970  LDR             X8, [X8]; /usr/lib/libSystem.B.dylib
+  0x1023BA974  STUR            X8, [X29,#var_28]
+  0x1023BA978  STP             XZR, XZR, [SP,#0x80+var_80]
+  0x1023BA97C  MOVI            V0.16B, #0
+  0x1023BA980  STP             Q0, Q0, [SP,#0x80+var_50]
+  0x1023BA984  STP             XZR, XZR, [SP,#0x80+var_60]
+  0x1023BA988  ADRL            X2, asc_10A8C4C3E; ":"
+  0x1023BA990  ADD             X1, SP, #0x80+var_60
+  0x1023BA994  MOV             W3, #1
+  0x1023BA998  BL              sub_100F8925C
+  0x1023BA99C  LDR             W21, [SP,#0x80+var_58]
+  0x1023BA9A0  CMP             W21, #2
+  0x1023BA9A4  B.NE            loc_1023BAA0C
+  0x1023BA9A8  STP             XZR, XZR, [SP,#0x80+__p]
+  0x1023BA9AC  LDR             X0, [SP,#0x80+var_60]
+  0x1023BA9B0  MOV             X1, SP
+  0x1023BA9B4  BL              sub_101115040
+  0x1023BA9B8  CBZ             W0, loc_1023BAA1C
+  0x1023BA9BC  LDR             X8, [SP,#0x80+var_60]
+  0x1023BA9C0  ADD             X0, X8, #0x10
+  0x1023BA9C4  ADD             X1, SP, #0x80+__p
+  0x1023BA9C8  MOV             W2, #0
+  0x1023BA9CC  BL              sub_1010CB598
+  0x1023BA9D0  TBZ             W0, #0, loc_1023BAA24
+  0x1023BA9D4  LDR             Q0, [SP,#0x80+var_80]
+  0x1023BA9D8  UMAXV           S0, V0.4S
+  0x1023BA9DC  FMOV            W8, S0
+  0x1023BA9E0  LDR             X0, [SP,#0x80+__p]
+  0x1023BA9E4  CBZ             W8, loc_1023BAA28
+  0x1023BA9E8  LDR             W8, [SP,#0x80+var_68]
+  0x1023BA9EC  CMP             W8, #0x20 ; ' '
+  0x1023BA9F0  B.NE            loc_1023BAA28
+  0x1023BA9F4  LDP             Q0, Q1, [X0]
+  0x1023BA9F8  STP             Q0, Q1, [SP,#0x80+var_50]
+  0x1023BA9FC  MOV             W19, #1
+  0x1023BAA00  MOV             W20, #1
+  0x1023BAA04  CBNZ            X0, loc_1023BAA34
+  0x1023BAA08  B               loc_1023BAA3C
+  0x1023BAA0C  MOV             W20, #0
+  0x1023BAA10  LDR             X19, [SP,#0x80+var_60]
+  0x1023BAA14  CBNZ            W21, loc_1023BAA58
+  0x1023BAA18  B               loc_1023BAA6C
+  0x1023BAA1C  MOV             W20, #0
+  0x1023BAA20  B               loc_1023BAA3C
+  0x1023BAA24  LDR             X0, [SP,#0x80+__p]; __p
+  0x1023BAA28  MOV             W19, #0
+  0x1023BAA2C  MOV             W20, #0
+  0x1023BAA30  CBZ             X0, loc_1023BAA3C
+  0x1023BAA34  BL              __ZdlPv_0; operator delete(void *)
+  0x1023BAA38  MOV             X20, X19
+  0x1023BAA3C  LDR             W21, [SP,#0x80+var_58]
+  0x1023BAA40  LDR             X19, [SP,#0x80+var_60]
+  0x1023BAA44  CBNZ            W21, loc_1023BAA58
+  0x1023BAA48  B               loc_1023BAA6C
+  0x1023BAA4C  ADD             X19, X19, #0x10
+  0x1023BAA50  SUBS            W21, W21, #1
+  0x1023BAA54  B.EQ            loc_1023BAA68
+  0x1023BAA58  LDR             X0, [X19]; __p
+  0x1023BAA5C  CBZ             X0, loc_1023BAA4C
+  0x1023BAA60  BL              __ZdlPv_0; operator delete(void *)
+  0x1023BAA64  B               loc_1023BAA4C
+  0x1023BAA68  LDR             X19, [SP,#0x80+var_60]
+  0x1023BAA6C  CBZ             X19, loc_1023BAA78
+  0x1023BAA70  MOV             X0, X19; __p
+  0x1023BAA74  BL              __ZdlPv_0; operator delete(void *)
+  0x1023BAA78  CBZ             W20, loc_1023BAB2C
+  0x1023BAA7C  BL              HYP_IAS_GuidKeyRegistry_GetSingleton
+  0x1023BAA80  MOV             X1, SP
+  0x1023BAA84  ADD             X2, SP, #0x80+var_50
+  0x1023BAA88  BL              HYP_IAS_GuidKeyRegistry_StoreAndNotify
+  0x1023BAA8C  BL              HYP_IAS_KeySubscriberList_GetSingleton
+  0x1023BAA90  MOV             X19, X0
+  0x1023BAA94  LDR             W8, [X0,#0x14]
+  0x1023BAA98  ADD             W9, W8, #1
+  0x1023BAA9C  STR             W9, [X0,#0x14]
+  0x1023BAAA0  LDR             W20, [X0,#8]
+  0x1023BAAA4  CMP             W20, #1
+  0x1023BAAA8  B.LT            loc_1023BAB28
+  0x1023BAAAC  MOV             W21, #0
+  0x1023BAAB0  B               loc_1023BAAC0
+  0x1023BAAB4  MOV             W21, #1
+  0x1023BAAB8  SUBS            X20, X20, #1
+  0x1023BAABC  B.LS            loc_1023BAB58
+  0x1023BAAC0  LSL             X22, X20, #4
+  0x1023BAAC4  LDR             X8, [X19]
+  0x1023BAAC8  ADD             X8, X8, X22
+  0x1023BAACC  LDUR            W9, [X8,#-8]
+  0x1023BAAD0  CBZ             W9, loc_1023BAAB4
+  0x1023BAAD4  LDUR            X0, [X8,#-0x10]
+  0x1023BAAD8  CBZ             X0, loc_1023BAAB4
+  0x1023BAADC  LDR             X8, [X0]
+  0x1023BAAE0  LDR             X8, [X8,#0x68]
+  0x1023BAAE4  MOV             X1, SP
+  0x1023BAAE8  ADD             X2, SP, #0x80+var_50
+  0x1023BAAEC  BLR             X8
+  0x1023BAAF0  CBZ             W0, loc_1023BAAB4
+  0x1023BAAF4  SUB             X20, X20, #1
+  0x1023BAAF8  ADD             X8, X20, #1
+  0x1023BAAFC  SUB             X22, X22, #0x10
+  0x1023BAB00  CMP             X8, #1
+  0x1023BAB04  B.HI            loc_1023BAAC4
+  0x1023BAB08  LDR             W8, [X19,#0x14]
+  0x1023BAB0C  SUB             W8, W8, #1
+  0x1023BAB10  STR             W8, [X19,#0x14]
+  0x1023BAB14  TBZ             W21, #0, loc_1023BAB2C
+  0x1023BAB18  MOV             X0, X19
+  0x1023BAB1C  MOV             W1, #0
+  0x1023BAB20  BL              sub_100F9F588
+  0x1023BAB24  B               loc_1023BAB2C
+  0x1023BAB28  STR             W8, [X19,#0x14]
+  0x1023BAB2C  LDUR            X8, [X29,#var_28]
+  0x1023BAB30  ADRP            X9, #___stack_chk_guard_ptr@PAGE
+  0x1023BAB34  LDR             X9, [X9,#___stack_chk_guard_ptr@PAGEOFF]; /usr/lib/libSystem.B.dylib
+  0x1023BAB38  LDR             X9, [X9]; /usr/lib/libSystem.B.dylib
+  0x1023BAB3C  CMP             X9, X8
+  0x1023BAB40  B.NE            loc_1023BAB68
+  0x1023BAB44  LDP             X29, X30, [SP,#0x80+var_s0]
+  0x1023BAB48  LDP             X20, X19, [SP,#0x80+var_10]
+  0x1023BAB4C  LDP             X22, X21, [SP,#0x80+var_20]
+  0x1023BAB50  ADD             SP, SP, #0x90
+  0x1023BAB54  RET
+  0x1023BAB58  LDR             W8, [X19,#0x14]
+  0x1023BAB5C  SUB             W8, W8, #1
+  0x1023BAB60  STR             W8, [X19,#0x14]
+  0x1023BAB64  B               loc_1023BAB18
+  0x1023BAB68  BL              ___stack_chk_fail
+DIRECT_BRANCH_CALL_TARGETS=10
+  TARGET 0x100F8925C | FUNC 0x100F8925C-0x100F8937C sub_100F8925C
+  TARGET 0x100F9F588 | FUNC 0x100F9F588-0x100F9F718 sub_100F9F588
+  TARGET 0x100FEB898 | FUNC 0x100FEB898-0x100FEB950 __ZdlPv_0
+  TARGET 0x1010CB598 | FUNC 0x1010CB598-0x1010CB6A4 sub_1010CB598
+  TARGET 0x1010EAE64 | FUNC 0x1010EAE64-0x1010EAE9C HYP_IAS_KeySubscriberList_GetSingleton
+  TARGET 0x10110B55C | FUNC 0x10110B55C-0x10110B79C HYP_IAS_GuidKeyRegistry_StoreAndNotify
+  TARGET 0x10110BC9C | FUNC 0x10110BC9C-0x10110BCD4 HYP_IAS_GuidKeyRegistry_GetSingleton
+  TARGET 0x101115040 | FUNC 0x101115040-0x1011151DC sub_101115040
+  TARGET 0x1023BAB18 | FUNC 0x1023BA954-0x1023BAB6C HYP_IAS_ParseAndDispatchGuidKey
+  TARGET 0x109FDD074 | FUNC 0x109FDD074-0x109FDD080 ___stack_chk_fail
+PSEUDOCODE
+void __fastcall HYP_IAS_ParseAndDispatchGuidKey(__int64 a1)
+{
+  void *v1; // x0
+  int v2; // w21
+  __int128 v3; // q1
+  int v4; // w19
+  int v5; // w20
+  void **v6; // x19
+  __int64 v7; // x0
+  __int64 v8; // x0
+  __int64 v9; // x0
+  __int64 v10; // x19
+  int v11; // w8
+  unsigned __int64 v12; // x20
+  char v13; // w21
+  __int64 v15; // x22
+  __int64 v16; // x8
+  __int64 v17; // x0
+  uint32x4_t v18; // [xsp+0h] [xbp-80h] BYREF
+  void *__p; // [xsp+10h] [xbp-70h] BYREF
+  __int64 v20; // [xsp+18h] [xbp-68h]
+  void *v21; // [xsp+20h] [xbp-60h] BYREF
+  __int64 v22; // [xsp+28h] [xbp-58h]
+  _QWORD v23[4]; // [xsp+30h] [xbp-50h] BYREF
+
+  v18 = 0u;
+  memset(v23, 0, sizeof(v23));
+  v21 = nullptr;
+  v22 = 0;
+  v1 = (void *)sub_100F8925C(a1, &v21, ":", 1);
+  v2 = v22;
+  if ( (_DWORD)v22 == 2 )
+  {
+    __p = nullptr;
+    v20 = 0;
+    v1 = (void *)sub_101115040(v21, &v18);
+    if ( (_DWORD)v1 == 0 )
+    {
+      v5 = 0;
+      goto LABEL_14;
+    }
+    if ( (sub_1010CB598((char *)v21 + 16, &__p, 0) & 1) != 0 )
+    {
+      v1 = __p;
+      if ( vmaxvq_u32(v18) != 0 && (_DWORD)v20 == 32 )
+      {
+        v3 = *((_OWORD *)__p + 1);
+        *(_OWORD *)v23 = *(_OWORD *)__p;
+        *(_OWORD *)&v23[2] = v3;
+        v4 = 1;
+        v5 = 1;
+        if ( __p == nullptr )
+        {
+LABEL_14:
+          v2 = v22;
+          v6 = (void **)v21;
+          if ( (_DWORD)v22 == 0 )
+            goto LABEL_20;
+          goto LABEL_17;
+        }
+LABEL_13:
+        operator delete(v1);
+        v5 = v4;
+        goto LABEL_14;
+      }
+    }
+    else
+    {
+      v1 = __p;
+    }
+    v4 = 0;
+    v5 = 0;
+    if ( v1 == nullptr )
+      goto LABEL_14;
+    goto LABEL_13;
+  }
+  v5 = 0;
+  v6 = (void **)v21;
+  if ( (_DWORD)v22 != 0 )
+  {
+    do
+    {
+LABEL_17:
+      v1 = *v6;
+      if ( *v6 != nullptr )
+        operator delete(v1);
+      v6 += 2;
+      --v2;
+    }
+    while ( v2 != 0 );
+    v6 = (void **)v21;
+  }
+LABEL_20:
+  if ( v6 != nullptr )
+    operator delete(v6);
+  if ( v5 != 0 )
+  {
+    v7 = HYP_IAS_GuidKeyRegistry_GetSingleton(v1);
+    v8 = HYP_IAS_GuidKeyRegistry_StoreAndNotify(v7, &v18, v23);
+    v9 = HYP_IAS_KeySubscriberList_GetSingleton(v8);
+    v10 = v9;
+    v11 = *(_DWORD *)(v9 + 20);
+    *(_DWORD *)(v9 + 20) = v11 + 1;
+    v12 = *(unsigned int *)(v9 + 8);
+    if ( (int)v12 < 1 )
+    {
+      *(_DWORD *)(v9 + 20) = v11;
+    }
+    else
+    {
+      v13 = 0;
+LABEL_27:
+      v15 = 16 * v12;
+      do
+      {
+        v16 = *(_QWORD *)v10 + v15;
+        if ( *(_DWORD *)(v16 - 8) == 0
+          || (v17 = *(_QWORD *)(v16 - 16)) == 0
+          || (*(unsigned int (__fastcall **)(__int64, uint32x4_t *, _QWORD *))(*(_QWORD *)v17 + 104LL))(v17, &v18, v23) == 0 )
+        {
+          v13 = 1;
+          if ( v12-- > 1 )
+            goto LABEL_27;
+          --*(_DWORD *)(v10 + 20);
+          goto LABEL_33;
+        }
+        --v12;
+        v15 -= 16;
+      }
+      while ( v12 + 1 > 1 );
+      --*(_DWORD *)(v10 + 20);
+      if ( (v13 & 1) == 0 )
+        return;
+LABEL_33:
+      sub_100F9F588(v10, 0);
+    }
+  }
+}
+
+
+========================================================================================================
+FUNCTION TARGET: Cloud entry parser / IoStoreOnDemand.ini loader
+REQUESTED_EA=0x1023B8BEC
+FUNCTION=0x1023B8BEC-0x1023B8EBC | HYP_IoStoreOnDemand_ParseConfigEntry | SEG=__text RANGE=0x100004000-0x109FD9FF0
+CALLERS=1
+  FROM 0x1023BA0B4 | FUNC 0x1023B9E18 HYP_IoStoreOnDemand_ProcessConfig | BL              HYP_IoStoreOnDemand_ParseConfigEntry
+DISASSEMBLY
+  0x1023B8BEC  SUB             SP, SP, #0x190
+  0x1023B8BF0  STP             X28, X27, [SP,#0x180+var_30]
+  0x1023B8BF4  STP             X22, X21, [SP,#0x180+var_20]
+  0x1023B8BF8  STP             X20, X19, [SP,#0x180+var_10]
+  0x1023B8BFC  STP             X29, X30, [SP,#0x180+var_s0]
+  0x1023B8C00  ADD             X29, SP, #0x180
+  0x1023B8C04  LDR             W8, [X0,#8]
+  0x1023B8C08  CMP             W8, #2
+  0x1023B8C0C  B.GE            loc_1023B8C18
+  0x1023B8C10  MOV             W19, #0
+  0x1023B8C14  B               loc_1023B8EA0
+  0x1023B8C18  MOV             X19, X2
+  0x1023B8C1C  MOV             X20, X1
+  0x1023B8C20  MOV             X21, X0
+  0x1023B8C24  ADD             X0, SP, #0x180+var_170
+  0x1023B8C28  BL              sub_1010CE904
+  0x1023B8C2C  LDR             X1, [X21]
+  0x1023B8C30  LDR             W8, [X21,#8]
+  0x1023B8C34  SUBS            W8, W8, #1
+  0x1023B8C38  CSEL            W2, WZR, W8, CC
+  0x1023B8C3C  ADD             X0, SP, #0x180+var_170
+  0x1023B8C40  MOV             X3, X20
+  0x1023B8C44  BL              sub_1010D1B5C
+  0x1023B8C48  ADRL            X1, aE_1111; "E"
+  0x1023B8C50  ADRL            X2, aDistributionur; "DistributionUrl"
+  0x1023B8C58  ADD             X0, SP, #0x180+var_170
+  0x1023B8C5C  MOV             X3, X19
+  0x1023B8C60  BL              sub_1010D65E8
+  0x1023B8C64  LDR             W8, [X19,#8]
+  0x1023B8C68  CMP             W8, #2
+  0x1023B8C6C  B.LT            loc_1023B8CB0
+  0x1023B8C70  ADRL            X1, aE_1111; "E"
+  0x1023B8C78  ADRL            X2, aFallbackurl; "FallbackUrl"
+  0x1023B8C80  ADD             X0, SP, #0x180+var_170
+  0x1023B8C84  ADD             X3, X19, #0x10
+  0x1023B8C88  BL              sub_1010D65E8
+  0x1023B8C8C  ADRP            X8, #qword_10D2594C8@PAGE
+  0x1023B8C90  LDR             W8, [X8,#qword_10D2594C8@PAGEOFF]
+  0x1023B8C94  CMP             W8, #2
+  0x1023B8C98  B.LT            loc_1023B8CB0
+  0x1023B8C9C  ADRP            X9, #qword_10D2594C0@PAGE
+  0x1023B8CA0  LDR             X1, [X9,#qword_10D2594C0@PAGEOFF]
+  0x1023B8CA4  SUB             W2, W8, #1
+  0x1023B8CA8  ADD             X0, X19, #0x10
+  0x1023B8CAC  BL              sub_100F84908
+  0x1023B8CB0  ADRL            X20, aE_1111; "E"
+  0x1023B8CB8  ADRL            X2, aServiceurl; "ServiceUrl"
+  0x1023B8CC0  ADD             X0, SP, #0x180+var_170
+  0x1023B8CC4  ADD             X3, X19, #0x20 ; ' '
+  0x1023B8CC8  MOV             X1, X20
+  0x1023B8CCC  BL              sub_1010D69AC
+  0x1023B8CD0  ADRL            X2, aT_83; "T"
+  0x1023B8CD8  ADD             X0, SP, #0x180+var_170
+  0x1023B8CDC  ADD             X3, X19, #0x30 ; '0'
+  0x1023B8CE0  MOV             X1, X20
+  0x1023B8CE4  BL              sub_1010D65E8
+  0x1023B8CE8  ADRL            X1, asc_10A8A06D2; "/"
+  0x1023B8CF0  MOV             X0, X19
+  0x1023B8CF4  MOV             W2, #1
+  0x1023B8CF8  MOV             W3, #1
+  0x1023B8CFC  BL              sub_100F86358
+  0x1023B8D00  CBZ             W0, loc_1023B8D7C
+  0x1023B8D04  LDR             W8, [X19,#8]
+  0x1023B8D08  SUB             W9, W8, #2
+  0x1023B8D0C  LDR             X10, [X19]
+  0x1023B8D10  ADRL            X11, word_10A89FC26
+  0x1023B8D18  CMP             W8, #0
+  0x1023B8D1C  CSEL            X0, X11, X10, EQ
+  0x1023B8D20  CSINV           W9, W9, WZR, NE
+  0x1023B8D24  SUBS            W8, W8, #1
+  0x1023B8D28  CSEL            W8, WZR, W8, CC
+  0x1023B8D2C  CMP             W9, W8
+  0x1023B8D30  CSEL            W8, W9, W8, LT
+  0x1023B8D34  BIC             W1, W8, W8,ASR#31
+  0x1023B8D38  MOV             X20, SP
+  0x1023B8D3C  MOV             X8, SP
+  0x1023B8D40  BL              sub_100F846EC
+  0x1023B8D44  CMP             X19, X20
+  0x1023B8D48  B.EQ            loc_1023B8D70
+  0x1023B8D4C  LDR             X0, [X19]; __p
+  0x1023B8D50  CBZ             X0, loc_1023B8D58
+  0x1023B8D54  BL              __ZdlPv_0; operator delete(void *)
+  0x1023B8D58  LDR             X8, [SP,#0x180+__p]
+  0x1023B8D5C  STR             X8, [X19]
+  0x1023B8D60  STR             XZR, [SP,#0x180+__p]
+  0x1023B8D64  LDR             D0, [SP,#0x180+var_178]
+  0x1023B8D68  STR             D0, [X19,#8]
+  0x1023B8D6C  B               loc_1023B8D7C
+  0x1023B8D70  LDR             X0, [SP,#0x180+__p]; __p
+  0x1023B8D74  CBZ             X0, loc_1023B8D7C
+  0x1023B8D78  BL              __ZdlPv_0; operator delete(void *)
+  0x1023B8D7C  LDRSW           X8, [X19,#0x28]
+  0x1023B8D80  CBZ             W8, loc_1023B8DF4
+  0x1023B8D84  LDR             X20, [X19,#0x20]
+  0x1023B8D88  LSL             X22, X8, #4
+  0x1023B8D8C  ADRL            X21, asc_10A8A06D2; "/"
+  0x1023B8D94  B               loc_1023B8DA4
+  0x1023B8D98  ADD             X20, X20, #0x10
+  0x1023B8D9C  SUBS            X22, X22, #0x10
+  0x1023B8DA0  B.EQ            loc_1023B8DF4
+  0x1023B8DA4  MOV             X0, X20
+  0x1023B8DA8  MOV             X1, X21
+  0x1023B8DAC  MOV             W2, #1
+  0x1023B8DB0  MOV             W3, #1
+  0x1023B8DB4  BL              sub_100F86358
+  0x1023B8DB8  TBZ             W0, #0, loc_1023B8D98
+  0x1023B8DBC  LDR             W8, [X20,#8]
+  0x1023B8DC0  SUB             W9, W8, #2
+  0x1023B8DC4  CMP             W8, #0
+  0x1023B8DC8  CSINV           W9, W9, WZR, NE
+  0x1023B8DCC  SUBS            W8, W8, #1
+  0x1023B8DD0  CSEL            W8, WZR, W8, CC
+  0x1023B8DD4  CMP             W9, W8
+  0x1023B8DD8  CSEL            W9, W9, W8, LT
+  0x1023B8DDC  BIC             W1, W9, W9,ASR#31
+  0x1023B8DE0  SUB             W2, W8, W1
+  0x1023B8DE4  MOV             X0, X20
+  0x1023B8DE8  MOV             W3, #1
+  0x1023B8DEC  BL              sub_100F865B0
+  0x1023B8DF0  B               loc_1023B8D98
+  0x1023B8DF4  ADRL            X1, asc_10A8A06D2; "/"
+  0x1023B8DFC  ADD             X0, X19, #0x30 ; '0'
+  0x1023B8E00  MOV             W2, #1
+  0x1023B8E04  MOV             W3, #1
+  0x1023B8E08  BL              sub_100F862A4
+  0x1023B8E0C  TBZ             W0, #0, loc_1023B8E24
+  0x1023B8E10  ADD             X0, X19, #0x30 ; '0'
+  0x1023B8E14  MOV             W1, #0
+  0x1023B8E18  MOV             W2, #1
+  0x1023B8E1C  MOV             W3, #1
+  0x1023B8E20  BL              sub_100F865B0
+  0x1023B8E24  STP             XZR, XZR, [SP,#0x180+__p]
+  0x1023B8E28  ADRL            X1, aE_1111; "E"
+  0x1023B8E30  ADRL            X2, aC_1337; "C"
+  0x1023B8E38  ADD             X0, SP, #0x180+var_170
+  0x1023B8E3C  MOV             X3, SP
+  0x1023B8E40  BL              sub_1010D65E8
+  0x1023B8E44  CBZ             W0, loc_1023B8E50
+  0x1023B8E48  MOV             X0, SP
+  0x1023B8E4C  BL              HYP_IAS_ParseAndDispatchGuidKey
+  0x1023B8E50  LDR             W8, [X19,#8]
+  0x1023B8E54  CMP             W8, #1
+  0x1023B8E58  B.GT            loc_1023B8E78
+  0x1023B8E5C  LDR             W8, [X19,#0x28]
+  0x1023B8E60  CMP             W8, #1
+  0x1023B8E64  B.GE            loc_1023B8E78
+  0x1023B8E68  MOV             W19, #0
+  0x1023B8E6C  LDR             X0, [SP,#0x180+__p]
+  0x1023B8E70  CBNZ            X0, loc_1023B8E94
+  0x1023B8E74  B               loc_1023B8E98
+  0x1023B8E78  LDR             W8, [X19,#0x38]
+  0x1023B8E7C  SUB             W8, W8, #2
+  0x1023B8E80  MOV             W9, #0x7FFFFFFF
+  0x1023B8E84  CMP             W8, W9
+  0x1023B8E88  CSET            W19, CC
+  0x1023B8E8C  LDR             X0, [SP,#0x180+__p]; __p
+  0x1023B8E90  CBZ             X0, loc_1023B8E98
+  0x1023B8E94  BL              __ZdlPv_0; operator delete(void *)
+  0x1023B8E98  ADD             X0, SP, #0x180+var_170
+  0x1023B8E9C  BL              sub_1010CEB04
+  0x1023B8EA0  MOV             X0, X19
+  0x1023B8EA4  LDP             X29, X30, [SP,#0x180+var_s0]
+  0x1023B8EA8  LDP             X20, X19, [SP,#0x180+var_10]
+  0x1023B8EAC  LDP             X22, X21, [SP,#0x180+var_20]
+  0x1023B8EB0  LDP             X28, X27, [SP,#0x180+var_30]
+  0x1023B8EB4  ADD             SP, SP, #0x190
+  0x1023B8EB8  RET
+DIRECT_BRANCH_CALL_TARGETS=13
+  TARGET 0x100F846EC | FUNC 0x100F846EC-0x100F8476C sub_100F846EC
+  TARGET 0x100F84908 | FUNC 0x100F84908-0x100F84A84 sub_100F84908
+  TARGET 0x100F862A4 | FUNC 0x100F862A4-0x100F86358 sub_100F862A4
+  TARGET 0x100F86358 | FUNC 0x100F86358-0x100F86428 sub_100F86358
+  TARGET 0x100F865B0 | FUNC 0x100F865B0-0x100F86640 sub_100F865B0
+  TARGET 0x100FEB898 | FUNC 0x100FEB898-0x100FEB950 __ZdlPv_0
+  TARGET 0x1010CE904 | FUNC 0x1010CE904-0x1010CE908 sub_1010CE904
+  TARGET 0x1010CEB04 | FUNC 0x1010CEB04-0x1010CEB08 sub_1010CEB04
+  TARGET 0x1010D1B5C | FUNC 0x1010D1B5C-0x1010D27AC sub_1010D1B5C
+  TARGET 0x1010D65E8 | FUNC 0x1010D65E8-0x1010D686C sub_1010D65E8
+  TARGET 0x1010D69AC | FUNC 0x1010D69AC-0x1010D6B9C sub_1010D69AC
+  TARGET 0x1023B8E98 | FUNC 0x1023B8BEC-0x1023B8EBC HYP_IoStoreOnDemand_ParseConfigEntry
+  TARGET 0x1023BA954 | FUNC 0x1023BA954-0x1023BAB6C HYP_IAS_ParseAndDispatchGuidKey
+PSEUDOCODE
+bool __fastcall HYP_IoStoreOnDemand_ParseConfigEntry(__int64 a1, __int64 a2, __int64 a3)
+{
+  _BOOL8 v3; // x19
+  int v7; // w8
+  bool v8; // cf
+  unsigned int v9; // w8
+  __int64 v10; // x2
+  int v11; // w8
+  int v12; // w9
+  __int16 *v13; // x0
+  int v14; // w8
+  __int64 v15; // x8
+  __int64 v16; // x20
+  __int64 v17; // x22
+  int v18; // w8
+  int v19; // w9
+  int v20; // w8
+  void *v21; // x0
+  void *__p; // [xsp+0h] [xbp-180h] BYREF
+  __int64 v24; // [xsp+8h] [xbp-178h]
+  _BYTE v25[320]; // [xsp+10h] [xbp-170h] BYREF
+
+  if ( *(int *)(a1 + 8) >= 2 )
+  {
+    sub_1010CE904(v25);
+    v7 = *(_DWORD *)(a1 + 8);
+    v8 = v7 != 0;
+    v9 = v7 - 1;
+    if ( v8 )
+      v10 = v9;
+    else
+      v10 = 0;
+    sub_1010D1B5C(v25, *(_QWORD *)a1, v10, a2);
+    sub_1010D65E8(v25, "E", L"DistributionUrl", a3);
+    if ( *(int *)(a3 + 8) >= 2 )
+    {
+      sub_1010D65E8(v25, "E", L"FallbackUrl", a3 + 16);
+      if ( (int)qword_10D2594C8 >= 2 )
+        sub_100F84908(a3 + 16, qword_10D2594C0);
+    }
+    sub_1010D69AC(v25, "E", L"ServiceUrl", a3 + 32);
+    sub_1010D65E8(v25, "E", "T", a3 + 48);
+    if ( (unsigned int)sub_100F86358(a3, "/", 1, 1) != 0 )
+    {
+      v11 = *(_DWORD *)(a3 + 8);
+      v12 = v11 - 2;
+      if ( v11 != 0 )
+        v13 = *(__int16 **)a3;
+      else
+        v13 = &word_10A89FC26;
+      if ( v11 == 0 )
+        v12 = -1;
+      v8 = v11 != 0;
+      v14 = v11 - 1;
+      if ( !v8 )
+        v14 = 0;
+      if ( v12 < v14 )
+        v14 = v12;
+      sub_100F846EC(v13, v14 & (unsigned int)~(v14 >> 31));
+      if ( (void **)a3 == &__p )
+      {
+        if ( __p != nullptr )
+          operator delete(__p);
+      }
+      else
+      {
+        if ( *(_QWORD *)a3 != 0 )
+          operator delete(*(void **)a3);
+        *(_QWORD *)a3 = __p;
+        __p = nullptr;
+        *(_QWORD *)(a3 + 8) = v24;
+      }
+    }
+    v15 = *(int *)(a3 + 40);
+    if ( (_DWORD)v15 != 0 )
+    {
+      v16 = *(_QWORD *)(a3 + 32);
+      v17 = 16 * v15;
+      do
+      {
+        if ( (sub_100F86358(v16, "/", 1, 1) & 1) != 0 )
+        {
+          v18 = *(_DWORD *)(v16 + 8);
+          v19 = v18 - 2;
+          if ( v18 == 0 )
+            v19 = -1;
+          v8 = v18 != 0;
+          v20 = v18 - 1;
+          if ( !v8 )
+            v20 = 0;
+          if ( v19 >= v20 )
+            v19 = v20;
+          sub_100F865B0(v16, v19 & (unsigned int)~(v19 >> 31), v20 - (v19 & (unsigned int)~(v19 >> 31)), 1);
+        }
+        v16 += 16;
+        v17 -= 16;
+      }
+      while ( v17 != 0 );
+    }
+    if ( (sub_100F862A4(a3 + 48, "/", 1, 1) & 1) != 0 )
+      sub_100F865B0(a3 + 48, 0, 1, 1);
+    __p = nullptr;
+    v24 = 0;
+    if ( (unsigned int)sub_1010D65E8(v25, "E", "C", &__p) != 0 )
+      HYP_IAS_ParseAndDispatchGuidKey((__int64)&__p);
+    if ( *(int *)(a3 + 8) > 1 || *(int *)(a3 + 40) >= 1 )
+    {
+      v3 = (unsigned int)(*(_DWORD *)(a3 + 56) - 2) < 0x7FFFFFFF;
+      v21 = __p;
+      if ( __p == nullptr )
+      {
+LABEL_46:
+        sub_1010CEB04(v25);
+        return v3;
+      }
+    }
+    else
+    {
+      v3 = false;
+      v21 = __p;
+      if ( __p == nullptr )
+        goto LABEL_46;
+    }
+    operator delete(v21);
+    goto LABEL_46;
+  }
+  return false;
+}
+
+
+========================================================================================================
+FUNCTION TARGET: configuration string lookup
+REQUESTED_EA=0x10112CCCC
+FUNCTION=0x10112CCCC-0x10112CE30 | HYP_Config_QueryStringSetting | SEG=__text RANGE=0x100004000-0x109FD9FF0
+CALLERS=119
+  FROM 0x100FA71D4 | FUNC 0x100FA7130 sub_100FA7130 | BL              HYP_Config_QueryStringSetting
+  FROM 0x100FA71F4 | FUNC 0x100FA7130 sub_100FA7130 | BL              HYP_Config_QueryStringSetting
+  FROM 0x100FB0998 | FUNC 0x100FB0948 sub_100FB0948 | BL              HYP_Config_QueryStringSetting
+  FROM 0x100FBE66C | FUNC 0x100FBE5F4 sub_100FBE5F4 | BL              HYP_Config_QueryStringSetting
+  FROM 0x100FBE6A4 | FUNC 0x100FBE5F4 sub_100FBE5F4 | BL              HYP_Config_QueryStringSetting
+  FROM 0x10102BB50 | FUNC 0x10102B87C sub_10102B87C | BL              HYP_Config_QueryStringSetting
+  FROM 0x10102BBF8 | FUNC 0x10102B87C sub_10102B87C | BL              HYP_Config_QueryStringSetting
+  FROM 0x1010485B4 | FUNC 0x101048570 sub_101048570 | BL              HYP_Config_QueryStringSetting
+  FROM 0x101048638 | FUNC 0x101048570 sub_101048570 | BL              HYP_Config_QueryStringSetting
+  FROM 0x101048668 | FUNC 0x101048570 sub_101048570 | BL              HYP_Config_QueryStringSetting
+  FROM 0x1010A2294 | FUNC 0x1010A2288 sub_1010A2288 | B               HYP_Config_QueryStringSetting
+  FROM 0x1010DC0B4 | FUNC 0x1010DC020 sub_1010DC020 | BL              HYP_Config_QueryStringSetting
+  FROM 0x1010E04C0 | FUNC 0x1010DF4D0 sub_1010DF4D0 | BL              HYP_Config_QueryStringSetting
+  FROM 0x101100028 | FUNC 0x1010FFDFC sub_1010FFDFC | BL              HYP_Config_QueryStringSetting
+  FROM 0x10111B8E0 | FUNC 0x10111B844 sub_10111B844 | BL              HYP_Config_QueryStringSetting
+  FROM 0x101130A6C | FUNC 0x101130A2C sub_101130A2C | BL              HYP_Config_QueryStringSetting
+  FROM 0x101131304 | FUNC 0x1011312AC sub_1011312AC | BL              HYP_Config_QueryStringSetting
+  FROM 0x101132620 | FUNC 0x1011325C8 sub_1011325C8 | BL              HYP_Config_QueryStringSetting
+  FROM 0x1011BADB0 | FUNC 0x1011BACB0 sub_1011BACB0 | BL              HYP_Config_QueryStringSetting
+  FROM 0x1011C3DBC | FUNC 0x1011C3D68 sub_1011C3D68 | BL              HYP_Config_QueryStringSetting
+  FROM 0x1012B9E50 | FUNC 0x1012B9BC0 sub_1012B9BC0 | BL              HYP_Config_QueryStringSetting
+  FROM 0x1012B9E80 | FUNC 0x1012B9BC0 sub_1012B9BC0 | BL              HYP_Config_QueryStringSetting
+  FROM 0x1012B9EB0 | FUNC 0x1012B9BC0 sub_1012B9BC0 | BL              HYP_Config_QueryStringSetting
+  FROM 0x101335130 | FUNC 0x10133439C sub_10133439C | BL              HYP_Config_QueryStringSetting
+  FROM 0x101335314 | FUNC 0x10133439C sub_10133439C | BL              HYP_Config_QueryStringSetting
+  FROM 0x101335C10 | FUNC 0x10133439C sub_10133439C | BL              HYP_Config_QueryStringSetting
+  FROM 0x10135C6F8 | FUNC 0x10135C5C8 sub_10135C5C8 | BL              HYP_Config_QueryStringSetting
+  FROM 0x10147D364 | FUNC 0x10147D314 sub_10147D314 | BL              HYP_Config_QueryStringSetting
+  FROM 0x10147D390 | FUNC 0x10147D314 sub_10147D314 | BL              HYP_Config_QueryStringSetting
+  FROM 0x101488170 | FUNC 0x1014880B8 -[IOSAppDelegate LoadScreenResolutionModifiers] | BL              HYP_Config_QueryStringSetting
+  FROM 0x101488294 | FUNC 0x1014880B8 -[IOSAppDelegate LoadScreenResolutionModifiers] | BL              HYP_Config_QueryStringSetting
+  FROM 0x1014882DC | FUNC 0x1014880B8 -[IOSAppDelegate LoadScreenResolutionModifiers] | BL              HYP_Config_QueryStringSetting
+  FROM 0x101492134 | FUNC 0x101492034 sub_101492034 | BL              HYP_Config_QueryStringSetting
+  FROM 0x10193449C | FUNC 0x10193445C sub_10193445C | BL              HYP_Config_QueryStringSetting
+  FROM 0x1019344D0 | FUNC 0x10193445C sub_10193445C | BL              HYP_Config_QueryStringSetting
+  FROM 0x101943940 | FUNC 0x101943758 sub_101943758 | BL              HYP_Config_QueryStringSetting
+  FROM 0x101943B20 | FUNC 0x101943A04 sub_101943A04 | BL              HYP_Config_QueryStringSetting
+  FROM 0x101987580 | FUNC 0x101987554 sub_101987554 | BL              HYP_Config_QueryStringSetting
+  FROM 0x101A908A0 | FUNC 0x101A90588 sub_101A90588 | BL              HYP_Config_QueryStringSetting
+  FROM 0x101AA10CC | FUNC 0x101AA1010 sub_101AA1010 | BL              HYP_Config_QueryStringSetting
+  FROM 0x101AAE174 | FUNC 0x101AADE94 sub_101AADE94 | BL              HYP_Config_QueryStringSetting
+  FROM 0x101AAE194 | FUNC 0x101AADE94 sub_101AADE94 | BL              HYP_Config_QueryStringSetting
+  FROM 0x101AAE1B8 | FUNC 0x101AADE94 sub_101AADE94 | BL              HYP_Config_QueryStringSetting
+  FROM 0x101AAE1D8 | FUNC 0x101AADE94 sub_101AADE94 | BL              HYP_Config_QueryStringSetting
+  FROM 0x101AAE5F8 | FUNC 0x101AAE328 sub_101AAE328 | BL              HYP_Config_QueryStringSetting
+  FROM 0x101AAE618 | FUNC 0x101AAE328 sub_101AAE328 | BL              HYP_Config_QueryStringSetting
+  FROM 0x101AAE63C | FUNC 0x101AAE328 sub_101AAE328 | BL              HYP_Config_QueryStringSetting
+  FROM 0x101AAE65C | FUNC 0x101AAE328 sub_101AAE328 | BL              HYP_Config_QueryStringSetting
+  FROM 0x1021024A8 | FUNC 0x102102404 sub_102102404 | BL              HYP_Config_QueryStringSetting
+  FROM 0x1022CEEDC | FUNC 0x1022CE684 sub_1022CE684 | BL              HYP_Config_QueryStringSetting
+  FROM 0x1022D0AF0 | FUNC 0x1022D0AB8 sub_1022D0AB8 | BL              HYP_Config_QueryStringSetting
+  FROM 0x1022DA544 | FUNC 0x1022DA4F8 sub_1022DA4F8 | BL              HYP_Config_QueryStringSetting
+  FROM 0x1022DA6D8 | FUNC 0x1022DA4F8 sub_1022DA4F8 | BL              HYP_Config_QueryStringSetting
+  FROM 0x1023B2DC0 | FUNC 0x1023B2CF0 sub_1023B2CF0 | BL              HYP_Config_QueryStringSetting
+  FROM 0x1023B2DE0 | FUNC 0x1023B2CF0 sub_1023B2CF0 | BL              HYP_Config_QueryStringSetting
+  FROM 0x1023B9E7C | FUNC 0x1023B9E18 HYP_IoStoreOnDemand_ProcessConfig | BL              HYP_Config_QueryStringSetting
+  FROM 0x1023B9FA0 | FUNC 0x1023B9E18 HYP_IoStoreOnDemand_ProcessConfig | BL              HYP_Config_QueryStringSetting
+  FROM 0x103876E9C | FUNC 0x103876E08 sub_103876E08 | BL              HYP_Config_QueryStringSetting
+  FROM 0x103876F30 | FUNC 0x103876E08 sub_103876E08 | BL              HYP_Config_QueryStringSetting
+  FROM 0x10387C554 | FUNC 0x10387C514 sub_10387C514 | BL              HYP_Config_QueryStringSetting
+  FROM 0x10387D4C8 | FUNC 0x10387D484 sub_10387D484 | BL              HYP_Config_QueryStringSetting
+  FROM 0x10387D65C | FUNC 0x10387D484 sub_10387D484 | BL              HYP_Config_QueryStringSetting
+  FROM 0x10387D834 | FUNC 0x10387D484 sub_10387D484 | BL              HYP_Config_QueryStringSetting
+  FROM 0x10387D854 | FUNC 0x10387D484 sub_10387D484 | BL              HYP_Config_QueryStringSetting
+  FROM 0x10387D9E4 | FUNC 0x10387D484 sub_10387D484 | BL              HYP_Config_QueryStringSetting
+  FROM 0x10387DB74 | FUNC 0x10387D484 sub_10387D484 | BL              HYP_Config_QueryStringSetting
+  FROM 0x10388A370 | FUNC 0x10388A304 sub_10388A304 | BL              HYP_Config_QueryStringSetting
+  FROM 0x10388A390 | FUNC 0x10388A304 sub_10388A304 | BL              HYP_Config_QueryStringSetting
+  FROM 0x103939F60 | FUNC 0x103939F2C sub_103939F2C | B               HYP_Config_QueryStringSetting
+  FROM 0x103C6171C | FUNC 0x103C615C4 sub_103C615C4 | BL              HYP_Config_QueryStringSetting
+  FROM 0x103C617D0 | FUNC 0x103C615C4 sub_103C615C4 | BL              HYP_Config_QueryStringSetting
+  FROM 0x103ED0AD8 | FUNC 0x103ED0A14 sub_103ED0A14 | BL              HYP_Config_QueryStringSetting
+  FROM 0x103ED0B00 | FUNC 0x103ED0A14 sub_103ED0A14 | BL              HYP_Config_QueryStringSetting
+  FROM 0x103EE2EEC | FUNC 0x103EE2EA8 sub_103EE2EA8 | BL              HYP_Config_QueryStringSetting
+  FROM 0x103EE2F0C | FUNC 0x103EE2EA8 sub_103EE2EA8 | BL              HYP_Config_QueryStringSetting
+  FROM 0x103F4EDB4 | FUNC 0x103F4ED48 sub_103F4ED48 | BL              HYP_Config_QueryStringSetting
+  FROM 0x103F8B608 | FUNC 0x103F8B588 sub_103F8B588 | BL              HYP_Config_QueryStringSetting
+  FROM 0x103F8B68C | FUNC 0x103F8B588 sub_103F8B588 | BL              HYP_Config_QueryStringSetting
+  FROM 0x103F8C454 | FUNC 0x103F8C3D8 sub_103F8C3D8 | BL              HYP_Config_QueryStringSetting
+  FROM 0x103F8E2F8 | FUNC 0x103F8E270 sub_103F8E270 | BL              HYP_Config_QueryStringSetting
+  FROM 0x103FC2D60 | FUNC 0x103FC2BB8 sub_103FC2BB8 | BL              HYP_Config_QueryStringSetting
+  FROM 0x103FCDC30 | FUNC 0x103FCDBC4 sub_103FCDBC4 | BL              HYP_Config_QueryStringSetting
+  FROM 0x10411945C | FUNC 0x104119328 KismetSystemLibrary::execParseParamValue | BL              HYP_Config_QueryStringSetting
+  FROM 0x10472F080 | FUNC 0x10472F050 sub_10472F050 | BL              HYP_Config_QueryStringSetting
+  FROM 0x104762884 | FUNC 0x104762690 sub_104762690 | BL              HYP_Config_QueryStringSetting
+  FROM 0x10479212C | FUNC 0x1047920A4 sub_1047920A4 | BL              HYP_Config_QueryStringSetting
+  FROM 0x1047A18DC | FUNC 0x1047A1698 sub_1047A1698 | BL              HYP_Config_QueryStringSetting
+  FROM 0x1047A20E0 | FUNC 0x1047A1FCC sub_1047A1FCC | BL              HYP_Config_QueryStringSetting
+  FROM 0x1047A31B0 | FUNC 0x1047A3024 sub_1047A3024 | BL              HYP_Config_QueryStringSetting
+  FROM 0x1047A31F8 | FUNC 0x1047A3024 sub_1047A3024 | BL              HYP_Config_QueryStringSetting
+  FROM 0x1047A3240 | FUNC 0x1047A3024 sub_1047A3024 | BL              HYP_Config_QueryStringSetting
+  FROM 0x10483A6F8 | FUNC 0x10483A570 sub_10483A570 | BL              HYP_Config_QueryStringSetting
+  FROM 0x10483A760 | FUNC 0x10483A570 sub_10483A570 | BL              HYP_Config_QueryStringSetting
+  FROM 0x1048C01EC | FUNC 0x1048C00C0 sub_1048C00C0 | BL              HYP_Config_QueryStringSetting
+  FROM 0x1048E9CD8 | FUNC 0x1048E9CA4 sub_1048E9CA4 | BL              HYP_Config_QueryStringSetting
+  FROM 0x1048E9CF8 | FUNC 0x1048E9CA4 sub_1048E9CA4 | BL              HYP_Config_QueryStringSetting
+  FROM 0x1048E9D60 | FUNC 0x1048E9D20 sub_1048E9D20 | BL              HYP_Config_QueryStringSetting
+  FROM 0x1048E9DEC | FUNC 0x1048E9D20 sub_1048E9D20 | BL              HYP_Config_QueryStringSetting
+  FROM 0x104A1C9A0 | FUNC 0x104A1C944 sub_104A1C944 | BL              HYP_Config_QueryStringSetting
+  FROM 0x104A1C9E8 | FUNC 0x104A1C944 sub_104A1C944 | BL              HYP_Config_QueryStringSetting
+  FROM 0x104A25FD0 | FUNC 0x104A25EB8 sub_104A25EB8 | BL              HYP_Config_QueryStringSetting
+  FROM 0x104A3A280 | FUNC 0x104A3A248 sub_104A3A248 | BL              HYP_Config_QueryStringSetting
+  FROM 0x104A3E728 | FUNC 0x104A3E624 sub_104A3E624 | BL              HYP_Config_QueryStringSetting
+  FROM 0x104BC7800 | FUNC 0x104BC7578 sub_104BC7578 | BL              HYP_Config_QueryStringSetting
+  FROM 0x104C32FAC | FUNC 0x104C32B7C sub_104C32B7C | BL              HYP_Config_QueryStringSetting
+  FROM 0x10502F010 | FUNC 0x10502EEB8 sub_10502EEB8 | BL              HYP_Config_QueryStringSetting
+  FROM 0x10502F030 | FUNC 0x10502EEB8 sub_10502EEB8 | BL              HYP_Config_QueryStringSetting
+  FROM 0x10502F054 | FUNC 0x10502EEB8 sub_10502EEB8 | BL              HYP_Config_QueryStringSetting
+  FROM 0x10502F074 | FUNC 0x10502EEB8 sub_10502EEB8 | BL              HYP_Config_QueryStringSetting
+  FROM 0x1052689AC | FUNC 0x1052688E0 sub_1052688E0 | BL              HYP_Config_QueryStringSetting
+  FROM 0x1079F3FDC | FUNC 0x1079F3FB0 sub_1079F3FB0 | BL              HYP_Config_QueryStringSetting
+  FROM 0x1079F40A8 | FUNC 0x1079F4078 sub_1079F4078 | BL              HYP_Config_QueryStringSetting
+  FROM 0x107C06748 | FUNC 0x107C06748 j_HYP_Config_QueryStringSetting | B               HYP_Config_QueryStringSetting
+  FROM 0x107D54F74 | FUNC 0x107D5458C sub_107D5458C | BL              HYP_Config_QueryStringSetting
+  FROM 0x1084FFED0 | FUNC 0x1084FFE60 sub_1084FFE60 | BL              HYP_Config_QueryStringSetting
+  FROM 0x108502F20 | FUNC 0x108502EB0 sub_108502EB0 | BL              HYP_Config_QueryStringSetting
+  FROM 0x10864E618 | FUNC 0x10864E5D0 sub_10864E5D0 | BL              HYP_Config_QueryStringSetting
+  FROM 0x10864E63C | FUNC 0x10864E5D0 sub_10864E5D0 | BL              HYP_Config_QueryStringSetting
+  FROM 0x1086A15C0 | FUNC 0x1086A158C sub_1086A158C | BL              HYP_Config_QueryStringSetting
+DISASSEMBLY
+  0x10112CCCC  CBZ             X0, locret_10112CE2C
+  0x10112CCD0  STP             X24, X23, [SP,#-0x10+var_30]!
+  0x10112CCD4  STP             X22, X21, [SP,#0x30+var_20]
+  0x10112CCD8  STP             X20, X19, [SP,#0x30+var_10]
+  0x10112CCDC  STP             X29, X30, [SP,#0x30+var_s0]
+  0x10112CCE0  ADD             X29, SP, #0x30
+  0x10112CCE4  STP             X9, X10, [SP,#0x30+var_40]!
+  0x10112CCE8  STP             X11, X12, [SP,#0x40+var_50]!
+  0x10112CCEC  MOV             W9, #0x2020; size
+  0x10112CCF0  ADRP            X16, #___chkstk_darwin_ptr@PAGE
+  0x10112CCF4  LDR             X16, [X16,#___chkstk_darwin_ptr@PAGEOFF]; /usr/lib/libSystem.B.dylib
+  0x10112CCF8  BLR             X16; ___chkstk_darwin ; /usr/lib/libSystem.B.dylib
+  0x10112CCFC  LDP             X11, X12, [SP+0x50+var_50],#0x10
+  0x10112CD00  LDP             X9, X10, [SP+0x40+var_40],#0x10
+  0x10112CD04  SUB             SP, SP, #2,LSL#12
+  0x10112CD08  SUB             SP, SP, #0x20 ; ' '
+  0x10112CD0C  MOV             X19, X4
+  0x10112CD10  MOV             X20, X3
+  0x10112CD14  MOV             X8, #0
+  0x10112CD18  LDRH            W9, [X0,X8,LSL#1]
+  0x10112CD1C  ADD             X8, X8, #1
+  0x10112CD20  CBNZ            W9, loc_10112CD18
+  0x10112CD24  SUB             X9, X8, #2
+  0x10112CD28  TBNZ            W9, #0x1F, loc_10112CDDC
+  0x10112CD2C  MOV             X21, X2
+  0x10112CD30  STR             XZR, [SP,#0x2050+var_40]
+  0x10112CD34  MOV             W10, #0x1000
+  0x10112CD38  STR             W10, [SP,#0x2050+var_34]
+  0x10112CD3C  STR             W8, [SP,#0x2050+var_38]
+  0x10112CD40  CMP             W9, #0xFFF
+  0x10112CD44  B.CC            loc_10112CD6C
+  0x10112CD48  MOV             X22, X0
+  0x10112CD4C  ADD             X0, SP, #0x2050+__dst; __dst
+  0x10112CD50  MOV             X23, X1
+  0x10112CD54  MOV             W1, #0
+  0x10112CD58  BL              sub_101153AC4
+  0x10112CD5C  MOV             X0, X22
+  0x10112CD60  MOV             X1, X23
+  0x10112CD64  LDR             X2, [SP,#0x2050+var_40]
+  0x10112CD68  CBNZ            X2, loc_10112CD70
+  0x10112CD6C  ADD             X2, SP, #0x2050+__dst
+  0x10112CD70  STRH            WZR, [X2]
+  0x10112CD74  LDR             W3, [SP,#0x2050+var_38]
+  0x10112CD78  MOV             X4, X20
+  0x10112CD7C  MOV             X5, X19
+  0x10112CD80  BL              sub_10112C7E8
+  0x10112CD84  MOV             X19, X0
+  0x10112CD88  CBZ             W0, loc_10112CDE4
+  0x10112CD8C  LDR             X8, [SP,#0x2050+var_40]
+  0x10112CD90  CMP             X8, #0
+  0x10112CD94  ADD             X9, SP, #0x2050+__dst
+  0x10112CD98  CSEL            X1, X9, X8, EQ
+  0x10112CD9C  MOV             X20, SP
+  0x10112CDA0  MOV             X0, SP
+  0x10112CDA4  BL              sub_100F84164
+  0x10112CDA8  CMP             X21, X20
+  0x10112CDAC  B.EQ            loc_10112CDF0
+  0x10112CDB0  MOV             X8, X21
+  0x10112CDB4  LDR             X0, [X21]; __p
+  0x10112CDB8  CBZ             X0, loc_10112CDC4
+  0x10112CDBC  BL              __ZdlPv_0; operator delete(void *)
+  0x10112CDC0  MOV             X8, X21
+  0x10112CDC4  LDR             X9, [SP,#0x2050+__p]
+  0x10112CDC8  STR             X9, [X8]
+  0x10112CDCC  STR             XZR, [SP,#0x2050+__p]
+  0x10112CDD0  LDR             D0, [SP,#0x2050+var_2048]
+  0x10112CDD4  STR             D0, [X8,#8]
+  0x10112CDD8  B               loc_10112CDFC
+  0x10112CDDC  MOV             W0, #0
+  0x10112CDE0  B               loc_10112CE14
+  0x10112CDE4  LDR             X0, [SP,#0x2050+var_40]
+  0x10112CDE8  CBNZ            X0, loc_10112CE04
+  0x10112CDEC  B               loc_10112CE14
+  0x10112CDF0  LDR             X0, [SP,#0x2050+__p]; __p
+  0x10112CDF4  CBZ             X0, loc_10112CDFC
+  0x10112CDF8  BL              __ZdlPv_0; operator delete(void *)
+  0x10112CDFC  LDR             X0, [SP,#0x2050+var_40]; __p
+  0x10112CE00  CBZ             X0, loc_10112CE10
+  0x10112CE04  BL              __ZdlPv_0; operator delete(void *)
+  0x10112CE08  MOV             X0, X19
+  0x10112CE0C  B               loc_10112CE14
+  0x10112CE10  MOV             W0, #1
+  0x10112CE14  ADD             SP, SP, #2,LSL#12
+  0x10112CE18  ADD             SP, SP, #0x20 ; ' '
+  0x10112CE1C  LDP             X29, X30, [SP,#0x30+var_s0]
+  0x10112CE20  LDP             X20, X19, [SP,#0x30+var_10]
+  0x10112CE24  LDP             X22, X21, [SP,#0x30+var_20]
+  0x10112CE28  LDP             X24, X23, [SP+0x30+var_30],#0x40
+  0x10112CE2C  RET
+DIRECT_BRANCH_CALL_TARGETS=5
+  TARGET 0x100F84164 | FUNC 0x100F84164-0x100F8423C sub_100F84164
+  TARGET 0x100FEB898 | FUNC 0x100FEB898-0x100FEB950 __ZdlPv_0
+  TARGET 0x10112C7E8 | FUNC 0x10112C7E8-0x10112CAD4 sub_10112C7E8
+  TARGET 0x10112CE14 | FUNC 0x10112CCCC-0x10112CE30 HYP_Config_QueryStringSetting
+  TARGET 0x101153AC4 | FUNC 0x101153AC4-0x101153BF4 sub_101153AC4
+PSEUDOCODE
+__int64 __fastcall HYP_Config_QueryStringSetting(__int64 result, __int64 a2, void **a3)
+{
+  __int64 v3; // x8
+  int v4; // w9
+  __int64 v6; // x22
+  __int64 v7; // x23
+  _WORD *v8; // x2
+  __int64 v9; // x19
+  _BYTE *v10; // x1
+  void **v11; // x8
+  void *__p[2]; // [xsp+0h] [xbp-2050h] BYREF
+  _BYTE __dst[8176]; // [xsp+10h] [xbp-2040h] BYREF
+  void *v14; // [xsp+2010h] [xbp-40h]
+  int v15; // [xsp+2018h] [xbp-38h]
+  int v16; // [xsp+201Ch] [xbp-34h]
+
+  if ( result != 0 )
+  {
+    v3 = 0;
+    do
+      v4 = *(unsigned __int16 *)(result + 2 * v3++);
+    while ( v4 != 0 );
+    if ( (_DWORD)v3 - 2 < 0 )
+      return 0;
+    v14 = nullptr;
+    v16 = 4096;
+    v15 = v3;
+    if ( (unsigned int)(v3 - 2) < 0xFFF
+      || (v6 = result, v7 = a2, sub_101153AC4(__dst), result = v6, a2 = v7, v8 = v14, v14 == nullptr) )
+    {
+      v8 = __dst;
+    }
+    *v8 = 0;
+    v9 = sub_10112C7E8(result, a2);
+    if ( (_DWORD)v9 != 0 )
+    {
+      if ( v14 != nullptr )
+        v10 = v14;
+      else
+        v10 = __dst;
+      sub_100F84164(__p, v10);
+      if ( a3 == __p )
+      {
+        if ( __p[0] != nullptr )
+          operator delete(__p[0]);
+      }
+      else
+      {
+        v11 = a3;
+        if ( *a3 != nullptr )
+        {
+          operator delete(*a3);
+          v11 = a3;
+        }
+        *v11 = __p[0];
+        __p[0] = nullptr;
+        v11[1] = __p[1];
+      }
+      result = (__int64)v14;
+      if ( v14 != nullptr )
+        goto LABEL_22;
+      return 1;
+    }
+    else
+    {
+      result = (__int64)v14;
+      if ( v14 != nullptr )
+      {
+LABEL_22:
+        operator delete((void *)result);
+        return v9;
+      }
+    }
+  }
+  return result;
+}
+
+
+========================================================================================================
+FUNCTION TARGET: lower-level configuration string lookup
+REQUESTED_EA=0x10112C7E8
+FUNCTION=0x10112C7E8-0x10112CAD4 | sub_10112C7E8 | SEG=__text RANGE=0x100004000-0x109FD9FF0
+CALLERS=7
+  FROM 0x100FA5DFC | FUNC 0x100FA505C sub_100FA505C | BL              sub_10112C7E8
+  FROM 0x10112CD80 | FUNC 0x10112CCCC HYP_Config_QueryStringSetting | BL              sub_10112C7E8
+  FROM 0x10112E6A4 | FUNC 0x10112E66C sub_10112E66C | BL              sub_10112C7E8
+  FROM 0x10112EF00 | FUNC 0x10112EECC sub_10112EECC | BL              sub_10112C7E8
+  FROM 0x10135D624 | FUNC 0x10135C7F0 sub_10135C7F0 | BL              sub_10112C7E8
+  FROM 0x101412730 | FUNC 0x1014126D4 sub_1014126D4 | BL              sub_10112C7E8
+  FROM 0x101926AB0 | FUNC 0x101926A24 sub_101926A24 | BL              sub_10112C7E8
+DISASSEMBLY
+  0x10112C7E8  CBZ             W3, loc_10112C868
+  0x10112C7EC  SUB             SP, SP, #0x70
+  0x10112C7F0  STP             X28, X27, [SP,#0x60+var_50]
+  0x10112C7F4  STP             X26, X25, [SP,#0x60+var_40]
+  0x10112C7F8  STP             X24, X23, [SP,#0x60+var_30]
+  0x10112C7FC  STP             X22, X21, [SP,#0x60+var_20]
+  0x10112C800  STP             X20, X19, [SP,#0x60+var_10]
+  0x10112C804  STP             X29, X30, [SP,#0x60+var_s0]
+  0x10112C808  ADD             X29, SP, #0x60
+  0x10112C80C  MOV             X21, X3
+  0x10112C810  MOV             X23, X1
+  0x10112C814  STR             W4, [SP,#0x60+var_5C]
+  0x10112C818  MOV             W26, #0xFFFFFFFF
+  0x10112C81C  MOV             X8, X1
+  0x10112C820  ADD             W26, W26, #1
+  0x10112C824  LDRH            W9, [X8],#2
+  0x10112C828  CBNZ            W9, loc_10112C820
+  0x10112C82C  MOV             X19, X2
+  0x10112C830  CBZ             X5, loc_10112C838
+  0x10112C834  STR             XZR, [X5]
+  0x10112C838  STR             X5, [SP,#0x60+var_58]
+  0x10112C83C  CBZ             X0, loc_10112C928
+  0x10112C840  CBZ             X23, loc_10112C928
+  0x10112C844  LDRH            W8, [X23]
+  0x10112C848  CBZ             W8, loc_10112C870
+  0x10112C84C  ADD             X10, X23, #2
+  0x10112C850  MOV             W9, #0xFFFFFFFF
+  0x10112C854  ADD             W9, W9, #1
+  0x10112C858  LDRH            W11, [X10],#2
+  0x10112C85C  CBNZ            W11, loc_10112C854
+  0x10112C860  SXTW            X24, W9
+  0x10112C864  B               loc_10112C874
+  0x10112C868  MOV             W0, #0
+  0x10112C86C  RET
+  0x10112C870  MOV             X24, #0xFFFFFFFFFFFFFFFF
+  0x10112C874  SUB             W9, W8, #0x7B ; '{'
+  0x10112C878  SUB             W10, W8, #0x20 ; ' '
+  0x10112C87C  MOV             W27, #0xFFE6
+  0x10112C880  CMP             W27, W9,UXTH
+  0x10112C884  CSEL            W28, W8, W10, HI
+  0x10112C888  LDRH            W9, [X0]
+  0x10112C88C  CBZ             W9, loc_10112C928
+  0x10112C890  MOV             W22, #0
+  0x10112C894  MOV             W8, #0
+  0x10112C898  ADD             X25, X0, #2
+  0x10112C89C  B               loc_10112C8C4
+  0x10112C8A0  AND             W8, W20, #0xFFFF
+  0x10112C8A4  CMP             W8, #0x3A ; ':'
+  0x10112C8A8  CSET            W8, CC
+  0x10112C8AC  AND             W9, W20, #0xFFFF
+  0x10112C8B0  CMP             W9, #0x22 ; '"'
+  0x10112C8B4  CSET            W9, EQ
+  0x10112C8B8  EOR             W22, W22, W9
+  0x10112C8BC  LDRH            W9, [X25],#2
+  0x10112C8C0  CBZ             W9, loc_10112C928
+  0x10112C8C4  SUB             W10, W9, #0x7B ; '{'
+  0x10112C8C8  SUB             W11, W9, #0x20 ; ' '
+  0x10112C8CC  CMP             W27, W10,UXTH
+  0x10112C8D0  CSEL            W20, W9, W11, HI
+  0x10112C8D4  TBNZ            W22, #0, loc_10112C8FC
+  0x10112C8D8  TBNZ            W8, #0, loc_10112C8FC
+  0x10112C8DC  AND             W8, W20, #0xFFFF
+  0x10112C8E0  CMP             W8, W28,UXTH
+  0x10112C8E4  B.NE            loc_10112C8FC
+  0x10112C8E8  ADD             X1, X23, #2
+  0x10112C8EC  MOV             X0, X25
+  0x10112C8F0  MOV             X2, X24
+  0x10112C8F4  BL              sub_100FB22D0
+  0x10112C8F8  CBZ             W0, loc_10112C950
+  0x10112C8FC  AND             W8, W20, #0xFFFF
+  0x10112C900  CMP             W8, #0x41 ; 'A'
+  0x10112C904  B.CS            loc_10112C918
+  0x10112C908  CMP             W8, #0x30 ; '0'
+  0x10112C90C  B.CS            loc_10112C8A0
+  0x10112C910  MOV             W8, #0
+  0x10112C914  B               loc_10112C8AC
+  0x10112C918  CMP             W8, #0x5A ; 'Z'
+  0x10112C91C  B.HI            loc_10112C8A0
+  0x10112C920  MOV             W8, #1
+  0x10112C924  B               loc_10112C8AC
+  0x10112C928  MOV             W0, #0
+  0x10112C92C  STRH            WZR, [X19]
+  0x10112C930  LDP             X29, X30, [SP,#0x60+var_s0]
+  0x10112C934  LDP             X20, X19, [SP,#0x60+var_10]
+  0x10112C938  LDP             X22, X21, [SP,#0x60+var_20]
+  0x10112C93C  LDP             X24, X23, [SP,#0x60+var_30]
+  0x10112C940  LDP             X26, X25, [SP,#0x60+var_40]
+  0x10112C944  LDP             X28, X27, [SP,#0x60+var_50]
+  0x10112C948  ADD             SP, SP, #0x70 ; 'p'
+  0x10112C94C  RET
+  0x10112C950  SUB             X25, X25, #2
+  0x10112C954  ADD             X8, X25, W26,SXTW#1
+  0x10112C958  LDRH            W11, [X8]
+  0x10112C95C  CBZ             W11, loc_10112C9B0
+  0x10112C960  CMP             W11, #0x22 ; '"'
+  0x10112C964  B.NE            loc_10112C9C0
+  0x10112C968  ADD             X23, X8, #2
+  0x10112C96C  ADRL            X22, unk_10A89F394
+  0x10112C974  MOV             X24, X23
+  0x10112C978  LDRH            W8, [X24]
+  0x10112C97C  CBZ             W8, loc_10112CA5C
+  0x10112C980  MOV             X26, X24
+  0x10112C984  ADD             X24, X24, #2
+  0x10112C988  CMP             W8, #0x22 ; '"'
+  0x10112C98C  B.NE            loc_10112C978
+  0x10112C990  MOV             X0, X24
+  0x10112C994  MOV             X1, X22
+  0x10112C998  MOV             X2, #0
+  0x10112C99C  BL              sub_100FB5558
+  0x10112C9A0  CBNZ            W0, loc_10112C978
+  0x10112C9A4  MOV             X20, X19
+  0x10112C9A8  LDR             X19, [SP,#0x60+var_58]
+  0x10112C9AC  B               loc_10112CA98
+  0x10112C9B0  MOV             X9, X8
+  0x10112C9B4  MOV             X20, X19
+  0x10112C9B8  LDR             X19, [SP,#0x60+var_58]
+  0x10112C9BC  B               loc_10112C9F8
+  0x10112C9C0  MOV             W10, #1
+  0x10112C9C4  MOV             X12, #0x100002600
+  0x10112C9CC  MOV             X9, X8
+  0x10112C9D0  MOV             X20, X19
+  0x10112C9D4  LDR             X19, [SP,#0x60+var_58]
+  0x10112C9D8  CMP             W11, #0x20 ; ' '
+  0x10112C9DC  B.HI            loc_10112C9F8
+  0x10112C9E0  MOV             W11, W11
+  0x10112C9E4  LSL             X11, X10, X11
+  0x10112C9E8  TST             X11, X12
+  0x10112C9EC  B.EQ            loc_10112C9F8
+  0x10112C9F0  LDRH            W11, [X9,#2]!
+  0x10112C9F4  CBNZ            W11, loc_10112C9D8
+  0x10112C9F8  SUB             X9, X9, X8
+  0x10112C9FC  LSR             X9, X9, #1
+  0x10112CA00  ADD             X23, X8, W9,SXTW#1
+  0x10112CA04  ADRL            X8, asc_10A8C91B2; " "
+  0x10112CA0C  ADRL            X9, asc_10A8C91BC; ",) \r\n\t"
+  0x10112CA14  LDR             W10, [SP,#0x60+var_5C]
+  0x10112CA18  CMP             W10, #0
+  0x10112CA1C  CSEL            X11, X9, X8, NE
+  0x10112CA20  LDRH            W9, [X23]
+  0x10112CA24  MOV             X8, X23
+  0x10112CA28  CBZ             W9, loc_10112CA8C
+  0x10112CA2C  LDRH            W10, [X11],#2
+  0x10112CA30  CBZ             W10, loc_10112CA80
+  0x10112CA34  MOV             X8, X23
+  0x10112CA38  MOV             X12, X11
+  0x10112CA3C  MOV             X13, X10
+  0x10112CA40  CMP             W9, W13
+  0x10112CA44  B.EQ            loc_10112CA8C
+  0x10112CA48  LDRH            W13, [X12],#2
+  0x10112CA4C  CBNZ            W13, loc_10112CA40
+  0x10112CA50  LDRH            W9, [X8,#2]!
+  0x10112CA54  CBNZ            W9, loc_10112CA38
+  0x10112CA58  B               loc_10112CA8C
+  0x10112CA5C  MOV             W8, #0xFFFFFFFF
+  0x10112CA60  MOV             X9, X25
+  0x10112CA64  MOV             X20, X19
+  0x10112CA68  LDR             X19, [SP,#0x60+var_58]
+  0x10112CA6C  ADD             W8, W8, #1
+  0x10112CA70  LDRH            W10, [X9],#2
+  0x10112CA74  CBNZ            W10, loc_10112CA6C
+  0x10112CA78  ADD             X26, X25, W8,SXTW#1
+  0x10112CA7C  B               loc_10112CA98
+  0x10112CA80  MOV             X8, X23
+  0x10112CA84  LDRH            W9, [X8,#2]!
+  0x10112CA88  CBNZ            W9, loc_10112CA84
+  0x10112CA8C  SUB             X8, X8, X23
+  0x10112CA90  LSR             X8, X8, #1
+  0x10112CA94  ADD             X26, X23, W8,SXTW#1
+  0x10112CA98  SUB             W8, W21, #1
+  0x10112CA9C  SUB             X9, X26, X23
+  0x10112CAA0  LSR             X9, X9, #1
+  0x10112CAA4  CMP             W8, W9
+  0x10112CAA8  CSEL            W8, W8, W9, LT
+  0x10112CAAC  SBFIZ           X21, X8, #1, #0x20 ; ' '
+  0x10112CAB0  MOV             X0, X20; __dst
+  0x10112CAB4  MOV             X1, X23; __src
+  0x10112CAB8  MOV             X2, X21; __n
+  0x10112CABC  BL              _SDL_memcpy_0
+  0x10112CAC0  STRH            WZR, [X20,X21]
+  0x10112CAC4  CBZ             X19, loc_10112CACC
+  0x10112CAC8  STR             X26, [X19]
+  0x10112CACC  MOV             W0, #1
+  0x10112CAD0  B               loc_10112C930
+DIRECT_BRANCH_CALL_TARGETS=4
+  TARGET 0x100FB22D0 | FUNC 0x100FB22D0-0x100FB233C sub_100FB22D0
+  TARGET 0x100FB5558 | FUNC 0x100FB5558-0x100FB558C sub_100FB5558
+  TARGET 0x10112C930 | FUNC 0x10112C7E8-0x10112CAD4 sub_10112C7E8
+  TARGET 0x107C15DC4 | FUNC 0x107C15DC4-0x107C15DC8 _SDL_memcpy_0
+PSEUDOCODE
+__int64 __fastcall sub_10112C7E8(_WORD *a1, unsigned __int16 *a2, char *a3, int a4, int a5, char **a6)
+{
+  int v8; // w26
+  unsigned __int16 *v9; // x8
+  int v10; // t1
+  unsigned __int16 v12; // w8
+  unsigned __int16 *v13; // x10
+  int v14; // w9
+  int v15; // t1
+  __int64 v16; // x24
+  unsigned __int16 v18; // w28
+  __int16 v19; // w9
+  char v20; // w22
+  bool v21; // w8
+  unsigned __int16 *v22; // x25
+  int v23; // t1
+  unsigned __int16 v24; // w20
+  unsigned __int16 *v25; // x25
+  unsigned __int16 *v26; // x8
+  unsigned int v27; // w11
+  char *v28; // x23
+  char *v29; // x24
+  int v30; // w8
+  char *v31; // x26
+  char *v32; // x20
+  char **v33; // x19
+  unsigned __int16 *v34; // x9
+  unsigned int v35; // t1
+  const __int16 *v36; // x11
+  int v37; // w9
+  char *v38; // x8
+  int v39; // w10
+  const __int16 *v40; // x11
+  int v41; // t1
+  const __int16 *v42; // x12
+  int v43; // w13
+  int v44; // t1
+  int v45; // t1
+  int v46; // w8
+  unsigned __int16 *v47; // x9
+  int v48; // t1
+  int v49; // t1
+  int v50; // w8
+  size_t v51; // x21
+
+  if ( a4 == 0 )
+    return 0;
+  v8 = -1;
+  v9 = a2;
+  do
+  {
+    ++v8;
+    v10 = *v9++;
+  }
+  while ( v10 != 0 );
+  if ( a6 != nullptr )
+    *a6 = nullptr;
+  if ( a1 == nullptr || a2 == nullptr )
+    goto LABEL_33;
+  v12 = *a2;
+  if ( *a2 != 0 )
+  {
+    v13 = a2 + 1;
+    v14 = -1;
+    do
+    {
+      ++v14;
+      v15 = *v13++;
+    }
+    while ( v15 != 0 );
+    v16 = v14;
+  }
+  else
+  {
+    v16 = -1;
+  }
+  v18 = (unsigned __int16)(v12 - 123) >= 0xFFE6u ? v12 - 32 : *a2;
+  v19 = *a1;
+  if ( *a1 == 0 )
+  {
+LABEL_33:
+    *(_WORD *)a3 = 0;
+    return 0;
+  }
+  v20 = 0;
+  v21 = false;
+  v22 = a1 + 1;
+  while ( 1 )
+  {
+    v24 = (unsigned __int16)(v19 - 123) >= 0xFFE6u ? v19 - 32 : v19;
+    if ( (v20 & 1) == 0 && !v21 && v24 == v18 && (unsigned int)sub_100FB22D0(v22, a2 + 1, v16) == 0 )
+      break;
+    if ( v24 >= 0x41u )
+    {
+      if ( v24 <= 0x5Au )
+      {
+        v21 = true;
+        goto LABEL_20;
+      }
+    }
+    else if ( v24 < 0x30u )
+    {
+      v21 = false;
+      goto LABEL_20;
+    }
+    v21 = v24 < 0x3Au;
+LABEL_20:
+    v20 ^= v24 == 34;
+    v23 = *v22++;
+    v19 = v23;
+    if ( v23 == 0 )
+      goto LABEL_33;
+  }
+  v25 = v22 - 1;
+  v26 = &v25[v8];
+  v27 = *v26;
+  if ( *v26 != 0 )
+  {
+    if ( v27 == 34 )
+    {
+      v28 = (char *)(v26 + 1);
+      v29 = (char *)(v26 + 1);
+      while ( 1 )
+      {
+        v30 = *(unsigned __int16 *)v29;
+        if ( *(_WORD *)v29 == 0 )
+          break;
+        v31 = v29;
+        v29 += 2;
+        if ( v30 == 34 && (unsigned int)sub_100FB5558(v29, &unk_10A89F394, 0) == 0 )
+        {
+          v32 = a3;
+          v33 = a6;
+          goto LABEL_63;
+        }
+      }
+      v46 = -1;
+      v47 = v25;
+      v32 = a3;
+      v33 = a6;
+      do
+      {
+        ++v46;
+        v48 = *v47++;
+      }
+      while ( v48 != 0 );
+      v31 = (char *)&v25[v46];
+      goto LABEL_63;
+    }
+    v34 = &v25[v8];
+    v32 = a3;
+    v33 = a6;
+    do
+    {
+      if ( v27 > 0x20 )
+        break;
+      if ( ((1LL << v27) & 0x100002600LL) == 0 )
+        break;
+      v35 = v34[1];
+      ++v34;
+      v27 = v35;
+    }
+    while ( v35 != 0 );
+  }
+  else
+  {
+    v34 = &v25[v8];
+    v32 = a3;
+    v33 = a6;
+  }
+  v28 = (char *)&v26[(int)((unsigned __int64)((char *)v34 - (char *)v26) >> 1)];
+  if ( a5 != 0 )
+    v36 = L",) \r\n\t";
+  else
+    v36 = (const __int16 *)" ";
+  v37 = *(unsigned __int16 *)v28;
+  v38 = v28;
+  if ( *(_WORD *)v28 != 0 )
+  {
+    v41 = *(unsigned __int16 *)v36;
+    v40 = v36 + 1;
+    v39 = v41;
+    if ( v41 != 0 )
+    {
+      v38 = v28;
+LABEL_52:
+      v42 = v40;
+      v43 = v39;
+      while ( v37 != v43 )
+      {
+        v44 = *(unsigned __int16 *)v42++;
+        v43 = v44;
+        if ( v44 == 0 )
+        {
+          v45 = *((unsigned __int16 *)v38 + 1);
+          v38 += 2;
+          v37 = v45;
+          if ( v45 != 0 )
+            goto LABEL_52;
+          break;
+        }
+      }
+    }
+    else
+    {
+      v38 = v28;
+      do
+      {
+        v49 = *((unsigned __int16 *)v38 + 1);
+        v38 += 2;
+      }
+      while ( v49 != 0 );
+    }
+  }
+  v31 = &v28[2 * (int)((unsigned __int64)(v38 - v28) >> 1)];
+LABEL_63:
+  v50 = a4 - 1;
+  if ( a4 - 1 >= (int)((unsigned __int64)(v31 - v28) >> 1) )
+    v50 = (unsigned __int64)(v31 - v28) >> 1;
+  v51 = 2LL * v50;
+  SDL_memcpy_0(v32, v28, v51);
+  *(_WORD *)&v32[v51] = 0;
+  if ( v33 != nullptr )
+    *v33 = v31;
+  return 1;
+}
+
+
+========================================================================================================
+FUNCTION TARGET: GUID/key registry accessor candidate
+REQUESTED_EA=0x10110BC9C
+FUNCTION=0x10110BC9C-0x10110BCD4 | HYP_IAS_GuidKeyRegistry_GetSingleton | SEG=__text RANGE=0x100004000-0x109FD9FF0
+CALLERS=10
+  FROM 0x10237E670 | FUNC 0x10237E650 sub_10237E650 | BL              HYP_IAS_GuidKeyRegistry_GetSingleton
+  FROM 0x102381BEC | FUNC 0x1023819AC sub_1023819AC | BL              HYP_IAS_GuidKeyRegistry_GetSingleton
+  FROM 0x10238A57C | FUNC 0x10238A4D4 sub_10238A4D4 | BL              HYP_IAS_GuidKeyRegistry_GetSingleton
+  FROM 0x10238D258 | FUNC 0x10238D078 sub_10238D078 | BL              HYP_IAS_GuidKeyRegistry_GetSingleton
+  FROM 0x10238D6B8 | FUNC 0x10238D078 sub_10238D078 | BL              HYP_IAS_GuidKeyRegistry_GetSingleton
+  FROM 0x1023B191C | FUNC 0x1023B1870 sub_1023B1870 | BL              HYP_IAS_GuidKeyRegistry_GetSingleton
+  FROM 0x1023BAA7C | FUNC 0x1023BA954 HYP_IAS_ParseAndDispatchGuidKey | BL              HYP_IAS_GuidKeyRegistry_GetSingleton
+  FROM 0x1023C10CC | FUNC 0x1023C10B8 sub_1023C10B8 | BL              HYP_IAS_GuidKeyRegistry_GetSingleton
+  FROM 0x1023C1A30 | FUNC 0x1023C1964 sub_1023C1964 | BL              HYP_IAS_GuidKeyRegistry_GetSingleton
+  FROM 0x1023C1F28 | FUNC 0x1023C1D98 sub_1023C1D98 | BL              HYP_IAS_GuidKeyRegistry_GetSingleton
+DISASSEMBLY
+  0x10110BC9C  ADRL            X8, byte_10D1E4168
+  0x10110BCA4  LDARB           W8, [X8]
+  0x10110BCA8  TBZ             W8, #0, loc_10110BCB8
+  0x10110BCAC  ADRL            X0, unk_10D1E4560
+  0x10110BCB4  RET
+  0x10110BCB8  STP             X29, X30, [SP,#var_10]!
+  0x10110BCBC  MOV             X29, SP
+  0x10110BCC0  BL              sub_107C06660
+  0x10110BCC4  LDP             X29, X30, [SP+0x10+var_10],#0x10
+  0x10110BCC8  ADRL            X0, unk_10D1E4560
+  0x10110BCD0  RET
+DIRECT_BRANCH_CALL_TARGETS=1
+  TARGET 0x107C06660 | FUNC 0x107C06660-0x107C06664 sub_107C06660
+PSEUDOCODE
+void *__fastcall HYP_IAS_GuidKeyRegistry_GetSingleton(__int64 a1, __int64 a2)
+{
+  unsigned __int8 v2; // w8
+
+  v2 = atomic_load((unsigned __int8 *)&byte_10D1E4168);
+  if ( (v2 & 1) == 0 )
+    sub_107C06660(a1, a2);
+  return &unk_10D1E4560;
+}
+
+
+========================================================================================================
+FUNCTION TARGET: GUID/key registry store-and-notify
+REQUESTED_EA=0x10110B55C
+FUNCTION=0x10110B55C-0x10110B79C | HYP_IAS_GuidKeyRegistry_StoreAndNotify | SEG=__text RANGE=0x100004000-0x109FD9FF0
+CALLERS=2
+  FROM 0x10110B510 | FUNC 0x10110B414 HYP_IAS_GuidKeyRegistry_InitializeDefaultKey | BL              HYP_IAS_GuidKeyRegistry_StoreAndNotify
+  FROM 0x1023BAA88 | FUNC 0x1023BA954 HYP_IAS_ParseAndDispatchGuidKey | BL              HYP_IAS_GuidKeyRegistry_StoreAndNotify
+DISASSEMBLY
+  0x10110B55C  SUB             SP, SP, #0x60
+  0x10110B560  STP             X26, X25, [SP,#0x50+var_40]
+  0x10110B564  STP             X24, X23, [SP,#0x50+var_30]
+  0x10110B568  STP             X22, X21, [SP,#0x50+var_20]
+  0x10110B56C  STP             X20, X19, [SP,#0x50+var_10]
+  0x10110B570  STP             X29, X30, [SP,#0x50+var_s0]
+  0x10110B574  ADD             X29, SP, #0x50
+  0x10110B578  MOV             X20, X2
+  0x10110B57C  MOV             X21, X1
+  0x10110B580  MOV             X19, X0
+  0x10110B584  LDAXRB          W8, [X0]
+  0x10110B588  CBZ             W8, loc_10110B594
+  0x10110B58C  CLREX
+  0x10110B590  B               loc_10110B5A0
+  0x10110B594  MOV             W8, #1
+  0x10110B598  STXRB           W9, W8, [X19]
+  0x10110B59C  CBZ             W9, loc_10110B5A8
+  0x10110B5A0  MOV             X0, X19
+  0x10110B5A4  BL              sub_100F614F4
+  0x10110B5A8  MOV             X0, X21
+  0x10110B5AC  MOV             W1, #0x10
+  0x10110B5B0  BL              sub_100FF4528
+  0x10110B5B4  LDR             W8, [X19,#0x10]
+  0x10110B5B8  LDR             W9, [X19,#0x3C]
+  0x10110B5BC  CMP             W8, W9
+  0x10110B5C0  B.EQ            loc_10110B620
+  0x10110B5C4  ADD             X8, X19, #0x40 ; '@'
+  0x10110B5C8  LDR             X9, [X19,#0x48]
+  0x10110B5CC  CMP             X9, #0
+  0x10110B5D0  CSEL            X8, X8, X9, EQ
+  0x10110B5D4  LDR             W9, [X19,#0x50]
+  0x10110B5D8  SUB             W9, W9, #1
+  0x10110B5DC  AND             W9, W9, W0
+  0x10110B5E0  LDR             W10, [X8,W9,UXTW#2]
+  0x10110B5E4  CMN             W10, #1
+  0x10110B5E8  B.EQ            loc_10110B620
+  0x10110B5EC  LDUR            X8, [X19,#8]
+  0x10110B5F0  LDR             Q0, [X21]
+  0x10110B5F4  MOV             W9, #0x38 ; '8'
+  0x10110B5F8  SMADDL          X10, W10, W9, X8
+  0x10110B5FC  LDR             Q1, [X10]
+  0x10110B600  CMEQ            V1.4S, V1.4S, V0.4S
+  0x10110B604  MVN             V1.16B, V1.16B
+  0x10110B608  UMAXV           S1, V1.4S
+  0x10110B60C  FMOV            W11, S1
+  0x10110B610  TBZ             W11, #0, loc_10110B730
+  0x10110B614  LDR             W10, [X10,#0x30]
+  0x10110B618  CMN             W10, #1
+  0x10110B61C  B.NE            loc_10110B5F8
+  0x10110B620  STP             X21, X20, [SP,#0x50+var_50]
+  0x10110B624  ADD             X0, X19, #8
+  0x10110B628  MOV             X1, SP
+  0x10110B62C  MOV             X2, #0
+  0x10110B630  BL              sub_10112598C
+  0x10110B634  LDXRB           W8, [X19]
+  0x10110B638  CMP             W8, #1
+  0x10110B63C  B.NE            loc_10110B65C
+  0x10110B640  STLXRB          W8, WZR, [X19]
+  0x10110B644  CBNZ            W8, loc_10110B660
+  0x10110B648  MOV             X22, X19
+  0x10110B64C  LDR             X9, [X22,#0x58]!
+  0x10110B650  LDRSW           X23, [X22,#8]
+  0x10110B654  CBNZ            W23, loc_10110B678
+  0x10110B658  B               loc_10110B770
+  0x10110B65C  CLREX
+  0x10110B660  MOV             X0, X19
+  0x10110B664  BL              sub_100F615E4
+  0x10110B668  MOV             X22, X19
+  0x10110B66C  LDR             X9, [X22,#0x58]!
+  0x10110B670  LDRSW           X23, [X22,#8]
+  0x10110B674  CBZ             W23, loc_10110B770
+  0x10110B678  LSL             X8, X23, #4
+  0x10110B67C  ADD             X9, X9, #8
+  0x10110B680  B               loc_10110B690
+  0x10110B684  ADD             X9, X9, #0x10
+  0x10110B688  SUBS            X8, X8, #0x10
+  0x10110B68C  B.EQ            loc_10110B770
+  0x10110B690  LDR             W10, [X9]
+  0x10110B694  CBZ             W10, loc_10110B684
+  0x10110B698  LDUR            X10, [X9,#-8]
+  0x10110B69C  CBZ             X10, loc_10110B684
+  0x10110B6A0  LDR             W8, [X19,#0x6C]
+  0x10110B6A4  ADD             W9, W8, #1
+  0x10110B6A8  STR             W9, [X19,#0x6C]
+  0x10110B6AC  CMP             W23, #1
+  0x10110B6B0  B.LT            loc_10110B76C
+  0x10110B6B4  MOV             W24, #0
+  0x10110B6B8  B               loc_10110B6C8
+  0x10110B6BC  MOV             W24, #1
+  0x10110B6C0  SUBS            X23, X23, #1
+  0x10110B6C4  B.LS            loc_10110B78C
+  0x10110B6C8  LSL             X25, X23, #4
+  0x10110B6CC  LDR             X8, [X22]
+  0x10110B6D0  ADD             X8, X8, X25
+  0x10110B6D4  LDUR            W9, [X8,#-8]
+  0x10110B6D8  CBZ             W9, loc_10110B6BC
+  0x10110B6DC  LDUR            X0, [X8,#-0x10]
+  0x10110B6E0  CBZ             X0, loc_10110B6BC
+  0x10110B6E4  LDR             X8, [X0]
+  0x10110B6E8  LDR             X8, [X8,#0x68]
+  0x10110B6EC  MOV             X1, X21
+  0x10110B6F0  MOV             X2, X20
+  0x10110B6F4  BLR             X8
+  0x10110B6F8  CBZ             W0, loc_10110B6BC
+  0x10110B6FC  SUB             X23, X23, #1
+  0x10110B700  ADD             X8, X23, #1
+  0x10110B704  SUB             X25, X25, #0x10
+  0x10110B708  CMP             X8, #1
+  0x10110B70C  B.HI            loc_10110B6CC
+  0x10110B710  LDR             W8, [X19,#0x6C]
+  0x10110B714  SUB             W8, W8, #1
+  0x10110B718  STR             W8, [X19,#0x6C]
+  0x10110B71C  TBZ             W24, #0, loc_10110B770
+  0x10110B720  MOV             X0, X22
+  0x10110B724  MOV             W1, #0
+  0x10110B728  BL              sub_100F9F588
+  0x10110B72C  B               loc_10110B770
+  0x10110B730  LDXRB           W8, [X19]
+  0x10110B734  CMP             W8, #1
+  0x10110B738  B.NE            loc_10110B748
+  0x10110B73C  STLXRB          W8, WZR, [X19]
+  0x10110B740  CBNZ            W8, loc_10110B74C
+  0x10110B744  B               loc_10110B770
+  0x10110B748  CLREX
+  0x10110B74C  MOV             X0, X19
+  0x10110B750  LDP             X29, X30, [SP,#0x50+var_s0]
+  0x10110B754  LDP             X20, X19, [SP,#0x50+var_10]
+  0x10110B758  LDP             X22, X21, [SP,#0x50+var_20]
+  0x10110B75C  LDP             X24, X23, [SP,#0x50+var_30]
+  0x10110B760  LDP             X26, X25, [SP,#0x50+var_40]
+  0x10110B764  ADD             SP, SP, #0x60 ; '`'
+  0x10110B768  B               sub_100F615E4
+  0x10110B76C  STR             W8, [X19,#0x6C]
+  0x10110B770  LDP             X29, X30, [SP,#0x50+var_s0]
+  0x10110B774  LDP             X20, X19, [SP,#0x50+var_10]
+  0x10110B778  LDP             X22, X21, [SP,#0x50+var_20]
+  0x10110B77C  LDP             X24, X23, [SP,#0x50+var_30]
+  0x10110B780  LDP             X26, X25, [SP,#0x50+var_40]
+  0x10110B784  ADD             SP, SP, #0x60 ; '`'
+  0x10110B788  RET
+  0x10110B78C  LDR             W8, [X19,#0x6C]
+  0x10110B790  SUB             W8, W8, #1
+  0x10110B794  STR             W8, [X19,#0x6C]
+  0x10110B798  B               loc_10110B720
+DIRECT_BRANCH_CALL_TARGETS=6
+  TARGET 0x100F614F4 | FUNC 0x100F614F4-0x100F615E4 sub_100F614F4
+  TARGET 0x100F615E4 | FUNC 0x100F615E4-0x100F61658 sub_100F615E4
+  TARGET 0x100F9F588 | FUNC 0x100F9F588-0x100F9F718 sub_100F9F588
+  TARGET 0x100FF4528 | FUNC 0x100FF4528-0x100FF48FC sub_100FF4528
+  TARGET 0x10110B720 | FUNC 0x10110B55C-0x10110B79C HYP_IAS_GuidKeyRegistry_StoreAndNotify
+  TARGET 0x10112598C | FUNC 0x10112598C-0x101125AF4 sub_10112598C
+PSEUDOCODE
+_DWORD *__fastcall HYP_IAS_GuidKeyRegistry_StoreAndNotify(__int64 a1, int32x4_t *a2, __int64 a3)
+{
+  int v6; // w8
+  _DWORD *result; // x0
+  __int64 v8; // x8
+  __int32 v9; // w10
+  int32x4_t *v10; // x10
+  int v11; // w8
+  __int64 v12; // x9
+  _DWORD *v13; // x22
+  unsigned __int64 v14; // x23
+  __int64 v15; // x8
+  _DWORD *i; // x9
+  int v17; // w8
+  char v18; // w24
+  __int64 v20; // x25
+  __int64 v21; // x8
+  __int64 v22; // x0
+  int v23; // w8
+  _QWORD v24[2]; // [xsp+0h] [xbp-50h] BYREF
+
+  v6 = __ldaxr((unsigned __int8 *)a1);
+  if ( v6 != 0 )
+  {
+    __clrex();
+LABEL_4:
+    sub_100F614F4(a1);
+    goto LABEL_5;
+  }
+  if ( __stxr(1u, (unsigned __int8 *)a1) != 0 )
+    goto LABEL_4;
+LABEL_5:
+  result = (_DWORD *)sub_100FF4528(a2, 16);
+  if ( *(_DWORD *)(a1 + 16) != *(_DWORD *)(a1 + 60) )
+  {
+    v8 = a1 + 64;
+    if ( *(_QWORD *)(a1 + 72) != 0 )
+      v8 = *(_QWORD *)(a1 + 72);
+    v9 = *(_DWORD *)(v8 + 4LL * ((*(_DWORD *)(a1 + 80) - 1) & (unsigned int)result));
+    if ( v9 != -1 )
+    {
+      while ( 1 )
+      {
+        v10 = (int32x4_t *)(*(_QWORD *)(a1 + 8) + 56LL * v9);
+        if ( (vmaxvq_u32((uint32x4_t)vmvnq_s8((int8x16_t)vceqq_s32(*v10, *a2))) & 1) == 0 )
+          break;
+        v9 = v10[3].i32[0];
+        if ( v9 == -1 )
+          goto LABEL_11;
+      }
+      v23 = __ldxr((unsigned __int8 *)a1);
+      if ( v23 == 1 )
+      {
+        if ( __stlxr(0, (unsigned __int8 *)a1) == 0 )
+          return result;
+      }
+      else
+      {
+        __clrex();
+      }
+      return (_DWORD *)sub_100F615E4(a1);
+    }
+  }
+LABEL_11:
+  v24[0] = a2;
+  v24[1] = a3;
+  result = (_DWORD *)sub_10112598C(a1 + 8, v24, 0);
+  v11 = __ldxr((unsigned __int8 *)a1);
+  if ( v11 == 1 )
+  {
+    if ( __stlxr(0, (unsigned __int8 *)a1) == 0 )
+    {
+      v13 = (_DWORD *)(a1 + 88);
+      v12 = *(_QWORD *)(a1 + 88);
+      v14 = *(int *)(a1 + 96);
+      if ( (_DWORD)v14 == 0 )
+        return result;
+      goto LABEL_17;
+    }
+  }
+  else
+  {
+    __clrex();
+  }
+  result = (_DWORD *)sub_100F615E4(a1);
+  v13 = (_DWORD *)(a1 + 88);
+  v12 = *(_QWORD *)(a1 + 88);
+  v14 = *(int *)(a1 + 96);
+  if ( (_DWORD)v14 == 0 )
+    return result;
+LABEL_17:
+  v15 = 16 * v14;
+  for ( i = (_DWORD *)(v12 + 8); *i == 0 || *((_QWORD *)i - 1) == 0; i += 4 )
+  {
+    v15 -= 16;
+    if ( v15 == 0 )
+      return result;
+  }
+  v17 = *(_DWORD *)(a1 + 108);
+  *(_DWORD *)(a1 + 108) = v17 + 1;
+  if ( (int)v14 < 1 )
+  {
+    *(_DWORD *)(a1 + 108) = v17;
+  }
+  else
+  {
+    v18 = 0;
+LABEL_25:
+    v20 = 16 * v14;
+    do
+    {
+      v21 = *(_QWORD *)v13 + v20;
+      if ( *(_DWORD *)(v21 - 8) == 0
+        || (v22 = *(_QWORD *)(v21 - 16)) == 0
+        || (_DWORD)(result = (_DWORD *)(*(__int64 (__fastcall **)(__int64, int32x4_t *, __int64))(*(_QWORD *)v22 + 104LL))(
+                                         v22,
+                                         a2,
+                                         a3)) == 0 )
+      {
+        v18 = 1;
+        if ( v14-- > 1 )
+          goto LABEL_25;
+        --*(_DWORD *)(a1 + 108);
+        return sub_100F9F588(v13, 0);
+      }
+      --v14;
+      v20 -= 16;
+    }
+    while ( v14 + 1 > 1 );
+    --*(_DWORD *)(a1 + 108);
+    if ( (v18 & 1) == 0 )
+      return result;
+    return sub_100F9F588(v13, 0);
+  }
+  return result;
+}
+
+
+========================================================================================================
+FUNCTION TARGET: hexadecimal key-value decoder candidate
+REQUESTED_EA=0x1010CB598
+FUNCTION=0x1010CB598-0x1010CB6A4 | sub_1010CB598 | SEG=__text RANGE=0x100004000-0x109FD9FF0
+CALLERS=10
+  FROM 0x1023BA9CC | FUNC 0x1023BA954 HYP_IAS_ParseAndDispatchGuidKey | BL              sub_1010CB598
+  FROM 0x104BFDA84 | FUNC 0x104BFDA64 sub_104BFDA64 | BL              sub_1010CB598
+  FROM 0x104C09788 | FUNC 0x104C0926C sub_104C0926C | BL              sub_1010CB598
+  FROM 0x104C0CF04 | FUNC 0x104C0CCAC sub_104C0CCAC | BL              sub_1010CB598
+  FROM 0x104C0D13C | FUNC 0x104C0D0C8 sub_104C0D0C8 | BL              sub_1010CB598
+  FROM 0x104C2D188 | FUNC 0x104C2CF30 sub_104C2CF30 | BL              sub_1010CB598
+  FROM 0x104FF94E8 | FUNC 0x104FF9480 HYP_Pak_RegisterNonzeroGuidKey | BL              sub_1010CB598
+  FROM 0x106899434 | FUNC 0x106899360 sub_106899360 | BL              sub_1010CB598
+  FROM 0x107070160 | FUNC 0x10707006C sub_10707006C | BL              sub_1010CB598
+  FROM 0x1080DA7A4 | FUNC 0x1080DA328 sub_1080DA328 | BL              sub_1010CB598
+DISASSEMBLY
+  0x1010CB598  STP             X24, X23, [SP,#-0x10+var_30]!
+  0x1010CB59C  STP             X22, X21, [SP,#0x30+var_20]
+  0x1010CB5A0  STP             X20, X19, [SP,#0x30+var_10]
+  0x1010CB5A4  STP             X29, X30, [SP,#0x30+var_s0]
+  0x1010CB5A8  ADD             X29, SP, #0x30
+  0x1010CB5AC  MOV             X19, X2
+  0x1010CB5B0  MOV             X20, X1
+  0x1010CB5B4  MOV             X21, X0
+  0x1010CB5B8  LDR             W8, [X0,#8]
+  0x1010CB5BC  CBZ             W8, loc_1010CB604
+  0x1010CB5C0  SUBS            W8, W8, #1
+  0x1010CB5C4  B.EQ            loc_1010CB604
+  0x1010CB5C8  LDR             X9, [X21]
+  0x1010CB5CC  SUB             X9, X9, #2
+  0x1010CB5D0  LDRH            W10, [X9,X8,LSL#1]
+  0x1010CB5D4  CMP             W10, #0x3D ; '='
+  0x1010CB5D8  B.NE            loc_1010CB5E4
+  0x1010CB5DC  SUB             X8, X8, #1
+  0x1010CB5E0  CBNZ            X8, loc_1010CB5D0
+  0x1010CB5E4  LSR             W9, W8, #2
+  0x1010CB5E8  ADD             W9, W9, W9,LSL#1
+  0x1010CB5EC  AND             W8, W8, #3
+  0x1010CB5F0  ADD             W10, W9, #2
+  0x1010CB5F4  CMP             W8, #3
+  0x1010CB5F8  CSEL            W9, W10, W9, EQ
+  0x1010CB5FC  CMP             W8, #2
+  0x1010CB600  CINC            W8, W9, EQ
+  0x1010CB604  LDRSW           X22, [X20,#8]
+  0x1010CB608  CMP             W8, W22
+  0x1010CB60C  B.LE            loc_1010CB648
+  0x1010CB610  SUB             W23, W8, W22
+  0x1010CB614  STR             W8, [X20,#8]
+  0x1010CB618  LDR             W8, [X20,#0xC]
+  0x1010CB61C  SUB             W8, W8, W22
+  0x1010CB620  CMP             W23, W8
+  0x1010CB624  B.LS            loc_1010CB634
+  0x1010CB628  MOV             X0, X20
+  0x1010CB62C  MOV             X1, X22
+  0x1010CB630  BL              sub_100F69754
+  0x1010CB634  LDR             X8, [X20]
+  0x1010CB638  SXTW            X1, W23; size_t
+  0x1010CB63C  ADD             X0, X8, X22; void *
+  0x1010CB640  BL              j__bzero
+  0x1010CB644  B               loc_1010CB660
+  0x1010CB648  TBNZ            W8, #0x1F, loc_1010CB69C
+  0x1010CB64C  CMP             W8, W22
+  0x1010CB650  B.GE            loc_1010CB660
+  0x1010CB654  STR             W8, [X20,#8]
+  0x1010CB658  MOV             X0, X20
+  0x1010CB65C  BL              sub_100F9F200
+  0x1010CB660  LDR             W8, [X21,#8]
+  0x1010CB664  LDR             X9, [X21]
+  0x1010CB668  ADRL            X10, word_10A89FC26
+  0x1010CB670  CMP             W8, #0
+  0x1010CB674  CSEL            X0, X10, X9, EQ
+  0x1010CB678  SUBS            W8, W8, #1
+  0x1010CB67C  CSEL            W1, WZR, W8, CC
+  0x1010CB680  LDR             X2, [X20]
+  0x1010CB684  MOV             X3, X19
+  0x1010CB688  LDP             X29, X30, [SP,#0x30+var_s0]
+  0x1010CB68C  LDP             X20, X19, [SP,#0x30+var_10]
+  0x1010CB690  LDP             X22, X21, [SP,#0x30+var_20]
+  0x1010CB694  LDP             X24, X23, [SP+0x30+var_30],#0x40
+  0x1010CB698  B               sub_1010CB438
+  0x1010CB69C  MOV             W0, W8
+  0x1010CB6A0  BL              sub_100F83470
+DIRECT_BRANCH_CALL_TARGETS=6
+  TARGET 0x100F69754 | FUNC 0x100F69754-0x100F697E8 sub_100F69754
+  TARGET 0x100F83470 | FUNC 0x100F83470-0x100F83498 sub_100F83470
+  TARGET 0x100F9F200 | FUNC 0x100F9F200-0x100F9F284 sub_100F9F200
+  TARGET 0x1010CB438 | FUNC 0x1010CB438-0x1010CB598 sub_1010CB438
+  TARGET 0x1010CB660 | FUNC 0x1010CB598-0x1010CB6A4 sub_1010CB598
+  TARGET 0x107C15A2C | FUNC 0x107C15A2C-0x107C15A30 j__bzero
+PSEUDOCODE
+__int64 __fastcall sub_1010CB598(__int64 a1, __int64 a2, __int64 a3)
+{
+  __int64 v6; // x8
+  unsigned int v7; // w9
+  int v8; // w8
+  __int64 v9; // x22
+  int v10; // w23
+  int v11; // w8
+  __int16 *v12; // x0
+  bool v13; // cf
+  unsigned int v14; // w8
+  __int64 v15; // x1
+
+  LODWORD(v6) = *(_DWORD *)(a1 + 8);
+  if ( (_DWORD)v6 != 0 )
+  {
+    v6 = (unsigned int)(v6 - 1);
+    if ( (_DWORD)v6 != 0 )
+    {
+      do
+      {
+        if ( *(_WORD *)(*(_QWORD *)a1 - 2LL + 2 * v6) != 61 )
+          break;
+        --v6;
+      }
+      while ( v6 != 0 );
+      v7 = 3 * ((unsigned int)v6 >> 2);
+      v8 = v6 & 3;
+      if ( v8 == 3 )
+        v7 += 2;
+      if ( v8 == 2 )
+        LODWORD(v6) = v7 + 1;
+      else
+        LODWORD(v6) = v7;
+    }
+  }
+  v9 = *(int *)(a2 + 8);
+  if ( (int)v6 <= (int)v9 )
+  {
+    if ( (v6 & 0x80000000) != 0 )
+      sub_100F83470((unsigned int)v6);
+    if ( (int)v6 < (int)v9 )
+    {
+      *(_DWORD *)(a2 + 8) = v6;
+      sub_100F9F200(a2);
+    }
+  }
+  else
+  {
+    v10 = v6 - v9;
+    *(_DWORD *)(a2 + 8) = v6;
+    if ( (int)v6 - (int)v9 > (unsigned int)(*(_DWORD *)(a2 + 12) - v9) )
+      sub_100F69754(a2);
+    j__bzero((void *)(*(_QWORD *)a2 + v9), v10);
+  }
+  v11 = *(_DWORD *)(a1 + 8);
+  if ( v11 != 0 )
+    v12 = *(__int16 **)a1;
+  else
+    v12 = &word_10A89FC26;
+  v13 = v11 != 0;
+  v14 = v11 - 1;
+  if ( v13 )
+    v15 = v14;
+  else
+    v15 = 0;
+  return sub_1010CB438(v12, v15, *(_QWORD *)a2, a3);
+}
+
+
+========================================================================================================
+SUMMARY
+========================================================================================================
+TARGET_FUNCTION_COUNT=9
+DISCOVERED_FUNCTIONS=247
+NOTE=HYP_ labels in the existing IDB remain hypotheses unless this trace confirms them.
