@@ -54,9 +54,7 @@ The follow-up IDA trace narrowed the next source search to the app bundle itself
 4. **Decoder confirmed:** `0x1010CB438` uses Base64 alphabet lookup tables, rejects invalid symbols and impossible Base64 lengths, and handles trailing `=` padding. `0x1010CB598` is its output-size/allocation wrapper. Do not label this path hex.
 5. `0x1010D65E8` and `0x1010D69AC` are case-insensitive hashed config-entry lookup helpers used by the Cloud parser; they do not themselves identify the storage source.
 
-**Next operation:** perform a read-only search inside the exact installed `SilverPalaceClient` app bundle identified by bundle ID `com.elementagames.silverpalace.apple.app`. Search loose text/config resources for `IoStoreOnDemand.ini`, the `[Cloud]` section, `C=`, and `Ias.EncryptionKey=`. Exclude Paks/UTOC/UCAS and never print values after the GUID separator. Record matching GUIDs and source file paths only. A matching GUID is a lead, not a recovered key; exact target-UTOC `TestAesKey` and mount validation remain mandatory.
-
-Do not return to blind core scanning. Do not attach to the game, read live memory, patch the executable, or change the IDB without a separate justified operation. A future IDA probe must be incremental and reuse existing IDB names. IDAPython reports must be named `IDA_*.txt` and written directly to `~/SilverPalaceMapInventory/ida_map_recon/` for the existing `send_ida_report.sh` helper. The `/tmp` report + terminal-log + `gh` auto-archive contract in `REPOSITORY_RULES.md` applies to Terminal probes, not this IDA-specific sender workflow. Run the applicable pre-delivery checks before giving the user a command.
+**Next operation:** the exact installed app bundle has now been scanned for bounded loose text/config resources; do not repeat that pass or broaden the search into Paks. Continue with the targeted IDA trace described at the end of this worklog to resolve the exact relative path and the producer/source of the global `Ias.*` configuration string. Do not attach to the game, read live memory, patch the executable, or change the IDB without a separate justified operation. A future IDA probe must be incremental and reuse existing IDB names. IDAPython reports must be named `IDA_*.txt` and written directly to `~/SilverPalaceMapInventory/ida_map_recon/` for the existing `send_ida_report.sh` helper. The `/tmp` report + terminal-log + `gh` auto-archive contract in `REPOSITORY_RULES.md` applies to Terminal probes, not this IDA-specific sender workflow. Run the applicable pre-delivery checks before giving the user a command.
 
 ## Archive history and repository notes
 
@@ -187,3 +185,20 @@ Next concrete IDA operation (no file/core sweep):
 3. Inspect `0x104A3DE18` around the `FConfigCacheIni::InitializeConfigSystem` / `IoStoreOnDemand` string references and the `HYP_IoStoreOnDemand_ProcessConfig` call site. Establish the exact filename/relative path passed to the bundle-path helpers and whether the file is loaded from the app bundle, synthesized, or copied from another config source.
 4. Only after the provider/path is confirmed, search that exact source location or producer for the two target GUIDs. No full-core rescan, Paks-wide sweep, process attachment, live-memory read, byte patch, or AES-key-byte output.
 
+
+
+## Prepared targeted IDA trace — IoStore path composition and config source (2026-12-27)
+
+Source: [ida_iostore_path_config_source_trace.py](../source/tools/map_asset_inventory/chest_probe/ida/ida_iostore_path_config_source_trace.py), blob `e132567eefb15a9505d49ad85655cc3cdccc9e26`.
+
+The exact app-bundle loose-text scan is complete and bounded; its negative result is documented above. This incremental follow-up is intended to answer the unresolved static questions without another filesystem sweep:
+
+- `0x100F87120` and `0x100F84DBC`: inspect the string-append/initialization helpers used by `sub_1011373A0`, so the relative path passed to the `NSBundle.mainBundle.bundlePath` file helpers can be established exactly rather than inferred from the labels `Cloud` and `IoStoreOnDemand.ini`.
+- `0x101071CF0`: inspect the lazy initializer called by `0x1010C31DC`, alongside its associated static data and guard/object xrefs.
+- `0x10112C7E8`: inspect the backend called by the existing `HYP_Config_QueryStringSetting` wrapper at `0x10112CCCC`; this is the next layer toward identifying the source object populated by the configuration system.
+- `0x104A3DE18`: inspect the startup/configuration initialization candidate identified by the prior string/xref investigation.
+- The script includes the existing path-construction and lazy-accessor callsite instruction windows to preserve argument/stack context.
+
+The script is read-only: it does not rename or comment IDB functions, patch bytes, attach to the game, read live memory, scan a core, or extract AES-key bytes. It writes one `IDA_*.txt` report to the existing `~/SilverPalaceMapInventory/ida_map_recon/` directory. Run it in the already-open persistent IDB via **File → Script file…**. Use the existing IDA report sender afterward; do not use the Terminal-probe uploader for this report.
+
+No function rename manifest changes are included because this probe has not yet established new function semantics or applied IDB naming changes.
