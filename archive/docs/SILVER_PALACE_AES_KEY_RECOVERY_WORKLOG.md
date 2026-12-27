@@ -314,3 +314,40 @@ The read-only-binary probe targets:
 Its only rename delta is 0x1014899EC → IOS_AssembleCommandLine (confirmed from its complete construction, override, append, and diagnostic behavior). The probe does not reapply the historical manifest, attach to the game, read live memory, patch bytes, scan a core, or extract AES-key bytes.
 
 After syncing ~/neznay, run it in the already-open IDA database through **File → Script file…**. The report is written to the existing ~/SilverPalaceMapInventory/ida_map_recon/ directory. Transfer it with the canonical sender script recorded in IDA_SCRIPT_AND_REPORT_TRANSFER.md.
+
+## iOS command-line settings and file input provenance — follow-up (2026-12-27 17:55)
+
+Source: [IDA_IOS_CommandLine_Config_Provenance_Trace_20261227_175453_upload_20261227_175531_31021.txt](../reports/ida/IDA_IOS_CommandLine_Config_Provenance_Trace_20261227_175453_upload_20261227_175531_31021.txt), blob `0816ffbd62e068343cf946ef47bff57a4b931579`.
+
+### Confirmed findings
+
+- The IDA rename delta from the preceding probe was applied successfully: `0x1014899EC` → `IOS_AssembleCommandLine` (`RENAMED=1`, collisions/missing/failures all zero, one function comment added).
+- `0x10107D4EC` calls `+[NSUserDefaults standardUserDefaults]`, constructs a lookup key through `0x10107D44C`, calls `-[NSUserDefaults fb_objectForKey:]`, converts the returned string object to UTF-16, and returns whether a value was found. Consequently, the `ReplacementCL` and `AppendCL` settings queried under section `I` are sourced through iOS user defaults, not directly from `Cloud/IoStoreOnDemand.ini`.
+- The exact composed user-defaults key is still unknown because the body of `0x10107D44C` has not yet been inspected. The settings' population/setter path and actual stored values are also unverified; do not infer a preference plist path or key spelling yet.
+- The process-start function `0x104A39F88` builds `qword_10D57DD28` from its real `argv[1...]` entries: it iterates the argument vector, converts each argument to UTF-16, joins them, then stores the resulting string at `0x10D57DD28`. This is not an independent configuration provider.
+- Immediately before the boot call to `IOS_AssembleCommandLine` at `0x104A3A0F8`, `start` zeroes the local two-word argument structure at `0x104A3A0F0`. Thus the builder's `a1` input is empty on this primary boot path. Its two other calls are in `-[IOSAppDelegate handleOpenURL:sourceApplication:annotation:]` and belong to the separate URL callback path.
+- `0x1014965A0` converts its supplied UTF-16 path to a C string, opens it with `fopen(..., "r")`, reads the first line with `fgets`, strips trailing newline characters, converts that line back to UTF-16, and appends it to the global command line through `0x1010CBDCC`. The caller prepares paths from `NSBundle.mainBundle.bundlePath` and the Documents directory, with a `sandboxReceipt`-dependent choice between them. The exact final filename/path semantics still need to be established by tracing the path helper and the input to this routine.
+- No actual `Ias.EncryptionKey` or `Ias.TocUrl` value was extracted. No AES-key bytes were printed, and the two outstanding target GUID mappings remain unresolved.
+
+### IDA rename registry updated
+
+The cumulative registry now contains 123 entries and records `IOS_AssembleCommandLine` from the successful delta. The registry source metadata points to this probe/report pair.
+
+### Prepared next IDA trace — settings key and command-line file path
+
+Source: [ida_ios_commandline_setting_file_provider_trace.py](../source/tools/map_asset_inventory/chest_probe/ida/ida_ios_commandline_setting_file_provider_trace.py), commit `7e87acfe436c6df43760de712f42e73a01858260`, blob `5d922d8a14b04fc01f92390c4026ad3a95e14b79`.
+
+The read-only IDAPython probe inspects:
+- `0x10107D44C` and `0x10107D4EC` to establish the exact user-defaults key composition and retrieval contract;
+- callers of the user-defaults helper, including `0x100FA6FCC` and `0x100FB0328`;
+- `0x1014965A0`, `0x100FB2AA8`, and `0x100F86CEC` to resolve the exact path passed to `fopen` and whether the path helpers append any filename component;
+- the startup `argv` builder, URL callback path, file-read/append callsites, user-defaults setter/getter selector references, and the already identified global command-line buffers.
+
+Its three-entry incremental rename delta is:
+- `0x10107D4EC` → `IOS_UserDefaults_GetStringForSectionKey` (confirmed);
+- `0x1014965A0` → `IOS_AppendCommandLineFileContents` (confirmed);
+- `0x1010CBDCC` → `CommandLine_AppendText` (confirmed).
+
+The probe does not reapply the historical manifest, attach to the game, read live memory, patch executable bytes, scan a core, or extract AES-key bytes. The new script was committed and read back from GitHub. It has not yet been run in the persistent IDB. After syncing `~/neznay`, run it in the already-open IDA database with **File → Script file…**. Its report goes to the existing `~/SilverPalaceMapInventory/ida_map_recon/` directory and is transferred with the canonical sender:
+`$HOME/neznay/archive/source/tools/map_asset_inventory/chest_probe/ida/send_ida_report.sh`.
+
