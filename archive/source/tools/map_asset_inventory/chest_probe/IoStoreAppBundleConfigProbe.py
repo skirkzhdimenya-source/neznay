@@ -306,7 +306,53 @@ def scan_apps(apps: list[dict], root_notes: list[str], run_id: str) -> tuple[str
     return "\n".join(out) + "\n", 0
 
 
+def self_test() -> None:
+    with tempfile.TemporaryDirectory(prefix="iostore-app-bundle-selftest-") as temp:
+        root = Path(temp) / "Applications"
+        root.mkdir()
+        app = root / "unrelated-folder-name.app"
+        app.mkdir()
+        (app / "SilverPalaceClient").write_bytes(b"fixture executable")
+        with (app / "Info.plist").open("wb") as f:
+            plistlib.dump({"CFBundleIdentifier": "fixture.identifier", "CFBundleExecutable": EXECUTABLE}, f)
+        (app / "IoStoreOnDemand.ini").write_text(
+            "[Cloud]\\nC=3455B7BA4BBC2BC46365C39BE37765EB:TEST_SECRET_NOT_TO_LEAK\\nDistributionUrl=https://example.invalid/path\\n",
+            encoding="utf-8",
+        )
+        paks = app / "Paks"
+        paks.mkdir()
+        (paks / "hidden.ini").write_text("[Cloud]\\nC=37866CFC47150995B7423487A04AF9E9:PAK_SECRET_NOT_TO_LEAK\\n", encoding="utf-8")
+        alias = root / "SilverPalaceAlias.app"
+        alias.symlink_to(app, target_is_directory=True)
+        apps, roots = discover_apps([root])
+        if len(apps) != 1:
+            raise RuntimeError(f"SELF_TEST app discovery failed: {len(apps)}")
+        report, status = scan_apps(apps, roots, "SELFTEST")
+        required = (
+            "APP_BUNDLE_COUNT=1",
+            "EXACT_IOSTORE_ON_DEMAND_INI_COUNT=1",
+            "GUIDS=3455B7BA4BBC2BC46365C39BE37765EB",
+            "TARGET_GUID_3455B7BA4BBC2BC46365C39BE37765EB_PRESENT=YES",
+        )
+        for item in required:
+            if item not in report:
+                raise RuntimeError(f"SELF_TEST missing marker: {item}")
+        for forbidden in ("TEST_SECRET_NOT_TO_LEAK", "PAK_SECRET_NOT_TO_LEAK", str(paks / "hidden.ini")):
+            if forbidden in report:
+                raise RuntimeError(f"SELF_TEST redaction/exclusion failed: {forbidden}")
+        if status != 0:
+            raise RuntimeError(f"SELF_TEST unexpected probe status: {status}")
+    print("SELF_TEST=PASS")
+    print("APP_DISCOVERY_BY_EXECUTABLE=PASS")
+    print("SYMLINK_DEDUPLICATION=PASS")
+    print("CLOUD_GUID_EXTRACTION=PASS")
+    print("AES_VALUE_REDACTION=PASS")
+    print("PAKS_EXCLUSION=PASS")
+
 def main() -> int:
+    if len(sys.argv) > 1 and sys.argv[1] == "--self-test":
+        self_test()
+        return 0
     tree_entries_before = check_repo()
     run_id = datetime.now().strftime("%Y%m%d_%H%M%S") + f"_{os.getpid()}"
     report = Path("/tmp") / f"SilverPalace_IoStoreOnDemand_AppBundle_{run_id}.txt"
