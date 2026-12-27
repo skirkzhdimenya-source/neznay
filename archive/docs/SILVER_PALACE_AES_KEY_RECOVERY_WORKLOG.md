@@ -46,16 +46,17 @@ The function at `0x1010CB598` was provisionally labelled a hexadecimal decoder i
 
 ## Remaining unknowns / next concrete inspection
 
-The follow-up IDA trace narrowed the next source search to the app bundle itself:
+The bounded loose-text scan of the exact PlayCover app bundle is complete; do not repeat it or expand blindly into Paks. The unresolved work is now the producer of the global UTF-16 configuration text buffer and the precise startup population path.
 
-1. **Confirmed path base:** `0x10107C8E0` gets `NSBundle.mainBundle.bundlePath`, constructs the candidate file path, and checks it with `access(path, 0)`.
-2. **Confirmed file read:** `0x10107C3E8` also starts from `NSBundle.mainBundle.bundlePath`, then calls `open`, `fstat`, checks file size, and reads the file with `read`. In `HYP_IoStoreOnDemand_ProcessConfig`, the existence check is followed by this reader and then `HYP_IoStoreOnDemand_ParseConfigEntry`.
-3. **Still unresolved:** `0x1010C31DC` is a lazy accessor for a config/string object used by `HYP_Config_QueryStringSetting`; its population source is not yet identified. The presence of `ConfigCacheIni.cpp` source strings alone does not identify the concrete config file or override provider.
-4. **Decoder confirmed:** `0x1010CB438` uses Base64 alphabet lookup tables, rejects invalid symbols and impossible Base64 lengths, and handles trailing `=` padding. `0x1010CB598` is its output-size/allocation wrapper. Do not label this path hex.
-5. `0x1010D65E8` and `0x1010D69AC` are case-insensitive hashed config-entry lookup helpers used by the Cloud parser; they do not themselves identify the storage source.
+1. **Exact IoStore config path is now reconstructed:** the consumer constructs the ordered path segments `Cloud` (length 5) and `IoStoreOnDemand.ini`, passes both to `0x1011373A0`, and the join helper `0x100F87120` inserts a slash between segments. The bundle-path helpers `0x10107C8E0` / `0x10107C3E8` prepend `NSBundle.mainBundle.bundlePath`. The candidate file is therefore `<mainBundle.bundlePath>/Cloud/IoStoreOnDemand.ini`.
+2. **Exact file behavior:** `0x10107C8E0` checks the composed path with `access(path, 0)`; `0x10107C3E8` opens it, calls `fstat`, checks file size, and reads it. If present, the data is passed to `HYP_IoStoreOnDemand_ParseConfigEntry`.
+3. **Global setting query behavior:** `HYP_Config_QueryStringSetting` at `0x10112CCCC` calls `0x10112C7E8`. That backend scans a UTF-16 text buffer for a case-normalized key, handles quoted text and delimiters, and copies out the matching value. It is not itself a file loader or disk lookup.
+4. **Guarded global text accessor:** `0x1010C31DC` returns the global string object at `0x10D4E04FA`, guarded by `byte_10D4E04F8`. When the guard bit is clear it calls `0x101071CF0`; that function's body includes `Fatal error:` and routes through error-reporting helpers. This is a guarded accessor/fail-fast path, not evidence that `0x101071CF0` populates the buffer. The buffer's actual writer/initializer is still unknown.
+5. **Startup lead:** `0x104A3DE18` invokes the `FConfigCacheIni::InitializeConfigSystem` stage through the wrapper at `0x1010DF4D0`, then calls `0x1010E1194`. Later in the same startup routine it initializes/registers the `IoStoreOnDemand` module. The next trace targets those routines and the functions that read/write the global string object and its guard.
+6. **Decoder remains confirmed:** `0x1010CB438` is Base64 (alphabet-table lookup, symbol validation, padding handling); `0x1010CB598` is its output-size/allocation wrapper. Do not label this path hex.
+7. `0x1010D65E8` and `0x1010D69AC` remain case-insensitive hashed config-entry lookup helpers in the Cloud parser path; they do not identify the provider of the global text buffer.
 
-**Next operation:** the exact installed app bundle has now been scanned for bounded loose text/config resources; do not repeat that pass or broaden the search into Paks. Continue with the targeted IDA trace described at the end of this worklog to resolve the exact relative path and the producer/source of the global `Ias.*` configuration string. Do not attach to the game, read live memory, patch the executable, or change the IDB without a separate justified operation. A future IDA probe must be incremental and reuse existing IDB names. IDAPython reports must be named `IDA_*.txt` and written directly to `~/SilverPalaceMapInventory/ida_map_recon/` for the existing `send_ida_report.sh` helper. The `/tmp` report + terminal-log + `gh` auto-archive contract in `REPOSITORY_RULES.md` applies to Terminal probes, not this IDA-specific sender workflow. Run the applicable pre-delivery checks before giving the user a command.
-
+**Next operation:** run the incremental IDA probe `ida_iostore_config_buffer_population_trace.py` linked below. It inspects the global-string mutation/initialization family (`0x1010CB790`, `0x1010CBAF0`, `0x1010C4554`, `0x1010C4674`, `0x1010D2D18`), the startup functions (`0x1010DF4D0`, `0x1010E1194`), and the fatal-error sink. It also applies a five-entry naming delta only; it does not reapply the historical manifest. No process attach, live-memory read, byte patch, core scan, or AES-key-byte extraction is performed.
 ## Archive history and repository notes
 
 - The source trace was initially committed by the user as `8b5f0a015b744498d80263bca8c02be7fc044a1e` to `automap-transfer/`. The report has since been moved without content changes to the canonical path above; Git blob SHA remains `d8cd7184f924b5cd779e1634f94dec8c3974cb55`.
@@ -202,3 +203,32 @@ The exact app-bundle loose-text scan is complete and bounded; its negative resul
 The script is read-only: it does not rename or comment IDB functions, patch bytes, attach to the game, read live memory, scan a core, or extract AES-key bytes. It writes one `IDA_*.txt` report to the existing `~/SilverPalaceMapInventory/ida_map_recon/` directory. Run it in the already-open persistent IDB via **File → Script file…**. Use the existing IDA report sender afterward; do not use the Terminal-probe uploader for this report.
 
 No function rename manifest changes are included because this probe has not yet established new function semantics or applied IDB naming changes.
+
+
+## IoStore path composition and config-buffer follow-up trace (2026-12-27 17:38)
+
+Source: [IDA_IoStorePath_ConfigSource_Trace_20261227_173828_upload_20261227_173859_25207.txt](../reports/ida/IDA_IoStorePath_ConfigSource_Trace_20261227_173828_upload_20261227_173859_25207.txt), blob `ac054246a177eeec88a159559a8774705098f55a`.
+
+- `0x1023BA040` constructs the filename string `IoStoreOnDemand.ini`.
+- At `0x1023BA050-0x1023BA088`, the caller builds a two-element segment array: `Cloud` (length 5) followed by the filename. `0x1011373A0` initializes the destination from the first segment and appends the remaining segment through `0x100F87120`.
+- `0x100F87120` inserts `/` when adjacent components do not already contain a slash/backslash separator. This establishes the relative path as `Cloud/IoStoreOnDemand.ini`, not a root-level `IoStoreOnDemand.ini`.
+- Combining that relative path with the already confirmed `NSBundle.mainBundle.bundlePath` source in `0x10107C8E0` / `0x10107C3E8` yields the candidate `<mainBundle.bundlePath>/Cloud/IoStoreOnDemand.ini`.
+- `0x104A3DE18` contains the startup sequence labelled `FConfigCacheIni::InitializeConfigSystem` at `0x104A3DF54`; the call at `0x104A3DF64` enters `0x1010DF4D0`, followed immediately by `0x1010E1194`. The same routine later initializes/registers `IoStoreOnDemand`.
+- `0x10112C7E8` parses a passed UTF-16 text buffer for a key and extracts the associated value. `HYP_Config_QueryStringSetting` at `0x10112CCCC` supplies the text source returned by `0x1010C31DC`.
+- `0x1010C31DC` returns `word_10D4E04FA` only after checking `byte_10D4E04F8`; when the flag is clear it calls `0x101071CF0`. The latter formats a `Fatal error:` message and calls error-reporting helpers. Thus this call is a fail-fast guard path, not the population logic. The actual writer of the global string object remains unidentified.
+- The previous exact app-bundle scan examined 25 loose text/config files and found no matching file or target GUID in that bounded set. It did not establish the absence of `Cloud/IoStoreOnDemand.ini` if its contents were stored in an excluded/nonstandard representation; it also did not scan Paks/UTOC/UCAS.
+
+## Prepared next IDA trace — global config buffer population (2026-12-27)
+
+Source: [ida_iostore_config_buffer_population_trace.py](../source/tools/map_asset_inventory/chest_probe/ida/ida_iostore_config_buffer_population_trace.py), blob `5cdf9115631f6f1d127c1b8c4b5b398b7e02804d`.
+
+The probe focuses on the global text object's mutation/guard family and the startup sequence around config-cache initialization. It contains an incremental five-entry IDB rename delta:
+- `0x100F87120` → `String_AppendPathSegment` (confirmed).
+- `0x1011373A0` → `String_JoinPathSegments` (confirmed).
+- `0x10112C7E8` → `ConfigText_FindSettingValue` (confirmed).
+- `0x1010C31DC` → `HYP_Config_GetGlobalTextBuffer` (hypothesis; returns the guarded global text object but does not show who populates it).
+- `0x101071CF0` → `HYP_FatalErrorReporter` (hypothesis; formats `Fatal error:` and routes to error handling).
+
+The script only renames generic function names, preserves analyst-owned non-generic names as collisions, adds function comments with confidence/evidence, and reports delta counts. It does not reapply the cumulative manifest or modify executable bytes. It also dumps caller/callee context for the global-text mutation candidates, the two startup routines, and the guard/string data references.
+
+The script has been committed and read back from GitHub; it has **not** been run in the user's persistent IDB. The cumulative rename manifest must be updated only after the user runs the probe and the report verifies which delta names/comments were actually applied.
