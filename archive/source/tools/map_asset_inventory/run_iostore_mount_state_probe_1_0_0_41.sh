@@ -46,7 +46,13 @@ test "$BRANCH" = "main" || fail "NEZNAY_BRANCH_NOT_MAIN=$BRANCH"
 git -C "$REPO_DIR" pull --ff-only
 git -C "$REPO_DIR" fetch origin
 AHEAD_BEHIND="$(git -C "$REPO_DIR" rev-list --left-right --count origin/main...HEAD)"
-test "$AHEAD_BEHIND" = "0 0" || fail "LOCAL_MAIN_DIVERGED_FROM_ORIGIN=$AHEAD_BEHIND"
+read -r ORIGIN_ONLY LOCAL_ONLY <<< "$AHEAD_BEHIND"
+if [[ ! "${ORIGIN_ONLY:-}" =~ ^[0-9]+$ || ! "${LOCAL_ONLY:-}" =~ ^[0-9]+$ ]]; then
+    fail "INVALID_REV_LIST_COUNTS=$AHEAD_BEHIND"
+fi
+if [[ "$ORIGIN_ONLY" != "0" || "$LOCAL_ONLY" != "0" ]]; then
+    fail "LOCAL_MAIN_DIVERGED_FROM_ORIGIN=$ORIGIN_ONLY $LOCAL_ONLY"
+fi
 test -f "$PROBE" || fail "PROBE_SOURCE_MISSING=$PROBE"
 test -f "$REPO_DIR/$CORE_READER_REL" || fail "CORE_READER_SOURCE_MISSING=$CORE_READER_REL"
 for required_path in "$PROBE_REL" "$CORE_READER_REL" "$RUNNER_REL"; do
