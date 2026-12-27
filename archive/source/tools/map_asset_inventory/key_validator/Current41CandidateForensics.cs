@@ -195,32 +195,66 @@ foreach (var candidate in matches)
         }
         else
         {
-            var key = new FAesKey(keyBytes);
-            var testPassed = reader.TestAesKey(key);
-            using var aes = System.Security.Cryptography.Aes.Create();
-            aes.Mode = CipherMode.ECB;
-            aes.Padding = PaddingMode.None;
-            aes.Key = keyBytes;
-            using var decryptor = aes.CreateDecryptor();
             var probeLength = Math.Min(indexBytes.Length, 272);
             probeLength -= probeLength % 16;
-            var decryptedPrefix = decryptor.TransformFinalBlock(indexBytes, 0, probeLength);
-            var fstringLength = BinaryPrimitives.ReadInt32LittleEndian(decryptedPrefix.AsSpan(0, 4));
-            var isValidIndexPrefix = false;
-            try
+            var validWindowCount = 0;
+            var confirmedWindowCount = 0;
+            var firstWindowPrefixLogged = false;
+
+            for (var delta = 0; delta <= 112; delta += 8)
             {
-                isValidIndexPrefix = AbstractVfsReader.IsValidIndex(decryptedPrefix);
-            }
-            catch
-            {
+                var windowOffset = checked(candidate.KeyOffset + delta);
+                if (windowOffset + 32 > core.Length)
+                    continue;
+
+                var windowKeyBytes = new byte[32];
+                core.Position = windowOffset;
+                core.ReadExactly(windowKeyBytes);
+                var windowFingerprint = Convert.ToHexString(SHA256.HashData(windowKeyBytes).AsSpan(0, 8)).ToLowerInvariant();
+
+                using var aes = System.Security.Cryptography.Aes.Create();
+                aes.Mode = CipherMode.ECB;
+                aes.Padding = PaddingMode.None;
+                aes.Key = windowKeyBytes;
+                using var decryptor = aes.CreateDecryptor();
+                var decryptedPrefix = decryptor.TransformFinalBlock(indexBytes, 0, probeLength);
+                var fstringLength = BinaryPrimitives.ReadInt32LittleEndian(decryptedPrefix.AsSpan(0, 4));
+                var isValidIndexPrefix = false;
+                try
+                {
+                    isValidIndexPrefix = AbstractVfsReader.IsValidIndex(decryptedPrefix);
+                }
+                catch
+                {
+                }
+
+                var fullCueTest = false;
+                if (isValidIndexPrefix)
+                {
+                    validWindowCount++;
+                    fullCueTest = reader.TestAesKey(new FAesKey(windowKeyBytes));
+                    if (fullCueTest) confirmedWindowCount++;
+                }
+
+                lines.Add(
+                    $"  KEY_WINDOW=+{16 + delta} | core_offset={windowOffset} | fingerprint={windowFingerprint} | " +
+                    $"FStringLength={fstringLength} | CUE_IsValidIndex={isValidIndexPrefix} | TestAesKey={fullCueTest}");
+
+                if (delta == 0)
+                {
+                    lines.Add($"  FIRST_WINDOW_FINGERPRINT_MATCHES_OLD_REPORT={windowFingerprint.Equals(candidate.Fingerprint, StringComparison.OrdinalIgnoreCase)}");
+                    lines.Add($"  FIRST_WINDOW_DECRYPTED_PREFIX={Convert.ToHexString(decryptedPrefix.AsSpan(0, 32))}");
+                    firstWindowPrefixLogged = true;
+                }
+
+                CryptographicOperations.ZeroMemory(decryptedPrefix);
+                CryptographicOperations.ZeroMemory(windowKeyBytes);
             }
 
-            lines.Add($"  CUE_TestAesKey={testPassed}");
-            lines.Add($"  Decrypted_prefix_hex={Convert.ToHexString(decryptedPrefix.AsSpan(0, 32))}");
-            lines.Add($"  Decrypted_FString_length={fstringLength}");
-            lines.Add($"  CUE_IsValidIndex_on_prefix={isValidIndexPrefix}");
-            lines.Add($"  RESULT={(testPassed ? "CANDIDATE_PASSED_AES_TEST" : "CANDIDATE_REJECTED_BY_CUE")}");
-            CryptographicOperations.ZeroMemory(decryptedPrefix);
+            lines.Add($"  STRICT_VALID_WINDOWS={validWindowCount}");
+            lines.Add($"  CUE_CONFIRMED_WINDOWS={confirmedWindowCount}");
+            lines.Add($"  FIRST_WINDOW_PREFIX_LOGGED={firstWindowPrefixLogged}");
+            lines.Add($"  RESULT={(confirmedWindowCount > 0 ? "A_CANDIDATE_WINDOW_PASSED_CUE" : "NO_NEIGHBORING_WINDOW_PASSED_CUE")}");
         }
     }
     catch (Exception ex)
