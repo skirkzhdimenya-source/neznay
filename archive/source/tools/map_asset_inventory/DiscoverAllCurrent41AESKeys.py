@@ -258,7 +258,12 @@ def main_scan():
                     base64_tokens_seen += 1
                     decoded = decode_base64_token(token_match.group(0))
                     if decoded is not None:
-                        offer(guid, decoded, "base64-near-text-guid", start + token_match.start())
+                        offer(guid, decoded, "base64-near-text-guid", read_start + token_match.start())
+                for token_match in BASE64_UTF16_RE.finditer(data, lo, hi):
+                    base64_tokens_seen += 1
+                    decoded = decode_base64_utf16_token(token_match.group(0))
+                    if decoded is not None:
+                        offer(guid, decoded, "base64-utf16-near-text-guid", read_start + token_match.start())
 
             block_index += 1
             scanned = min(start + primary_length, core_size)
