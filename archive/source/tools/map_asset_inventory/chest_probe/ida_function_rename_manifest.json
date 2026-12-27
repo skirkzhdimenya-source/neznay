@@ -3,9 +3,9 @@
   "project": "Silver Palace / SilverPalaceClient",
   "image_base": "0x100000000",
   "purpose": "Canonical cumulative recovery registry for IDA function names/comments. Ordinary incremental probes must not embed or reapply this file.",
-  "state": "122 entries total: 107 previously verified entries, 9 CP26 entries applied and verified, and 6 additional entries from subsequent verified IDA deltas.",
-  "source_script": "archive/source/tools/map_asset_inventory/chest_probe/ida_root_component_transform_rotation_probe.py",
-  "source_report": "archive/reports/ida/SilverPalace_RootComponent_Transform_Rotation_Probe.txt",
+  "state": "123 entries total: 107 previously verified entries, 9 CP26 entries applied and verified, and 7 additional entries from subsequent verified IDA deltas.",
+  "source_script": "archive/source/tools/map_asset_inventory/chest_probe/ida/ida_ios_commandline_config_provenance_trace.py",
+  "source_report": "archive/reports/ida/IDA_IOS_CommandLine_Config_Provenance_Trace_20261227_175453_upload_20261227_175531_31021.txt",
   "entries": [
     {
       "ea": "0x1073FA658",
@@ -738,6 +738,12 @@
       "name": "CommandLine_SetGlobalBuffers",
       "confidence": "CONFIRMED",
       "evidence": "Copies the supplied UTF-16 command-line text into four global command-line buffers at 0x10D4E84FA, 0x10D4F84FA, 0x10D4E04FA, and 0x10D4F04FA, rebuilds secondary switch/filter strings through 0x1010CBAF0, and sets guard byte 0x10D4E04F8. Its error path explicitly reports an invalid '-' character in the command line and prints 'Cmdline = {0}'."
+    },
+    {
+      "ea": "0x1014899EC",
+      "name": "IOS_AssembleCommandLine",
+      "confidence": "CONFIRMED",
+      "evidence": "Builds the iOS engine command line from bundle/Documents command-line sources, NSUserDefaults ReplacementCL/AppendCL values, supplied argument strings, and the process-argv-derived global string at 0x10D57DD28; logs Combined iOS Commandline and passes the result into the engine startup path."
     }
   ],
   "last_update": {
