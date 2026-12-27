@@ -22,21 +22,30 @@ Source files:
 
 The probe reads \`~/neznay/archive/data/AES_Key.txt\` dynamically. The current file includes one zero-GUID Default row; it validates that row with \`TestAesKey\` against the exact PlayCover Extern UTOC before submitting it to the provider. It does not use \`All342.txt\` and never prints key bytes. It registers the eight known Main World map UTOCs plus PlayCover global, Extern, LogicRes, TableData, and Project sources. It intentionally excludes every container path containing \`1.0.0.33-001\`, matching the current research scope.
 
-Download and run from the existing Mac workspace:
+Download and run using only the already existing workspaces. This task must not create another output directory.
 
-    set -e
-    mkdir -p "$HOME/SilverPalaceMapInventory/chest_probe" "$HOME/SilverPalaceMapInventory/world_partition_safe_probe"
-    cd "$HOME/SilverPalaceMapInventory/chest_probe"
-    curl -fL "https://raw.githubusercontent.com/skirkzhdimenya-source/neznay/7b60ab678330eacedbbb64f275299cc38cce3001/archive/source/tools/map_asset_inventory/chest_probe/WorldPartitionSafeCellProbe.csproj" -o WorldPartitionSafeCellProbe.csproj
-    curl -fL "https://raw.githubusercontent.com/skirkzhdimenya-source/neznay/3b62daa7e06ef5a2e223af719b0bfdf68f83bd11/archive/source/tools/map_asset_inventory/chest_probe/WorldPartitionSafeCellProbe.cs" -o WorldPartitionSafeCellProbe.cs
-    test "$(git -C "$HOME/CUE4Parse" rev-parse HEAD)" = "a7e32148515693b0ec6debe4ca69141e2ca8b78c"
-    KEY_FILE="$HOME/neznay/archive/data/AES_Key.txt"
-    test -f "$KEY_FILE"
-    REPORT="$HOME/SilverPalaceMapInventory/world_partition_safe_probe/WorldPartitionSafeProbe_$(date +%Y%m%d_%H%M%S).txt"
-    dotnet build WorldPartitionSafeCellProbe.csproj -v:q -p:CUE4PARSE_SKIP_NATIVE=true
-    dotnet run --no-build --project WorldPartitionSafeCellProbe.csproj -- "$KEY_FILE" "$REPORT"
-    printf 'REPORT=%s\n' "$REPORT"
-
+```bash
+set -e
+PROJECT_DIR="$HOME/SilverPalaceMapInventory/chest_probe"
+REPORT_DIR="$HOME/neznay/automap-transfer"
+cd "$PROJECT_DIR"
+test -d "$PROJECT_DIR"
+test -d "$REPORT_DIR"
+test -f WorldPartitionSafeCellProbe.csproj
+grep -Fq '<TargetFramework>net11.0</TargetFramework>' WorldPartitionSafeCellProbe.csproj
+grep -Fq '<ProjectReference Include="../../CUE4Parse/CUE4Parse/CUE4Parse.csproj" />' WorldPartitionSafeCellProbe.csproj
+test "$(git -C "$HOME/CUE4Parse" rev-parse HEAD)" = "a7e32148515693b0ec6debe4ca69141e2ca8b78c"
+KEY_FILE="$HOME/neznay/archive/data/AES_Key.txt"
+test -f "$KEY_FILE"
+if [ ! -f WorldPartitionSafeCellProbe.cs ]; then
+    curl -fL "https://raw.githubusercontent.com/skirkzhdimenya-source/neznay/main/archive/source/tools/map_asset_inventory/chest_probe/WorldPartitionSafeCellProbe.cs" -o WorldPartitionSafeCellProbe.cs
+fi
+REPORT="$REPORT_DIR/WorldPartitionSafeProbe_$(date +%Y%m%d_%H%M%S).txt"
+test ! -e "$REPORT"
+dotnet build WorldPartitionSafeCellProbe.csproj -v:q -p:CUE4PARSE_SKIP_NATIVE=true
+dotnet run --no-build --project WorldPartitionSafeCellProbe.csproj -- "$KEY_FILE" "$REPORT"
+printf 'REPORT=%s\n' "$REPORT"
+```
 The project is intentionally built with \`CUE4PARSE_SKIP_NATIVE=true\`: CUE4Parse defines this switch to skip its optional CMake native build. The scanner does not decompress ACL animation tracks. The current source was checked against the pinned CUE4Parse API; the first revision did build and run on the user's Mac, while this expanded actor-index revision still requires a local build and run. The report is saved to the path shown in terminal output; the helper does not use \`pbcopy\` or the clipboard. Transfer completed reports through \`skirkzhdimenya-source/SpMap\` under \`transfer/world_partition_safe_probe/\`, preserving both raw and filtered reports.
 
 ## Review the existing World Partition actor inventory
