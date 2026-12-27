@@ -1,0 +1,233 @@
+===== PACKAGE /Game/LogicRes/DevelopGame/Puzzles/DA_Puzzle_11264504 | EXPORT DA_Puzzle_11264504 | CLASS SPPuzzleContainer =====
+{
+  "Type": "SPPuzzleContainer",
+  "Name": "DA_Puzzle_11264504",
+  "Flags": "RF_Public | RF_Standalone | RF_Transactional | RF_WasLoaded | RF_LoadCompleted",
+  "Class": "UScriptClass'SPPuzzleContainer'",
+  "Package": "/Game/LogicRes/DevelopGame/Puzzles/DA_Puzzle_11264504",
+  "Properties": {
+    "InstanceID": 11264504,
+    "Location": {
+      "X": 63651.574,
+      "Y": 98103.805,
+      "Z": 36336.355
+    },
+    "Rotation": {
+      "Pitch": 0.0,
+      "Yaw": 165.0576,
+      "Roll": 0.0
+    },
+    "ValidRange": {
+      "Min": {
+        "X": -1500.0,
+        "Y": -1500.0,
+        "Z": -1500.0
+      },
+      "Max": {
+        "X": 1500.0,
+        "Y": 1500.0,
+        "Z": 1500.0
+      },
+      "IsValid": 1
+    },
+    "bBoundWithPOIBox": true,
+    "PuzzleObjects": [
+      {
+        "PuzzleObjectID": 1,
+        "Type": "ESPPuzzleObjectType::InteractingObject",
+        "ChildPuzzleBlackboardOverride": null,
+        "InteractingObjectID": 1205010,
+        "ObjectRelativeLocation": {
+          "X": 0.0,
+          "Y": 0.0,
+          "Z": 0.0
+        },
+        "ObjectRelativeRotation": {
+          "Pitch": 0.0,
+          "Yaw": 0.0,
+          "Roll": -0.0
+        },
+        "ActivateState": 0,
+        "FinishStateConfigValid": true,
+        "ObjectFinishRelativeLocation": {
+          "X": 0.0,
+          "Y": 0.0,
+          "Z": 0.0
+        },
+        "ObjectFinishRelativeRotation": {
+          "Pitch": 0.0,
+          "Yaw": 0.0,
+          "Roll": -0.0
+        },
+        "FinishState": 9,
+        "HeadIconId": -1,
+        "bPermanentExist": true,
+        "Conditions": [
+          {
+            "ConditionName": "UIClick",
+            "ConditionID": 101,
+            "IdentityName": "Message"
+          },
+          {
+            "ConditionName": "SafeDigitLeft",
+            "ConditionID": 102,
+            "IdentityName": "Message"
+          },
+          {
+            "ConditionName": "SafeDigitRight",
+            "ConditionID": 103,
+            "IdentityName": "Message"
+          },
+          {
+            "ConditionName": "SafeDigitUp",
+            "ConditionID": 104,
+            "IdentityName": "Message"
+          },
+          {
+            "ConditionName": "SafeDigitDown",
+            "ConditionID": 105,
+            "IdentityName": "Message"
+          },
+          {
+            "ConditionName": "SafePasswordCorrect",
+            "ConditionID": 106,
+            "IdentityName": "Message"
+          },
+          {
+            "TargetState": 9,
+            "ConditionID": 107,
+            "IdentityName": "State"
+          },
+          {
+            "ConditionName": "SafeUnlockInput",
+            "ConditionID": 108,
+            "IdentityName": "Message"
+          }
+        ],
+        "Actions": [
+          {
+            "EventName": "SafeInteract",
+            "EventParam": "SafeID",
+            "ActionID": 101,
+            "IdentityName": "CustomEvent"
+          },
+          {
+            "Value": "ClickA",
+            "ActionID": 102,
+            "IdentityName": "BroadCastBPDelegate"
+          },
+          {
+            "Value": "ClickD",
+            "ActionID": 103,
+            "IdentityName": "BroadCastBPDelegate"
+          },
+          {
+            "Value": "ClickW",
+            "ActionID": 104,
+            "IdentityName": "BroadCastBPDelegate"
+          },
+          {
+            "Value": "ClickS",
+            "ActionID": 105,
+            "IdentityName": "BroadCastBPDelegate"
+          },
+          {
+            "LogicKey": "Success",
+            "ActionID": 106,
+            "IdentityName": "LogicKey"
+          },
+          {
+            "EventName": "SafeUnlockInput",
+            "EventParam": "SafeUnlockInput",
+            "ActionID": 107,
+            "IdentityName": "CustomEvent"
+          }
+        ],
+        "SplineCurves": []
+      }
+    ],
+    "Rules": [
+      {
+        "RuleID": 1,
+        "Once": false,
+        "ConditionIDs": [
+          101
+        ],
+        "ActionIDs": [
+          101
+        ]
+      },
+      {
+        "RuleID": 2,
+        "Once": false,
+        "ConditionIDs": [
+          102
+        ],
+        "ActionIDs": [
+          102
+        ]
+      },
+      {
+        "RuleID": 3,
+        "Once": false,
+        "ConditionIDs": [
+          103
+        ],
+        "ActionIDs": [
+          103
+        ]
+      },
+      {
+        "RuleID": 4,
+        "Once": false,
+        "ConditionIDs": [
+          104
+        ],
+        "ActionIDs": [
+          104
+        ]
+      },
+      {
+        "RuleID": 5,
+        "Once": false,
+        "ConditionIDs": [
+          105
+        ],
+        "ActionIDs": [
+          105
+        ]
+      },
+      {
+        "RuleID": 6,
+        "Once": false,
+        "ConditionIDs": [
+          106
+        ],
+        "ActionIDs": [
+          106
+        ]
+      },
+      {
+        "RuleID": 7,
+        "Once": false,
+        "ConditionIDs": [
+          107
+        ],
+        "ActionIDs": [
+          0
+        ]
+      },
+      {
+        "RuleID": 8,
+        "Once": false,
+        "ConditionIDs": [
+          108
+        ],
+        "ActionIDs": [
+          107
+        ]
+      }
+    ]
+  }
+}
+

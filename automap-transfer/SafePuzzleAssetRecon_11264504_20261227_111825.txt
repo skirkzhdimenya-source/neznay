@@ -1,0 +1,47 @@
+SILVER PALACE PUZZLE ASSET SERIALIZATION RECON V4
+==============================================
+Generated: 2026-12-27 11:18:28 +01:00
+Purpose: inspect the real CUE4Parse serialization contract for DA_Puzzle_11264504 before writing the 38-asset consumer.
+Target PuzzleID: 11264504
+Expected in-game PuzzleObjects[1] world position: X=63651.574 Y=98103.805 Z=36336.355
+AES mapping file: /Users/denisrazuvaev/neznay/archive/data/AES_Key.txt
+AES records: 343 | named=342 | zero-GUID Default=1
+Persistent Paks root: /Users/denisrazuvaev/Library/Containers/com.elementagames.silverpalace.apple/Data/Documents/SilverPalace/PersistentDownloadDir/Paks
+PlayCover Paks root: /Users/denisrazuvaev/Library/Containers/io.playcover.PlayCover/Applications/com.elementagames.silverpalace.apple.app/cookeddata/silverpalace/content/paks
+Excluded container version token: 1.0.0.33-001
+Containers discovered: 1365
+Containers registered: 1365
+Container registration errors: 0
+Initial mounts: 105
+Mounted by named keys: 684
+Named key submission errors: 0
+Extern zero-GUID Default validation: PASS
+Mounted by zero-GUID Default: 310
+Mounted VFS: 1099
+Unloaded VFS: 266
+Indexed files: 727113
+UE package matches: 1
+Loose filename matches: 1
+
+MATCHING FILES
+--------------
+FILE: uasset | size=6126 | encrypted=True | path=SilverPalace/Content/LogicRes/DevelopGame/Puzzles/DA_Puzzle_11264504.uasset
+
+PACKAGE_FILE: SilverPalace/Content/LogicRes/DevelopGame/Puzzles/DA_Puzzle_11264504.uasset
+PACKAGE_SIZE: 6126
+PACKAGE_SHA256: 66BA552607EA98978FACDD451B5044BC845C787CAEF105CAB3A117CFAE7A7F08
+PACKAGE: /Game/LogicRes/DevelopGame/Puzzles/DA_Puzzle_11264504
+EXPORT_COUNT: 1
+IMPORT_COUNT: 8
+EXPORT: DA_Puzzle_11264504 | class=SPPuzzleContainer | runtimeType=CUE4Parse.UE4.Assets.Exports.UObject
+EXPORT_JSON_BYTES: 5100
+EXPORT_JSON_SHA256: F6886F816F5DCA0B6E7EC16247A517974FFBA5096B5448261C18ECDA5701C5F3
+
+SERIALIZATION NOTES
+-------------------
+The companion JSON file contains the complete serialized CUE4Parse exports without field-name assumptions.
+No coordinates have been calculated in this reconnaissance pass.
+The final extractor will only be written after the actual JSON property names, nesting, and value types are inspected.
+COMPANION_JSON: /Users/denisrazuvaev/SilverPalace_Core_SDK_Archive/local-only/puzzle_asset_recon_11264504_20261227_111825/SafePuzzleAssetRecon_11264504_20261227_111825.exports.json
+REPORT: /Users/denisrazuvaev/SilverPalace_Core_SDK_Archive/local-only/puzzle_asset_recon_11264504_20261227_111825/SafePuzzleAssetRecon_11264504_20261227_111825.txt
+END OF RECON
