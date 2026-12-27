@@ -124,15 +124,17 @@ _WORKER_RAW_PATTERN = None
 _WORKER_ASCII_PATTERN = None
 _WORKER_RAW_TO_GUID = None
 _WORKER_TARGETS_BY_GUID = None
+_WORKER_SEEN_BASE64_KEYS = None
 
 def _initialize_scan_worker(core_path, raw_pattern_bytes, ascii_pattern_bytes, raw_to_guid, targets_by_guid):
     global _WORKER_FILE, _WORKER_RAW_PATTERN, _WORKER_ASCII_PATTERN
-    global _WORKER_RAW_TO_GUID, _WORKER_TARGETS_BY_GUID
+    global _WORKER_RAW_TO_GUID, _WORKER_TARGETS_BY_GUID, _WORKER_SEEN_BASE64_KEYS
     _WORKER_FILE = open(core_path, "rb", buffering=0)
     _WORKER_RAW_PATTERN = re.compile(raw_pattern_bytes)
     _WORKER_ASCII_PATTERN = re.compile(ascii_pattern_bytes, re.IGNORECASE)
     _WORKER_RAW_TO_GUID = raw_to_guid
     _WORKER_TARGETS_BY_GUID = targets_by_guid
+    _WORKER_SEEN_BASE64_KEYS = set()
 
 def _scan_one_chunk(job):
     start, primary_length, core_size = job
@@ -144,7 +146,6 @@ def _scan_one_chunk(job):
     primary_end = primary_start + primary_length
 
     candidates = {}
-    seen_base64_keys = set()
     raw_guid_hits = 0
     ascii_guid_hits = 0
     base64_tokens_seen = 0
@@ -239,8 +240,8 @@ def _scan_one_chunk(job):
         decoded = decode_base64_token(token_match.group(0))
         if decoded is not None:
             identity = decoded.hex()
-            if identity not in seen_base64_keys:
-                seen_base64_keys.add(identity)
+            if identity not in _WORKER_SEEN_BASE64_KEYS:
+                _WORKER_SEEN_BASE64_KEYS.add(identity)
                 offer_global_base64(decoded, "base64-global", read_start + token_pos)
 
     for token_match in BASE64_UTF16_RE.finditer(data, max(0, primary_start - 1), base64_end):
@@ -253,8 +254,8 @@ def _scan_one_chunk(job):
         decoded = decode_base64_utf16_token(token_match.group(0))
         if decoded is not None:
             identity = decoded.hex()
-            if identity not in seen_base64_keys:
-                seen_base64_keys.add(identity)
+            if identity not in _WORKER_SEEN_BASE64_KEYS:
+                _WORKER_SEEN_BASE64_KEYS.add(identity)
                 offer_global_base64(decoded, "base64-utf16-global", read_start + token_pos)
 
     return {
@@ -423,7 +424,7 @@ def main_scan(requested_workers=None):
     ]
     for guid in sorted({item["guid"] for item in rows}):
         choices = [item for item in rows if item["guid"] == guid]
-        report.append(f"  {guid} | candidates={len(choices)} | " + ",".join(sorted({item["source"] for item in choices})))
+        report.append(f"  {guid} | candidates={len(choices)} | " + ",".join(sorted({source for item in choices for source in item["sources"]})))
     report.extend([
         "",
         "All missing encrypted GUIDs:",
