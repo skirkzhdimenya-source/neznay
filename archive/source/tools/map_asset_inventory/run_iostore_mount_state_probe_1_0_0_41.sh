@@ -43,16 +43,16 @@ case "$REMOTE_URL" in
 esac
 BRANCH="$(git -C "$REPO_DIR" branch --show-current)"
 test "$BRANCH" = "main" || fail "NEZNAY_BRANCH_NOT_MAIN=$BRANCH"
-TRACKED_STATUS="$(git -C "$REPO_DIR" status --porcelain --untracked-files=no)"
-test -z "$TRACKED_STATUS" || fail "TRACKED_WORKTREE_NOT_CLEAN; refusing to pull or stage"
-
 git -C "$REPO_DIR" pull --ff-only
 git -C "$REPO_DIR" fetch origin
 AHEAD_BEHIND="$(git -C "$REPO_DIR" rev-list --left-right --count origin/main...HEAD)"
 test "$AHEAD_BEHIND" = "0 0" || fail "LOCAL_MAIN_DIVERGED_FROM_ORIGIN=$AHEAD_BEHIND"
-test -z "$(git -C "$REPO_DIR" status --porcelain --untracked-files=no)" || fail "TRACKED_WORKTREE_CHANGED_AFTER_PULL"
 test -f "$PROBE" || fail "PROBE_SOURCE_MISSING=$PROBE"
 test -f "$REPO_DIR/$CORE_READER_REL" || fail "CORE_READER_SOURCE_MISSING=$CORE_READER_REL"
+for required_path in "$PROBE_REL" "$CORE_READER_REL" "$RUNNER_REL"; do
+    git -C "$REPO_DIR" diff --quiet HEAD -- "$required_path" || fail "REQUIRED_SOURCE_HAS_UNSTAGED_LOCAL_CHANGES=$required_path"
+    git -C "$REPO_DIR" diff --cached --quiet HEAD -- "$required_path" || fail "REQUIRED_SOURCE_HAS_STAGED_LOCAL_CHANGES=$required_path"
+done
 ACTUAL_PROBE_BLOB="$(git -C "$REPO_DIR" hash-object "$PROBE")"
 test "$ACTUAL_PROBE_BLOB" = "$EXPECTED_PROBE_BLOB" || fail "PROBE_SOURCE_BLOB_MISMATCH=$ACTUAL_PROBE_BLOB"
 
@@ -110,9 +110,9 @@ set +e
     printf 'PROCESS_ATTACH=NO\n'
     printf 'LIVE_MEMORY_READ=NO\n'
     printf 'CORE_ACCESS=READ_ONLY_MMAP\n'
-    "$PYTHON_BIN" -c 'import pathlib,sys; p=pathlib.Path(sys.argv[1]); compile(p.read_text(encoding="utf-8"), str(p), "exec"); print("PYTHON_SYNTAX=PASS")' "$PROBE"
-    "$PYTHON_BIN" "$PROBE" --self-test
-    "$PYTHON_BIN" "$PROBE" --core "$CORE" --report "$MIRROR_REPORT"
+    PYTHONDONTWRITEBYTECODE=1 "$PYTHON_BIN" -c 'import pathlib,sys; p=pathlib.Path(sys.argv[1]); compile(p.read_text(encoding="utf-8"), str(p), "exec"); print("PYTHON_SYNTAX=PASS")' "$PROBE"
+    PYTHONDONTWRITEBYTECODE=1 "$PYTHON_BIN" "$PROBE" --self-test
+    PYTHONDONTWRITEBYTECODE=1 "$PYTHON_BIN" "$PROBE" --core "$CORE" --report "$MIRROR_REPORT"
 ) 2>&1 | tee "$MIRROR_LOG"
 RUN_RC=${PIPESTATUS[0]}
 set -e
@@ -142,12 +142,15 @@ else
     ANALYSIS_STATUS="FAILED"
 fi
 
+STAGED_BEFORE="$(git -C "$REPO_DIR" diff --cached --name-only | LC_ALL=C sort)"
 git -C "$REPO_DIR" add -- "$REPORT_REL" "$LOG_REL"
-EXPECTED_STAGED="$(printf '%s\n' "$REPORT_REL" "$LOG_REL" | LC_ALL=C sort)"
-ACTUAL_STAGED="$(git -C "$REPO_DIR" diff --cached --name-only | LC_ALL=C sort)"
-test "$ACTUAL_STAGED" = "$EXPECTED_STAGED" || fail "UNEXPECTED_STAGED_PATHS=$ACTUAL_STAGED"
+STAGED_AFTER_ADD="$(git -C "$REPO_DIR" diff --cached --name-only | LC_ALL=C sort)"
+EXPECTED_STAGED="$(printf '%s\n%s\n%s\n' "$STAGED_BEFORE" "$REPORT_REL" "$LOG_REL" | sed '/^$/d' | LC_ALL=C sort -u)"
+test "$STAGED_AFTER_ADD" = "$EXPECTED_STAGED" || fail "STAGING_SCOPE_MISMATCH=$STAGED_AFTER_ADD"
+git -C "$REPO_DIR" commit --only -m "Archive existing Core41 IoStore runtime-state probe results" -- "$REPORT_REL" "$LOG_REL"
+STAGED_AFTER_COMMIT="$(git -C "$REPO_DIR" diff --cached --name-only | LC_ALL=C sort)"
+test "$STAGED_AFTER_COMMIT" = "$STAGED_BEFORE" || fail "PREEXISTING_STAGED_CHANGES_NOT_PRESERVED"
 
-git -C "$REPO_DIR" commit -m "Archive existing Core41 IoStore runtime-state probe results"
 git -C "$REPO_DIR" push origin main
 
 REPORT_COMMIT="$(git -C "$REPO_DIR" rev-parse HEAD)"

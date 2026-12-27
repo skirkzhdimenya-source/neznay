@@ -469,3 +469,18 @@ Prepared read-only source:
 - `archive/source/tools/map_asset_inventory/run_iostore_mount_state_probe_1_0_0_41.sh`
 
 The probe validates the existing core's exact size, mtime, SilverPalaceClient UUID and slide. It searches only writable, file-backed core segments for each target GUID, checks the two structurally derived record/object layouts, decodes only the candidate PAK path and mount point strings, and never reads or prints AES key bytes. It does not attach to the game, read live memory, or write to the core. The runner preserves the probe source/dependency, report, terminal log and finalization receipt in the existing persistent local mirror and GitHub, staging only the exact report artifacts in the local neznay checkout.
+
+
+## Core41 IoStore probe correction after local first-run guard — 2026-12-27
+
+The first runner invocation stopped before opening the core because it rejected the user's unrelated pre-existing modified and untracked files in `~/neznay`. No analysis was executed. The user's diagnostic status confirmed one unrelated modified source (`DiscoverAllCurrent41AESKeys.py`), numerous untracked reports/data/build outputs, no staged changes, and no tracked changes to the IoStore probe itself. These files must remain untouched.
+
+The runner has been corrected to:
+- stop checking global worktree cleanliness; verify only the three required probe/dependency files against HEAD;
+- preserve unrelated tracked, staged, and untracked user changes;
+- stage only the two generated report/log paths and use `git commit --only` for those paths, then verify the pre-existing staged path set is unchanged;
+- set `PYTHONDONTWRITEBYTECODE=1` for Python invocations so this run does not create extra bytecode-cache files.
+
+A second static review of `sub_10238D078` corrected the mount-manager result record size. Its array stride is `(index << 6) - (index << 3) = 0x38`, not `0x40`. Its fields remain: path FString `+0x00`, mount-point FString `+0x10`, order `+0x20`, GUID `+0x24`, raw copied status dword `+0x34`; the record ends at `+0x38`. The probe now reads exactly 0x38 bytes, avoiding the next record. GUID byte order follows the already validated `guid_memory_bytes` method in `ProbeCurrent41MapKeysFullDump.py`.
+
+No core was opened by the failed first runner attempt, and no new core was captured. The corrected probe still requires its self-tests to pass before its read-only pass over the existing core.

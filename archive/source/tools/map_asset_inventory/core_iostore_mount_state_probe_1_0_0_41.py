@@ -16,7 +16,7 @@ EXPECTED_SLIDE = 0x75C000
 GUID_FIELD_OFFSET = 0x24
 READER_GUID_OFFSET = 0xC0
 READER_OBJECT_SIZE = 0x360
-MANAGER_RECORD_SIZE = 0x40
+MANAGER_RECORD_SIZE = 0x38
 MAX_FSTRING_CHARS = 8192
 VM_PROT_WRITE = 0x2
 TARGETS = (
@@ -112,7 +112,6 @@ def parse_manager_record(space: Any, base: int, expected_guid: bytes) -> dict[st
         "mount_point": mount_point,
         "pak_order": pak_order,
         "state_word_raw": state_word,
-        "tail_hex": raw[0x38:0x40].hex(),
     }
 
 
@@ -277,7 +276,7 @@ def render_report(core_path: Path, core_size: int, core_mtime_ns: int, main: dic
         "LAYOUT BASIS",
         "------------",
         "The existing IDA disassembly of sub_10238D078 shows a 0x360-byte reader-side object with EncryptionKeyGuid at +0xC0.",
-        "The same function writes 0x40-byte mount-manager result records: path FString at +0x00, mount-point FString at +0x10, PakOrder at +0x20, GUID at +0x24, and an uninterpreted status dword at +0x34.",
+        "The same function writes 0x38-byte mount-manager result records (array stride 0x38): path FString at +0x00, mount-point FString at +0x10, PakOrder at +0x20, GUID at +0x24, and an uninterpreted status dword at +0x34. The record ends at +0x38.",
         "A manager record proves the game mount manager processed/tracked that PAK path; it does NOT alone prove successful IoStore mount or actual package reads.",
         "The +0x34 dword and reader fields +0x2E9/+0x2F0/+0x351 are reported raw and are not semantically interpreted by this probe.",
         "",
@@ -309,7 +308,6 @@ def render_report(core_path: Path, core_size: int, core_mtime_ns: int, main: dic
                 f"    PATH_EXPECTED_FOLDER_MATCH={int(record['path_expected_folder_match'])}",
                 f"    PAK_ORDER={record['pak_order']}",
                 f"    STATUS_DWORD_RAW_0x34=0x{record['state_word_raw']:08X}",
-                f"    RECORD_TAIL_0x38={record['tail_hex']}",
             ])
         for index, reader in enumerate(result["reader_object_candidates"], 1):
             mount = reader["mount_point"]
