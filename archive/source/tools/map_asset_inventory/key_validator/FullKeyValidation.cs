@@ -167,7 +167,7 @@ foreach (var candidate in candidates)
     catch (Exception ex)
     {
         status = "VALIDATION_ERROR";
-        detail = ex.GetType().Name + ": " + ex.Message;
+        detail = ex.GetType().Name;
     }
 
     if (status != "EXACT_UTOC_MOUNTED")
