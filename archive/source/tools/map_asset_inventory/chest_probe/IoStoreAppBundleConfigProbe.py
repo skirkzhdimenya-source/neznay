@@ -9,6 +9,7 @@ import shutil
 import subprocess
 import sys
 import tempfile
+import xml.parsers.expat as expat
 from datetime import datetime
 from pathlib import Path
 
@@ -89,7 +90,7 @@ def read_info(app: Path) -> tuple[Path | None, dict]:
                 value = plistlib.load(f)
             if isinstance(value, dict):
                 return p, value
-        except (OSError, plistlib.InvalidFileException, ValueError):
+        except (OSError, plistlib.InvalidFileException, ValueError, expat.ExpatError):
             pass
     return None, {}
 
@@ -159,6 +160,43 @@ def discover_apps(roots_override: list[Path] | None = None) -> tuple[list[dict],
                     "executable": executable or "unknown",
                 }
     return list(found.values()), root_notes
+
+
+def explicit_app(path_text: str) -> tuple[list[dict], list[str]]:
+    supplied = Path(path_text).expanduser()
+    if not supplied.exists():
+        raise RuntimeError(f"Explicit app bundle path does not exist: {supplied}")
+    if not supplied.is_dir():
+        raise RuntimeError(f"Explicit app bundle path is not a directory: {supplied}")
+    app = supplied.resolve()
+    if supplied.suffix.lower() != ".app" and app.suffix.lower() != ".app":
+        raise RuntimeError(f"Explicit path must point to a .app bundle: {supplied}")
+    info_path, info = read_info(app)
+    executable = str(info.get("CFBundleExecutable", ""))
+    if not executable:
+        executable = EXECUTABLE
+    executable_paths = (
+        app / executable,
+        app / "Contents" / "MacOS" / executable,
+    )
+    executable_found = any(p.is_file() for p in executable_paths)
+    if not executable_found:
+        raise RuntimeError(
+            f"{EXECUTABLE} was not found inside the supplied app bundle: {app}"
+        )
+    item = {
+        "path": app,
+        "info_path": info_path,
+        "bundle_id": str(info.get("CFBundleIdentifier", "")) or "unreadable-or-missing",
+        "executable": executable,
+    }
+    notes = [
+        f"APP_BUNDLE_PATH_OVERRIDE=YES",
+        f"APP_BUNDLE_PATH_SUPPLIED={supplied}",
+        f"APP_BUNDLE_PATH_RESOLVED={app}",
+        f"APP_BUNDLE_PATH_INFO_PLIST_STATUS={'READABLE' if info_path else 'UNREADABLE_OR_MISSING'}",
+    ]
+    return [item], notes
 
 
 def decode_text(raw: bytes) -> str:
@@ -329,6 +367,15 @@ def self_test() -> None:
         alias = root / "SilverPalaceAlias.app"
         alias.symlink_to(app, target_is_directory=True)
         apps, roots = discover_apps([root])
+        override_apps, override_notes = explicit_app(str(app))
+        if len(override_apps) != 1 or override_apps[0]["path"] != app.resolve():
+            raise RuntimeError("SELF_TEST explicit app path override failed")
+        bad_app = root / "malformed.app"
+        bad_app.mkdir()
+        (bad_app / "Info.plist").write_text("<plist><broken></plist>", encoding="utf-8")
+        bad_info_path, bad_info = read_info(bad_app)
+        if bad_info_path is not None or bad_info != {}:
+            raise RuntimeError("SELF_TEST malformed Info.plist handling failed")
         if len(apps) != 1:
             raise RuntimeError(f"SELF_TEST app discovery failed: {len(apps)}")
         report, status = scan_apps(apps, roots, "SELFTEST")
@@ -348,6 +395,8 @@ def self_test() -> None:
             raise RuntimeError(f"SELF_TEST unexpected probe status: {status}")
     print("SELF_TEST=PASS")
     print("APP_DISCOVERY_BY_EXECUTABLE=PASS")
+    print("EXPLICIT_APP_PATH_OVERRIDE=PASS")
+    print("MALFORMED_INFO_PLIST_HANDLING=PASS")
     print("SYMLINK_DEDUPLICATION=PASS")
     print("CLOUD_GUID_EXTRACTION=PASS")
     print("AES_VALUE_REDACTION=PASS")
@@ -355,8 +404,13 @@ def self_test() -> None:
 
 def main() -> int:
     if len(sys.argv) > 1 and sys.argv[1] == "--self-test":
+        if len(sys.argv) != 2:
+            raise RuntimeError("--self-test does not accept additional arguments.")
         self_test()
         return 0
+    if len(sys.argv) > 2:
+        raise RuntimeError("Usage: IoStoreAppBundleConfigProbe.py [PATH_TO_APP_BUNDLE]")
+    explicit_path = sys.argv[1] if len(sys.argv) == 2 else None
     tree_entries_before = check_repo()
     run_id = datetime.now().strftime("%Y%m%d_%H%M%S") + f"_{os.getpid()}"
     report = Path("/tmp") / f"SilverPalace_IoStoreOnDemand_AppBundle_{run_id}.txt"
@@ -367,7 +421,10 @@ def main() -> int:
         if p.exists():
             raise RuntimeError(f"Refusing to overwrite existing file: {p}")
 
-    apps, roots = discover_apps()
+    if explicit_path:
+        apps, roots = explicit_app(explicit_path)
+    else:
+        apps, roots = discover_apps()
     report_text, probe_status = scan_apps(apps, roots, run_id)
     report.write_text(report_text, encoding="utf-8")
     report_sha = hashlib.sha256(report.read_bytes()).hexdigest()
